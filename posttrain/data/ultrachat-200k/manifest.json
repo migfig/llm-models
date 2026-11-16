@@ -1,0 +1,9 @@
+{
+  "source": "HuggingFaceH4/ultrachat_200k",
+  "split": "train_sft",
+  "license": "MIT (per HF dataset card)",
+  "rows": 207865,
+  "file": "posttrain/data/ultrachat-200k/train_sft.parquet",
+  "bytes": 721341866,
+  "sha256": "2de92bb5bce0d86de9e9f25e1e802d8f84cbd62f8cc8c594b2eb6b078d3a73a0"
+}

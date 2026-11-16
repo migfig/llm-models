@@ -1,0 +1,59 @@
+/* Match the frontend app (frontend/src/theme.css) exactly.
+   Material theme base colors are overridden here per scheme. */
+
+:root {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.md-typeset,
+.md-header,
+body {
+  font-family: var(--font-sans);
+}
+
+.md-typeset code,
+.md-typeset pre,
+.md-typeset kbd,
+.md-typeset samp {
+  font-family: var(--font-mono);
+}
+
+/* Light scheme — mirrors :root[data-theme="light"] */
+:root[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0369a1;
+  --md-accent-fg-color: #b45309;
+  --md-default-bg-color: #f1f5f9;
+  --md-default-fg-color: #0f172a;
+  --md-default-fg-color--lighter: #334155;
+  --md-default-fg-color--lightest: #475569;
+  --md-code-bg-color: #ffffff;
+  --md-code-fg-color: #0f172a;
+  --md-primary-fg-color--transparent: rgba(3, 105, 161, 0.1);
+  --md-accent-fg-color--transparent: rgba(180, 83, 9, 0.1);
+}
+
+/* Dark scheme — mirrors :root[data-theme="dark"] */
+:root[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #22d3ee;
+  --md-accent-fg-color: #f59e0b;
+  --md-default-bg-color: #0b101b;
+  --md-default-fg-color: #f1f5f9;
+  --md-default-fg-color--lighter: #cbd5e1;
+  --md-default-fg-color--lightest: #94a3b8;
+  --md-code-bg-color: #101726;
+  --md-code-fg-color: #f1f5f9;
+  --md-primary-fg-color--transparent: rgba(34, 211, 238, 0.14);
+  --md-accent-fg-color--transparent: rgba(245, 158, 11, 0.15);
+}
+
+/* Accent-2 (violet) used for tertiary links/badges */
+:root[data-md-color-scheme="slate"] {
+  --md-notification-bg-color: #a78bfa;
+}
+
+/* Code blocks: panel background like the app's --panel */
+:root[data-md-color-scheme="default"] .md-typeset pre,
+:root[data-md-color-scheme="slate"] .md-typeset pre {
+  background-color: var(--md-code-bg-color);
+}

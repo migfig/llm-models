@@ -1,0 +1,22 @@
+[
+  "The quick brown fox jumps over the lazy dog.",
+  "def fibonacci(n):\n    a, b = 0, 1\n    for _ in range(n):",
+  "Once upon a time, in a kingdom far away,",
+  "To be or not to be, that is the question.",
+  "The capital of France is",
+  "If you have a lemon and a lime, what can you make?",
+  "Explain why the sky is blue in two sentences.",
+  "import torch\n\ndef gelu(x):",
+  "The train left the station at six in the morning.",
+  "A recipe for tomato soup starts with",
+  "Given x^2 + 2x + 1 = 0, the solution is",
+  "In a quiet village at the edge of the forest,",
+  "HTTP/1.1 200 OK\nContent-Type: text/html\n\n",
+  "The mitochondria is the powerhouse of",
+  "Why do birds migrate in the fall?",
+  "class Solution:\n    def two_sum(self, nums, target):",
+  "The best way to predict the future is",
+  "Once the experiment was complete, the results showed",
+  "A journey of a thousand miles begins",
+  "SELECT * FROM users WHERE active = 1 ORDER BY"
+]

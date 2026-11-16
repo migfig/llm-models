@@ -1,0 +1,22 @@
+=== stage3 start 2026-11-08T12:55:33-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 35
+=== [A] single-process baseline (20 steps)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 163, in <module>
+    main()
+    ~~~~^^
+  File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 159, in main
+    run(args.mode, args.steps, args.batch, args.seq, args.out)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 116, in run
+    gn = _grad_norm(norm_params, is_fsdp, world)
+  File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 62, in _grad_norm
+    return local.sqrt().item()
+           ^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'sqrt'
+=== lab results
+single: (no result file)
+ddp: (no result file)
+fsdp: (no result file)
+=== stage3 done 2026-11-08T12:55:41-07:00  STATUS=31  log: runs/stage3-20261108-125533.log

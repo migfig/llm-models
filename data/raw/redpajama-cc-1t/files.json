@@ -1,0 +1,92 @@
+{
+ "files": [
+  {
+   "bytes": 2161450709,
+   "path": "raw/redpajama-cc-1t/common_crawl/2019-30/en_head_0000.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "c3aeb3c1b884eab80eb1ae477e409cb308a26c45e5192376f6d4cb9edca8e759",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2019-30/en_head_0000.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2154309118,
+   "path": "raw/redpajama-cc-1t/common_crawl/2020-05/en_head_0000.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "60bc431b267d234350c8fbc2f54fd565f5f131d9e557ad4c4afaeb727b807cac",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2020-05/en_head_0000.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2109852861,
+   "path": "raw/redpajama-cc-1t/common_crawl/2021-04/en_head_0000.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "c7cd192a14ed3b4964848a48484c5cb039acb1dd908a00277e3a75b6ec200d34",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2021-04/en_head_0000.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2177753057,
+   "path": "raw/redpajama-cc-1t/common_crawl/2022-05/en_head_0000.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "51c927c94c6290948c67f4560138c693918860f6a7aecabd30c1494cab3de0dc",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2022-05/en_head_0000.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2203807300,
+   "path": "raw/redpajama-cc-1t/common_crawl/2023-06/en_head_0000.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "be0ce8840f62db7a048b194c690917b2e25a463e9d62d5f0ffe2555856b598d9",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2023-06/en_head_0000.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2158979846,
+   "path": "raw/redpajama-cc-1t/common_crawl/2019-30/en_head_0001.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "b83e9b5d3c19d1459662abe857a5c87939a7b6fde2c3d0b9bf1eb93263cdfd65",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2019-30/en_head_0001.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2067795465,
+   "path": "raw/redpajama-cc-1t/common_crawl/2020-05/en_head_0001.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "65e2e7a3ba2618bfc0836a06d538f504ec565ee00f6776ee8c1e8cd246a76714",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2020-05/en_head_0001.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 1910452816,
+   "path": "raw/redpajama-cc-1t/common_crawl/2021-04/en_head_0001.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "2b63d5c05aceee82d28eb08799fd10e35c6fd9af2baf2a4850dd20daf3433770",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2021-04/en_head_0001.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2151337199,
+   "path": "raw/redpajama-cc-1t/common_crawl/2022-05/en_head_0001.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "9586ac5836b8fda94298f05921d32d878c3db09ed026d4d82d6a11ea44ab6fa1",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2022-05/en_head_0001.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2192969807,
+   "path": "raw/redpajama-cc-1t/common_crawl/2023-06/en_head_0001.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "c35944c9b3f77df0b3394a97a304e7385feb9c08acb76bcae2a001648781a8fd",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2023-06/en_head_0001.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2157127911,
+   "path": "raw/redpajama-cc-1t/common_crawl/2019-30/en_head_0002.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "79e21ac1b0c3a4563cb6e7cef858f3e57201ef63a6c0970ef3001d7390d2631c",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2019-30/en_head_0002.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2028491655,
+   "path": "raw/redpajama-cc-1t/common_crawl/2020-05/en_head_0002.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "ade58926ff2210cd8d06e67e435f950e412efcc9df6ed473677b781b3f85bb83",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2020-05/en_head_0002.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 1904434337,
+   "path": "raw/redpajama-cc-1t/common_crawl/2021-04/en_head_0002.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "6da825a75c7e104cad4b329a6a395a25cb07d2831d677ff072e6451afeee7e07",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2021-04/en_head_0002.json.gz.dedup.classifier.jsonl.zst"
+  },
+  {
+   "bytes": 2234449333,
+   "path": "raw/redpajama-cc-1t/common_crawl/2022-05/en_head_0002.json.gz.dedup.classifier.jsonl.zst",
+   "sha256": "3432226bd7864dd52dcffcd367ecc6831e9167e6edae6c1d27cdb178b60bea17",
+   "url": "https://data.together.xyz/redpajama-data-1T/v1.0.0/common_crawl/2022-05/en_head_0002.json.gz.dedup.classifier.jsonl.zst"
+  }
+ ],
+ "license": "Common Crawl WARC data, CC BY-NC 4.0 (Common Crawl data license); processed by RedPajama (togethercomputer/RedPajama-Data-1T v1.0.0, code Apache-2.0). Non-commercial use only.",
+ "n_files": 14,
+ "selection_rule": "first N_CC common_crawl files, round-robin over crawl dumps (sorted dumps, sorted files), from urls.txt order",
+ "source": "togethercomputer/RedPajama-Data-1T v1.0.0"
+}

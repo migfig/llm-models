@@ -1,0 +1,13 @@
+{
+ "mode": "single",
+ "world": 1,
+ "steps": 20,
+ "shape": "b4 s1024",
+ "device": "cuda:0",
+ "backend": "gloo",
+ "peak_vram_gib": 4.765,
+ "mean_step_ms": 296.1,
+ "total_s": 5.92,
+ "first_loss": 11.0,
+ "final_loss": 10.9375
+}

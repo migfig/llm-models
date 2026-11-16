@@ -1,0 +1,5356 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../runbook/">
+      
+      
+        <link rel="next" href="../storm-critique/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Glossary - llm-models</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="sky-blue" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#glossary-single-source-of-truth-for-terms" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="llm-models" class="md-header__button md-logo" aria-label="llm-models" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            llm-models
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Glossary
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="sky-blue" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="sky-blue" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-i-built-it/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How i built it
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../llm-from-scratch-roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Llm from scratch roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../runbook/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbook
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Glossary
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../storm-critique/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Storm critique
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../architecture/model-block/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../modules/data/common/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Modules
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../api/data/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="llm-models" class="md-nav__button md-logo" aria-label="llm-models" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    llm-models
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-i-built-it/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How i built it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-from-scratch-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Llm from scratch roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tokenization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokenization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tokenization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpe-byte-pair-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BPE (byte-pair encoding)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#token-vocabulary-vocab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        token / vocabulary (vocab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-tokenization-piece-regex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pre-tokenization ("piece" regex)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eos-bos-special-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EOS / BOS / special tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transformer-decoder-only-the-capstone-124m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transformer / decoder-only / the capstone ("124M")
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attention-causal-mha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        attention (causal MHA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gqa-grouped-query-attention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GQA (grouped-query attention)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rope-rotary-position-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RoPE (rotary position embeddings)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rmsnorm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RMSNorm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#swiglu-gelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SwiGLU / GELU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-norm-residual-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pre-norm / residual stream
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weight-tying" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weight tying
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Training">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-cross-entropy-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CE (cross-entropy loss)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perplexity-ppl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        perplexity (ppl)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adamw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdamW
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lr-warmup-cosine-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LR / warmup / cosine schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradient-accumulation-micro-batch-effective-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gradient accumulation / micro-batch / effective batch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradient-clipping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gradient clipping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint-atomic-resume-rng-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        checkpoint (atomic) / resume / RNG state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seed-determinism-hermetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        seed / determinism / hermetic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradient-checkpointing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gradient checkpointing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activation-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        activation (retention)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bf16-bfloat16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bf16 (bfloat16)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flops-tflops-toks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FLOPs / TFLOPS / tok/s
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oom-out-of-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OOM (out of memory)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gate-deviation-re-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gate / deviation / re-scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#corpus-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        corpus / provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cleaning-dedup-quality-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cleaning / dedup / quality filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shard-memmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shard / memmap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frozen-eval-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        frozen eval set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-training
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Post-training">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sft-supervised-fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SFT (supervised fine-tuning)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dpo-ppo-rlhf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DPO / PPO / RLHF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evaluation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcq-hellaswag-length-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ / HellaSwag / length normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serving">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prefill-decode-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prefill / decode step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kv-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KV cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sampling-temperature-top-k-top-p-nucleus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sampling: temperature / top-k / top-p (nucleus)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantization-int8-weight-only-dequant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        quantization (INT8, weight-only, dequant)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving-infra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving infra
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serving infra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vllm-hugging-face-hf-safetensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vLLM / Hugging Face (HF) / safetensors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ttft-latency-sse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TTFT / latency / SSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instrument-spec-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument (spec 002)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instrument (spec 002)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instrument-taps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        instrument / taps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware-ops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware / ops
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hardware / ops">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rtx-4060-ti-16-gb-the-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RTX 4060 Ti 16 GB / "the card"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llama-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llama-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tensorboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TensorBoard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datasets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#redpajama-commoncrawl-fineweb-openwebtext-owt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RedPajama / CommonCrawl / FineWeb / OpenWebText (OWT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ultrachat-200k" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UltraChat-200k
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chinchilla-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chinchilla scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storm-critique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storm critique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/model-block/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model block
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/tokenizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokenizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/training-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/common/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    common
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/clean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/dedup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dedup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    split
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/data/gpt2_ref/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpt2_ref
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eval
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Eval
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/eval/eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/eval/ppl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ppl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/eval/generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    generate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/eval/multiple_choice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    multiple_choice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/eval/hellaswag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    hellaswag
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Infer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/infer/kv_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kv_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/infer/quant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/infer/sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/instruments/bench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bench
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/instruments/mem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/instruments/ref_model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ref_model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Llm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Llm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/llm/norm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    norm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/llm/rope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/llm/attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    attention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/llm/mlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mlp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/llm/block/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    block
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/llm/gpt2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpt2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/llm/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posttrain
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Posttrain
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/posttrain/prepare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prepare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/posttrain/sft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/posttrain/dpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dpo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/posttrain/format_gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    format_gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/scripts/measure_env/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    measure_env
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/scripts/vllm_compare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vllm_compare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/scripts/gpu_phase8_gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpu_phase8_gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_8" id="__nav_8_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serve
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Serve
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/serve/server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/serve/explain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    explain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_9" id="__nav_8_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokenizer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tokenizer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/tokenizer/bpe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bpe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/tokenizer/tokenize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tokenize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/tokenizer/tokenizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tokenizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Train
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/train/ex02_mlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ex02_mlp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/train/train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    train
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/train/distributed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    distributed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/train/runio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    runio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/train/gpt2compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpt2compat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/train/smoke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    smoke
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/infer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Llm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/posttrain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posttrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/serve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/tokenizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokenizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tokenization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokenization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tokenization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bpe-byte-pair-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BPE (byte-pair encoding)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#token-vocabulary-vocab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        token / vocabulary (vocab)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-tokenization-piece-regex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pre-tokenization ("piece" regex)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eos-bos-special-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EOS / BOS / special tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Model architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#transformer-decoder-only-the-capstone-124m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        transformer / decoder-only / the capstone ("124M")
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#attention-causal-mha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        attention (causal MHA)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gqa-grouped-query-attention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GQA (grouped-query attention)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rope-rotary-position-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RoPE (rotary position embeddings)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rmsnorm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RMSNorm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#swiglu-gelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SwiGLU / GELU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pre-norm-residual-stream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pre-norm / residual stream
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#weight-tying" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weight tying
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Training
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Training">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ce-cross-entropy-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CE (cross-entropy loss)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#perplexity-ppl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        perplexity (ppl)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adamw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AdamW
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lr-warmup-cosine-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LR / warmup / cosine schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradient-accumulation-micro-batch-effective-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gradient accumulation / micro-batch / effective batch
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradient-clipping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gradient clipping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint-atomic-resume-rng-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        checkpoint (atomic) / resume / RNG state
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seed-determinism-hermetic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        seed / determinism / hermetic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradient-checkpointing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gradient checkpointing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#activation-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        activation (retention)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bf16-bfloat16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bf16 (bfloat16)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#flops-tflops-toks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FLOPs / TFLOPS / tok/s
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oom-out-of-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OOM (out of memory)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gate-deviation-re-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gate / deviation / re-scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data pipeline
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data pipeline">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#corpus-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        corpus / provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cleaning-dedup-quality-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        cleaning / dedup / quality filter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shard-memmap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        shard / memmap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frozen-eval-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        frozen eval set
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-training
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Post-training">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sft-supervised-fine-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SFT (supervised fine-tuning)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dpo-ppo-rlhf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DPO / PPO / RLHF
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evaluation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mcq-hellaswag-length-normalization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MCQ / HellaSwag / length normalization
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serving">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prefill-decode-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prefill / decode step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kv-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KV cache
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sampling-temperature-top-k-top-p-nucleus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sampling: temperature / top-k / top-p (nucleus)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantization-int8-weight-only-dequant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        quantization (INT8, weight-only, dequant)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#serving-infra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Serving infra
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Serving infra">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vllm-hugging-face-hf-safetensors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vLLM / Hugging Face (HF) / safetensors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ttft-latency-sse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TTFT / latency / SSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instrument-spec-002" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instrument (spec 002)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Instrument (spec 002)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instrument-taps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        instrument / taps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hardware-ops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hardware / ops
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Hardware / ops">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rtx-4060-ti-16-gb-the-card" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RTX 4060 Ti 16 GB / "the card"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#llama-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        llama-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tensorboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TensorBoard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Datasets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datasets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#redpajama-commoncrawl-fineweb-openwebtext-owt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RedPajama / CommonCrawl / FineWeb / OpenWebText (OWT)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ultrachat-200k" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UltraChat-200k
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#chinchilla-scaling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chinchilla scaling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="glossary-single-source-of-truth-for-terms">Glossary — single source of truth for terms<a class="headerlink" href="#glossary-single-source-of-truth-for-terms" title="Permanent link">&para;</a></h1>
+<p>Every abbreviation and jargon term used in this project, in three tiers:</p>
+<ul>
+<li><strong>ELI10</strong> — plain English, no other jargon (a non-technical reader can stop here).</li>
+<li><strong>Junior dev</strong> — the mechanics, with a link to the code in <em>this repo</em> that implements it.</li>
+<li><strong>ML engineer</strong> — the precise definition, the tradeoffs, and the specific
+  choice <em>this project</em> made and why.</li>
+</ul>
+<p>If a term is missing here, that is a bug in the docs: add it. Do not copy an
+entry into another document — link here instead.</p>
+<h2 id="tokenization">Tokenization<a class="headerlink" href="#tokenization" title="Permanent link">&para;</a></h2>
+<h3 id="bpe-byte-pair-encoding">BPE (byte-pair encoding)<a class="headerlink" href="#bpe-byte-pair-encoding" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A way to turn text into a list of short pieces the model can
+  number, like teaching a computer to chunk a sentence into common
+  word-parts ("un", "play", "ing") instead of dealing with letters. The
+  pieces are <em>learned from the data</em>: whatever chunks appear most often get
+  their own number.</li>
+<li><strong>Junior dev</strong>: The tokenizer's vocabulary is 256 base pieces (one per
+  byte) plus pieces created by a training loop that repeatedly merges the
+  most frequent adjacent pair. <code>tokenizer/bpe.py</code> trains it;
+  <code>tokenizer/tokenizer.py::encode</code> runs it at encode time (a left-to-right
+  rescan that re-applies learned merges, in <code>docs/modules/tokenizer/bpe.md</code>
+  and <code>docs/modules/tokenizer/tokenizer.md</code>).</li>
+<li><strong>ML engineer</strong>: Byte-level BPE: vocab = 256 bytes + 49,997 merges + 4
+  specials = 50,257, ids mirroring GPT-2's layout (decision D10). Merge
+  rule: most-frequent weighted adjacent pair, byte-order tie-break, lazy
+  max-heap (D12). The encoder is the <em>rescan</em> form (GPT-2 semantics), not a
+  position-keyed heap — the code comment in <code>tokenizer/tokenizer.py</code>
+  explicitly says a heap "drops pairs that shift left — do not optimize"
+  (D13).</li>
+</ul>
+<h3 id="token-vocabulary-vocab">token / vocabulary (vocab)<a class="headerlink" href="#token-vocabulary-vocab" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A token is one numbered piece of text after BPE chunking.
+  The vocabulary is the complete list of numbered pieces the model knows —
+  like the model's dictionary.</li>
+<li><strong>Junior dev</strong>: A token is a <code>uint32</code> id; the vocab is
+  <code>tokenizer/vocab.json</code> (string → id). Vocab size is 50,257. See
+  <code>docs/modules/tokenizer/tokenizer.md</code>.</li>
+<li><strong>ML engineer</strong>: Vocab size enters the parameter count (embedding rows)
+  and the init-sanity number ln(V) ≈ 10.825 (a random model's loss,
+  <code>train/train.py</code>). Here V = 50,257; ids 50253–50256 are the four
+  specials (D10).</li>
+</ul>
+<h3 id="pre-tokenization-piece-regex">pre-tokenization ("piece" regex)<a class="headerlink" href="#pre-tokenization-piece-regex" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Before the BPE chunking, text is first broken at rough
+  boundaries — words, numbers, punctuation — using a fixed list of rules.</li>
+<li><strong>Junior dev</strong>: The GPT-2 regex in <code>tokenizer/bpe.py::PIECE_RE</code>; each
+  match is a "piece" that is BPE-encoded independently, so word boundaries
+  match the GPT-2 reference exactly (D11).</li>
+<li><strong>ML engineer</strong>: Keeping the reference's pre-tokenizer makes compression
+  (tokens/char) directly comparable to GPT-2 on the same text. Special
+  strings are <em>not</em> matched mid-text (D14).</li>
+</ul>
+<h3 id="eos-bos-special-tokens">EOS / BOS / special tokens<a class="headerlink" href="#eos-bos-special-tokens" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Marker pieces added at fixed positions, like "end of
+  document". EOS marks a document's end in the training stream.</li>
+<li><strong>Junior dev</strong>: Four specials in <code>tokenizer/bpe.py::SPECIALS</code>
+  (pad/mask/BOS/EOS, ids 50253–50256). <code>encode(add_eos=True)</code> appends;
+  <code>decode(skip_specials=True)</code> drops; strict decode raises on a special.
+  <code>tokenizer/tokenize.py</code> terminates every document with EOS (50256).</li>
+<li><strong>ML engineer</strong>: EOS-as-doc-boundary is what makes token shards
+  document-consistent (D15). Unlike GPT-2, specials are API-level only and
+  never matched in running text (D14).</li>
+</ul>
+<h2 id="model-architecture">Model architecture<a class="headerlink" href="#model-architecture" title="Permanent link">&para;</a></h2>
+<h3 id="transformer-decoder-only-the-capstone-124m">transformer / decoder-only / the capstone ("124M")<a class="headerlink" href="#transformer-decoder-only-the-capstone-124m" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The model is a machine that reads the numbered pieces one by
+  one and, at each step, predicts the next piece — like an autocomplete
+  that learned statistics of a 30 GB text dump. "124M" is its size: the
+  number of adjustable knobs (parameters), ~124 million.</li>
+<li><strong>Junior dev</strong>: <code>llm/model.py::Model</code> with the <code>CAPSTONE</code> config:
+  embedding → 12 <code>Block</code>s → final norm → lm_head. "Decoder-only" means it
+  only ever predicts the next token, given earlier ones (a causal mask in
+  attention). Full picture: <code>docs/architecture/pipeline.md</code> and
+  <code>docs/modules/llm/model.md</code>.</li>
+<li><strong>ML engineer</strong>: 12 layers × 768 dim × 12 heads (d_head 64), full MHA
+  (kv = 12), SwiGLU MLP width 2048, tied embedding/lm_head → 123,551,232
+  params (research R5; the param formula is asserted in
+  <code>tests/test_llm_model.py</code>; untied would be 162.1M — D17).</li>
+</ul>
+<h3 id="attention-causal-mha">attention (causal MHA)<a class="headerlink" href="#attention-causal-mha" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: At each step the model can "look back" over the pieces it has
+  seen so far and decide which ones matter for predicting the next one —
+  like re-reading parts of a sentence to decide what comes next. "Causal"
+  means it can only look backwards.</li>
+<li><strong>Junior dev</strong>: Q/K/V projections, RoPE on q/k, explicit causal mask,
+  softmax — all written out by hand in <code>llm/attention.py</code> (deliberately not
+  a fused kernel, D18). Doc: <code>docs/modules/llm/attention.md</code>.</li>
+<li><strong>ML engineer</strong>: Multi-head attention; heads = 12, d_head = 64, scale
+  1/√d_head. Explicit structure is a load-bearing choice: the memory model
+  (<code>instruments/mem.py</code>) accounts for the softmax's retained output and
+  freed score matrix (the 2HBS² term) against exactly this code.</li>
+</ul>
+<h3 id="gqa-grouped-query-attention">GQA (grouped-query attention)<a class="headerlink" href="#gqa-grouped-query-attention" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A space-saving trick for the model's memory-keeping: several
+  "look-back" channels share one set of notes instead of each keeping its
+  own.</li>
+<li><strong>Junior dev</strong>: <code>llm/attention.py</code>: k/v are projected to <code>kv_dim</code>,
+  broadcast to query heads with <code>repeat_interleave</code>. The capstone runs
+  full MHA (n_kv = n_heads = 12), so the code path exists but the payoff
+  is zero here (D22).</li>
+<li><strong>ML engineer</strong>: GQA shrinks the KV cache by n_heads/n_kv_heads
+  (<code>infer/kv_cache.py</code> stores k/v in kv-head space). Full MHA was chosen
+  for the 124M-class geometry (D17/D22); GQA is what larger models use.</li>
+</ul>
+<h3 id="rope-rotary-position-embeddings">RoPE (rotary position embeddings)<a class="headerlink" href="#rope-rotary-position-embeddings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A way of telling the model <em>where</em> a word is in the sentence
+  by rotating its numbers according to position, so the model notices
+  <em>relative</em> distance between words rather than absolute positions.</li>
+<li><strong>Junior dev</strong>: <code>llm/rope.py::RotaryEmbedding</code> rotates each adjacent
+  pair of the head dim by position × θᵢ (θᵢ = 10000^(−2i/d)); cos/sin
+  tables are built lazily per device and extend — no max sequence length.
+  Doc: <code>docs/modules/llm/rope.md</code>.</li>
+<li><strong>ML engineer</strong>: Su et al. 2021. Norm-preserving; (q_a·q_b) depends only
+  on a − b, so relative position without a learned position table;
+  extrapolation is "longer table". Chosen over learned positions because
+  learned tables (GPT-2) are the compatibility cost paid in <code>llm/gpt2.py</code>
+  (D21, D50).</li>
+</ul>
+<h3 id="rmsnorm">RMSNorm<a class="headerlink" href="#rmsnorm" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A normalizer: before each block of processing, it rescales
+  the model's working numbers so their overall size stays comparable, like
+  keeping the volume at a constant level.</li>
+<li><strong>Junior dev</strong>: <code>llm/norm.py::RMSNorm</code> — x / rms(x) · weight, no mean
+  subtraction, fp32 internals, output dtype matches input. One learned
+  vector, init ones.</li>
+<li><strong>ML engineer</strong>: Zhang &amp; Sennrich 2019. Cheaper/more stable than
+  LayerNorm for this recipe; the GPT-2-compatible reference uses
+  LayerNorm (D23, D50). Pre-norm placement (before each sublayer) is what
+  makes the 1/√(2L) branch-init stabilizing argument work (D20).</li>
+</ul>
+<h3 id="swiglu-gelu">SwiGLU / GELU<a class="headerlink" href="#swiglu-gelu" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The "thinking" part of each block: a nonlinearity that lets
+  the model decide what the looked-up information should turn into.</li>
+<li><strong>Junior dev</strong>: <code>llm/mlp.py::MLP</code> — <code>W3(silu(W1 x) ⊙ W2 x)</code>, width 2048
+  = (8/3)·d rounded to 128, no biases. The GPT-2 reference uses GELU
+  (<code>llm/gpt2.py</code>).</li>
+<li><strong>ML engineer</strong>: Shazeer 2020 gated linear unit; the 8/3 width keeps the
+  2/3·d·m FLOP account of a plain MLP (D23). GELU is the GPT-2 original.</li>
+</ul>
+<h3 id="pre-norm-residual-stream">pre-norm / residual stream<a class="headerlink" href="#pre-norm-residual-stream" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The block layout: each part works on a fresh copy and hands
+  back its improvement, which gets added to a running total — the total is
+  the "residual stream".</li>
+<li><strong>Junior dev</strong>: <code>llm/block.py</code> — <code>x = x + attn(a_norm(x))</code> then
+  <code>x = x + mlp(f_norm(x))</code>. The two writes back to the stream (attn.o,
+  mlp.w3) get the 1/√(2L) init scale (D19, D20).</li>
+<li><strong>ML engineer</strong>: Pre-norm keeps the residual stream well-scaled so
+  branch outputs (init N(0,0.02), scaled) accumulate coherently over 12
+  layers; post-norm was the pre-2020 regime. The init-ablation test
+  falsifies removing the scale (<code>docs/notes/init-ablation.csv</code>).</li>
+</ul>
+<h3 id="weight-tying">weight tying<a class="headerlink" href="#weight-tying" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Reusing the same table of numbers in two places (turning text
+  into numbers at the start, and turning numbers back into text at the
+  end) instead of keeping two copies.</li>
+<li><strong>Junior dev</strong>: <code>llm/model.py</code> — <code>self.lm_head.weight = self.transform.weight</code>
+  when <code>tie_weights</code>. Saves V·D params (50,257×768).</li>
+<li><strong>ML engineer</strong>: Keeps 12L×768d in the 124M class (162.1M untied, D17).
+  It is also what <code>infer/quant.py</code> refuses to dequantize (D49).</li>
+</ul>
+<h2 id="training">Training<a class="headerlink" href="#training" title="Permanent link">&para;</a></h2>
+<h3 id="ce-cross-entropy-loss">CE (cross-entropy loss)<a class="headerlink" href="#ce-cross-entropy-loss" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The score of "how surprised was the model" for each wrong
+  guess. Lower is better; training is the process of nudging the knobs to
+  lower it.</li>
+<li><strong>Junior dev</strong>: <code>F.cross_entropy</code> in <code>train/train.py</code> (training loop)
+  and <code>eval/ppl.py</code> (eval). One scalar per token position.</li>
+<li><strong>ML engineer</strong>: Negative log-likelihood of the true token under the
+  model's softmax, averaged over positions; ln(V) ≈ 10.825 is the random
+  baseline and the init-sanity anchor (D29). "Nats" are its units: a loss
+  of 3.77 means ~3.77 nats of surprise per token on the frozen set.</li>
+</ul>
+<h3 id="perplexity-ppl">perplexity (ppl)<a class="headerlink" href="#perplexity-ppl" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The loss translated into "the model is this-many-times as
+  surprised as a perfect guesser would be". A single number summarizing
+  how well the model predicts text. Lower is better; 43.5 is where this
+  project's model ended up on its own test set.</li>
+<li><strong>Junior dev</strong>: <code>ppl = exp(loss)</code> in <code>eval/ppl.py::PplResult</code>; the
+  harness computes it on the frozen 10M-token set
+  (<code>docs/modules/eval/ppl.md</code>).</li>
+<li><strong>ML engineer</strong>: exp(mean NLL) over a <em>fixed</em> token set that is an
+  instrument, never tuned against (D8). Final: 3.773387 / 43.5272
+  (<code>runs/20261104-capstone/evals.jsonl</code>). The OWT-anchor comparison
+  (3.0 ± 0.05) is recorded as target, not gate, after the cross-distribution
+  re-scope (deviation #9, D33).</li>
+</ul>
+<h3 id="adamw">AdamW<a class="headerlink" href="#adamw" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The knob-turner: an optimization algorithm that decides,
+  after every measurement, how to nudge each of the 124 million knobs.</li>
+<li><strong>Junior dev</strong>: <code>torch.optim.AdamW</code> in <code>train/train.py</code>; betas and
+  weight decay from config. Also in <code>train/ex02_mlp.py</code>.</li>
+<li><strong>ML engineer</strong>: Adam with decoupled weight decay. In this stack it
+  keeps m/v in param dtype (bf16) → 8 B/param optimizer state, which the
+  memory model relies on (D24).</li>
+</ul>
+<h3 id="lr-warmup-cosine-schedule">LR / warmup / cosine schedule<a class="headerlink" href="#lr-warmup-cosine-schedule" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The learning rate is how hard to nudge the knobs each turn.
+  Warmup starts gently and ramps up; then the rate eases down along a
+  smooth curve to the end of training.</li>
+<li><strong>Junior dev</strong>: <code>train/train.py::get_lr</code> — linear warmup, cosine decay
+  to <code>lr.min × base</code>, horizon = max_steps (nanoGPT shape). LR is captured
+  in checkpoints and checked on resume (D27, D30).</li>
+<li><strong>ML engineer</strong>: The capstone's exact values live in the run's
+  <code>config.json</code>; the reference curve's LR (~2e-4–2.5e-4) is a
+  best-evidence number, chart-era value unrecoverable (deviation #8).</li>
+</ul>
+<h3 id="gradient-accumulation-micro-batch-effective-batch">gradient accumulation / micro-batch / effective batch<a class="headerlink" href="#gradient-accumulation-micro-batch-effective-batch" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The model learns from "64 sentences at a time", but the
+  machine can only hold 8 in memory — so it reads 8, takes notes, forgets
+  the page, reads the next 8, … and only turns the knobs once all 64's
+  notes are combined.</li>
+<li><strong>Junior dev</strong>: <code>train/train.py</code>: <code>grad_accum</code> × <code>micro_batch</code> = 8 × 8
+  rows of seq 1024 → 65,536 tokens/optimizer-step. b64×s1024 single
+  forward predicts 20.77 GiB and doesn't fit (deviation #7, D26).</li>
+<li><strong>ML engineer</strong>: One AdamW step per 65,536 tokens, same as the reference
+  (nanoGPT used 12×1024×5). Optimizer dynamics unchanged; the micro-shape
+  8×1024 is what <code>instruments/mem.py</code> was calibrated on.</li>
+</ul>
+<h3 id="gradient-clipping">gradient clipping<a class="headerlink" href="#gradient-clipping" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A speed limiter: if the combined "nudge" gets too large, it
+  is scaled down before the knobs turn, so one weird sentence can't wreck
+  the model.</li>
+<li><strong>Junior dev</strong>: <code>train/train.py</code> — global-norm clip at <code>grad_clip</code>
+  (1.0 in the capstone config).</li>
+<li><strong>ML engineer</strong>: Standard stability measure; grad-norm stability
+  (0.25×–4× the post-warmup median) is itself a run gate in <code>run.md</code>.</li>
+</ul>
+<h3 id="checkpoint-atomic-resume-rng-state">checkpoint (atomic) / resume / RNG state<a class="headerlink" href="#checkpoint-atomic-resume-rng-state" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A checkpoint is a full save-game: model knobs, optimizer
+  state, the dice-roll state, and the step number — so a crash or a laptop
+  sleep costs nothing. "Atomic" means the save file either exists
+  completely or not at all.</li>
+<li><strong>Junior dev</strong>: <code>train/runio.py</code> — stage to <code>.tmp</code>, fsync, rename;
+  retain last 3 + final (D31). Resume restores model + optimizer + full
+  RNG (numpy global = data stream, torch, cuda) and validates the LR point
+  (D30). The crash runbook: <code>docs/notes/crash-runbook.md</code>.</li>
+<li><strong>ML engineer</strong>: "A half-written checkpoint is a bug, never a state"
+  (D31). A resume that loses RNG state loses the run (D30). Incidents
+  append to <code>incidents.jsonl</code>.</li>
+</ul>
+<h3 id="seed-determinism-hermetic">seed / determinism / hermetic<a class="headerlink" href="#seed-determinism-hermetic" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A "seed" is the number you pick before rolling the dice;
+  pick the same seed and the dice fall the same way. "Deterministic"
+  means rerunning gives byte-identical results; "hermetic" means the
+  experiment uses no outside data at all.</li>
+<li><strong>Junior dev</strong>: All data-side randomness goes through the numpy GLOBAL
+  RNG (<code>train/train.py::TokenStream</code>, captured in checkpoints); shard
+  order is stateless arithmetic from the data seed. Hermetic gates:
+  <code>train/smoke.py</code>, <code>train/distributed.py</code>, <code>tests/test_determinism.py</code>.</li>
+<li><strong>ML engineer</strong>: Determinism is load-bearing for the frozen-eval
+  contract (D8) and the format gate's byte-identical before-side
+  (D38/D43).</li>
+</ul>
+<h3 id="gradient-checkpointing">gradient checkpointing<a class="headerlink" href="#gradient-checkpointing" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A memory-saving trick: forget the intermediate notes and
+  recompute them when needed, trading extra compute for less RAM.</li>
+<li><strong>Junior dev</strong>: <code>train/train.py</code> (<code>grad_checkpointing</code> config,
+  <code>torch.utils.checkpoint</code> in <code>llm/model.py::forward</code>). Mutually
+  exclusive with the KV cache and with taps.</li>
+<li><strong>ML engineer</strong>: Only the (L+1) block boundaries stay resident; measured:
+  the recompute transient never exceeds the CE-moment peak at b8/s1024
+  (<code>instruments/mem.py</code> — re-validate if shapes move).</li>
+</ul>
+<h3 id="activation-retention">activation (retention)<a class="headerlink" href="#activation-retention" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The scratch paper the math leaves behind while backpropagating
+  — the model has to keep some intermediate results until the gradients
+  pass back through them.</li>
+<li><strong>Junior dev</strong>: See <code>instruments/mem.py</code> docstring — the per-layer
+  retention set traced from <code>instruments/ref_model.py</code> autograd liveness.</li>
+<li><strong>ML engineer</strong>: The act term of the memory model: q,k,v,o outputs
+  2E(2D+2kv), SwiGLU 8mE, RMSNorm 12DE, softmax z 2HBS² (the y scores are
+  freed). This is why the attention must stay explicit (D18).</li>
+</ul>
+<h3 id="bf16-bfloat16">bf16 (bfloat16)<a class="headerlink" href="#bf16-bfloat16" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A compact number format (half the digits of the usual one)
+  that trades precision for speed and memory on the graphics card.</li>
+<li><strong>Junior dev</strong>: <code>model.bfloat16()</code> in <code>train/train.py</code>; logits/CE math
+  promoted to fp32 where it matters (<code>eval/ppl.py</code>, sampling in
+  <code>infer/sampling.py</code>).</li>
+<li><strong>ML engineer</strong>: The whole training stack is bf16 including AdamW m/v
+  (D24). Eval perplexity and sampling are fp32 regardless (D48, D35).</li>
+</ul>
+<h3 id="flops-tflops-toks">FLOPs / TFLOPS / tok/s<a class="headerlink" href="#flops-tflops-toks" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: FLOPs = the count of arithmetic steps the model does;
+  TFLOPS = a trillion of them per second (the machine's speed);
+  tokens/second = how many word-pieces the model turns out per second
+  (its useful speed).</li>
+<li><strong>Junior dev</strong>: <code>FLOPS_PER_TOKEN = 6</code> (2N attention + 4N SwiGLU) in
+  <code>train/train.py</code> and <code>instruments/bench.py</code>; throughput per step in
+  <code>log.jsonl</code>.</li>
+<li><strong>ML engineer</strong>: Sustained TFLOPS measured by <code>instruments/bench.py</code>
+  (matmul ceiling + full-model); the "10–20 TFLOPS" prior is ground truth
+  in <code>docs/notes/env.md</code>.</li>
+</ul>
+<h3 id="oom-out-of-memory">OOM (out of memory)<a class="headerlink" href="#oom-out-of-memory" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Asking the card to hold more numbers than it physically can —
+  the run crashes with an "out of memory" error.</li>
+<li><strong>Junior dev</strong>: The fit check that prevents it: <code>train/train.py</code>
+  compares <code>instruments/mem.py</code>'s prediction to (free VRAM − 1 GiB) before
+  training starts (D28).</li>
+<li><strong>ML engineer</strong>: b64×s1024 = 20.77 GiB predicted → the grad-accumulation
+  re-scope (deviation #7). DDP b8×1024 OOM in the lab was a memory-math
+  probe (deviations, hardware section).</li>
+</ul>
+<h3 id="gate-deviation-re-scope">gate / deviation / re-scope<a class="headerlink" href="#gate-deviation-re-scope" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A "gate" is a pre-agreed pass mark for a stage of the
+  project ("the model must reach score X before we move on"). A
+  "deviation" is a logged change of plan, written down at the moment it
+  happens, with reasons. A "re-scope" is a gate changed because the
+  original mark was unpassable or unfair.</li>
+<li><strong>Junior dev</strong>: Gates are pytest tests in <code>tests/</code> plus checks in
+  <code>run.md</code>; deviations/re-scopes: <code>runs/deviations.md</code> (the canonical log,
+  including the T046 in-distribution re-scope, #9).</li>
+<li><strong>ML engineer</strong>: Gate discipline is the project's epistemics: a number
+  in <code>how-i-built-it.md</code> is traceable to a <code>run.md</code> to a <code>log.jsonl</code> to a
+  test. The T046 re-scope (OWT anchor → in-distribution gates) is the
+  worked example (D33).</li>
+</ul>
+<h2 id="data-pipeline">Data pipeline<a class="headerlink" href="#data-pipeline" title="Permanent link">&para;</a></h2>
+<h3 id="corpus-provenance">corpus / provenance<a class="headerlink" href="#corpus-provenance" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The corpus is the ~30 GB pile of web text the model was
+  trained on. Provenance is its paperwork: exactly which files, from
+  where, with which licenses, and which hash proves they're untouched.</li>
+<li><strong>Junior dev</strong>: <code>data/provenance.md</code> — source + license for 100% of
+  on-disk paths; <code>data/download.py --verify</code> re-hashes against official
+  SHA256SUMS.</li>
+<li><strong>ML engineer</strong>: 14 CommonCrawl files from RedPajama-1T v1.0.0 (CC
+  slice) + a FineWeb-100BT reference slice (published-rate sanity only,
+  D1/D2). The eval set is drawn from the <em>same</em> CC family — which is what
+  made the OWT anchor gate cross-distribution (deviation #9).</li>
+</ul>
+<h3 id="cleaning-dedup-quality-filter">cleaning / dedup / quality filter<a class="headerlink" href="#cleaning-dedup-quality-filter" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Three rounds of tidying the raw web text: remove junk and
+  non-English, delete exact duplicates, then keep only the top ~30% by a
+  quality score.</li>
+<li><strong>Junior dev</strong>: <code>data/clean.py</code> (fixed rules: length 40–100k chars,
+  URL density ≤ 0.2, ASCII ≥ 0.75), <code>data/dedup.py</code> (exact line, first
+  occurrence wins, dup rate measured twice), <code>data/quality.py</code> (0.5
+  stopword + 0.3 symbol + 0.2 line-length, 30th-percentile cut). Docs:
+  <code>docs/modules/data/</code>.</li>
+<li><strong>ML engineer</strong>: Each stage's pass rate is measured and compared against
+  published FineWeb-Edu rates (D4–D6); the whole chain is deterministic
+  and byte-identical on rerun (roadmap Phase 2 exit (a)).</li>
+</ul>
+<h3 id="shard-memmap">shard / memmap<a class="headerlink" href="#shard-memmap" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The 30 GB of text is stored as many small fixed-size files
+  ("shards") so any machine can process a piece without loading the whole
+  pile. "Memmap" = reading those files from the OS without copying into
+  program memory.</li>
+<li><strong>Junior dev</strong>: Parquet shards <code>65,536</code> rows (<code>data/common.py</code>); token
+  shards uint32 LE 100M tokens (<code>tokenizer/tokenize.py</code>); readers via
+  <code>np.memmap</code> in <code>train/train.py::TokenStream</code>.</li>
+<li><strong>ML engineer</strong>: Streaming is a hard contract: the corpus never fits in
+  RAM by design (D3); the 65,536-row cap is a measured swap-thrash bound.</li>
+</ul>
+<h3 id="frozen-eval-set">frozen eval set<a class="headerlink" href="#frozen-eval-set" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A fixed test exam the model takes repeatedly. It is frozen —
+  hashed and locked — so the score is always measured with the same
+  pencil, and nobody can accidentally grade a different exam.</li>
+<li><strong>Junior dev</strong>: <code>data/eval_tokens/eval.bin</code> — exactly 10,000,000
+  tokens, sha256-anchored in <code>contracts/frozen-eval-set.md</code>;
+  <code>eval/eval.py</code> and <code>train/train.py</code> both refuse to run on a mismatched
+  hash (D8).</li>
+<li><strong>ML engineer</strong>: Doc-terminated, deterministic mid-doc truncation;
+  extended (never shrunk) via <code>data/eval/manifest.json</code>. The step-0 eval
+  is the init-sanity check; the final is the headline number (3.773387 /
+  43.5272).</li>
+</ul>
+<h2 id="post-training">Post-training<a class="headerlink" href="#post-training" title="Permanent link">&para;</a></h2>
+<h3 id="sft-supervised-fine-tuning">SFT (supervised fine-tuning)<a class="headerlink" href="#sft-supervised-fine-tuning" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: After learning the statistics of the web, the model gets a
+  second, smaller course of "good chat examples" so it learns to answer
+  questions the way people expect.</li>
+<li><strong>Junior dev</strong>: <code>posttrain/sft.py</code> — continues from the capstone final
+  checkpoint on UltraChat-200k shards; loss only on assistant tokens
+  (prompt masked). Docs: <code>docs/modules/posttrain/</code>.</li>
+<li><strong>ML engineer</strong>: Masked next-token loss, same effective batch/shape as
+  pretrain; step-0 eval must match the recorded pretrain value within
+  0.05 nats; final in-run eval gated at ≤ 1.05× pretrain ppl,
+  like-for-like (D39–D41).</li>
+</ul>
+<h3 id="dpo-ppo-rlhf">DPO / PPO / RLHF<a class="headerlink" href="#dpo-ppo-rlhf" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Ways to teach a model what a <em>human prefers</em> between two
+  answers. PPO is the original (an RL loop, complicated); DPO is a
+  shortcut that skips the loop by comparing the model's own odds of the
+  preferred vs rejected answer; RLHF = "trained using human feedback".</li>
+<li><strong>Junior dev</strong>: <code>posttrain/dpo.py::dpo_loss</code> — the DPO loss from
+  scratch, BCE-with-logits form, reference policy frozen by definition;
+  property-tested in <code>tests/test_dpo.py</code>. PPO/RLHF are <em>not</em> implemented
+  here (roadmap: "at least conceptually").</li>
+<li><strong>ML engineer</strong>: L = −log σ(β(log π(y_w|x) − log π(y_l|x) − log π_ref
+  (y_w|x) + log π_ref(y_l|x))). Only the loss is in scope (D42); the SFT
+  format gate (T060) is the project's actual post-training quality bar
+  (D43).</li>
+</ul>
+<h2 id="evaluation">Evaluation<a class="headerlink" href="#evaluation" title="Permanent link">&para;</a></h2>
+<h3 id="mcq-hellaswag-length-normalization">MCQ / HellaSwag / length normalization<a class="headerlink" href="#mcq-hellaswag-length-normalization" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Multiple-choice test: for each question the model rates how
+  likely each candidate answer is, and the best-scoring one wins.
+  HellaSwag is a published 10k-question commonsense quiz. "Length
+  normalization" corrects for longer answers naturally scoring slightly
+  higher.</li>
+<li><strong>Junior dev</strong>: <code>eval/multiple_choice.py</code> — completion-style scoring
+  (CE over ending tokens only), <code>acc</code> (argmin total nats) and <code>acc_norm</code>
+  (nats/token) both reported; <code>eval/hellaswag.py</code> loads the val set.</li>
+<li><strong>ML engineer</strong>: Pinned format v1 (phase-6.md); "don't fiddle per
+  model" — one harness for our model and the GPT-2 anchor (D36/D37).</li>
+</ul>
+<h2 id="serving">Serving<a class="headerlink" href="#serving" title="Permanent link">&para;</a></h2>
+<h3 id="prefill-decode-step">prefill / decode step<a class="headerlink" href="#prefill-decode-step" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Two phases of answering: first the model reads the whole
+  question at once ("prefill"), then writes the answer one word-piece at
+  a time, one step per piece ("decode").</li>
+<li><strong>Junior dev</strong>: <code>serve/server.py::Engine</code> — <code>prefill()</code> = encode + one
+  forward into a fresh <code>KVCache</code>; <code>step()</code> = sample + one 1-token decode
+  forward. One prefill + N decodes per request, exactly (D45).</li>
+<li><strong>ML engineer</strong>: The prefill on a fresh cache runs the masked window
+  (bit-identical to the uncached path); decode steps attend over the
+  established cache with no mask (every stored key is causal-valid) —
+  <code>llm/attention.py</code>. The equivalence test pins this pattern.</li>
+</ul>
+<h3 id="kv-cache">KV cache<a class="headerlink" href="#kv-cache" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The model's notes on everything it has read so far, kept in
+  memory so it doesn't re-read the question for every word of the answer.
+  Its size grows one line per generated token — that's the cost of speed.</li>
+<li><strong>Junior dev</strong>: <code>infer/kv_cache.py::KVCache</code> — pre-allocated,
+  append-only, per layer; <code>begin/store/keys/values</code>. Bytes/token =
+  2·L·h_kv·d_head·dtype (asserted in <code>tests/test_kv_cache.py</code>).</li>
+<li><strong>ML engineer</strong>: Stored in kv-head space, so GQA shrinks it by
+  h/h_kv; the capstone's full MHA still costs ~2 MiB per 1024 tokens
+  (D47, D22). One cache per request; the engine is single-request
+  (D44).</li>
+</ul>
+<h3 id="sampling-temperature-top-k-top-p-nucleus">sampling: temperature / top-k / top-p (nucleus)<a class="headerlink" href="#sampling-temperature-top-k-top-p-nucleus" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Three dials on how picky or random the answer is.
+  Temperature: low = safe and repetitive, high = adventurous. Top-k: only
+  consider the k most likely next pieces. Top-p: consider the smallest
+  group whose likelihoods add up to p (the "nucleus") — adapts to how
+  sure or unsure the model is.</li>
+<li><strong>Junior dev</strong>: <code>infer/sampling.py</code> — filter order is pinned:
+  temperature → top-k → top-p → renormalized softmax, all fp32, no RNG in
+  the filter (RNG lives in <code>sample_token</code>); degenerate cases (T→0, k=1,
+  p=1) are defined, not discovered (D48).</li>
+<li><strong>ML engineer</strong>: The nucleus keeps ranks 0..r_cross where
+  cum[r] ≤ c* = first cum ≥ p. The instrument streams the <em>actual</em>
+  filtered distribution per step (<code>serve/explain.py::nucleus_event</code>).</li>
+</ul>
+<h3 id="quantization-int8-weight-only-dequant">quantization (INT8, weight-only, dequant)<a class="headerlink" href="#quantization-int8-weight-only-dequant" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Compressing the model's numbers: storing each knob with
+  fewer digits (8 instead of 16) makes it half as big; "dequant" is
+  converting the compact digits back when a computation needs them.</li>
+<li><strong>Junior dev</strong>: <code>infer/quant.py</code> — per-channel symmetric int8:
+  scale[r] = max|W[r]|/127, out = (x @ Qᵀ)·scale (fp32 GEMM on a readable
+  dequant path); the tied embedding/head stays bf16 (D49).</li>
+<li><strong>ML engineer</strong>: Weight-only: activations stay in model dtype; the
+  per-row scale factors out of the dot product so the dequant GEMM is
+  exactly x @ W_hatᵀ. Error bound pinned in <code>tests/test_quant.py</code>.
+  GPTQ/AWQ (weight-only <em>quantized GEMMs</em>) and INT4 are roadmap-phase
+  mentions, not implemented here.</li>
+</ul>
+<h2 id="serving-infra">Serving infra<a class="headerlink" href="#serving-infra" title="Permanent link">&para;</a></h2>
+<h3 id="vllm-hugging-face-hf-safetensors">vLLM / Hugging Face (HF) / safetensors<a class="headerlink" href="#vllm-hugging-face-hf-safetensors" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: vLLM is a battle-tested answer engine others use; Hugging
+  Face is the main public library of models; safetensors is a safe
+  on-disk format for model weights.</li>
+<li><strong>Junior dev</strong>: <code>train/gpt2compat.py</code> exports HF-layout
+  <code>model.safetensors</code> + tokenizer files so vLLM can serve the reference;
+  <code>scripts/vllm_compare.py</code> runs the 20-prompt comparison against the
+  hand-rolled server.</li>
+<li><strong>ML engineer</strong>: vLLM cannot serve the RoPE/RMSNorm/SwiGLU capstone
+  as-is → the GPT-2-compatible reference run exists purely for the
+  comparison (deviation #4, D50). The comparison measures both stacks the
+  same way (same prompts, same measurement hooks, D45).</li>
+</ul>
+<h3 id="ttft-latency-sse">TTFT / latency / SSE<a class="headerlink" href="#ttft-latency-sse" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: TTFT = how long until the first answer word appears;
+  latency = until the last. SSE = the streaming pipe that lets words
+  arrive one by one instead of waiting for the whole answer.</li>
+<li><strong>Junior dev</strong>: <code>serve/server.py</code> — one JSON line per request
+  (<code>{ttft_s, latency_s, tok_s}</code>), definitions pinned in the module
+  docstring; SSE is a step-driven generator (D46).</li>
+<li><strong>ML engineer</strong>: The hooks exist so the vLLM comparison is
+  like-for-like (D45/D50); both stacks measured identically.</li>
+</ul>
+<h2 id="instrument-spec-002">Instrument (spec 002)<a class="headerlink" href="#instrument-spec-002" title="Permanent link">&para;</a></h2>
+<h3 id="instrument-taps">instrument / taps<a class="headerlink" href="#instrument-taps" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A transparent window into the running model: the same
+  answers as before, plus live views of the internal numbers — attention,
+  layer states, the sampling dice — so you can <em>watch</em> it think.</li>
+<li><strong>Junior dev</strong>: <code>serve/explain.py</code> — <code>TapCollector</code> receives values from
+  optional <code>tap</code> arguments at the exact lines where the model computes
+  them (<code>llm/attention.py</code>, <code>llm/block.py</code>); encoders only reduce (pool
+  ≤ 64, uint8+base64); the frontend (<code>frontend/src/</code>) renders them.
+  Walkthrough: <code>specs/002-llm-visual-explainer/quickstart.md</code>.</li>
+<li><strong>ML engineer</strong>: FR-013 — every value is a real model value; missing
+  fields are omitted, never faked. <code>tap=None</code> is exactly the old code
+  path; <code>debug:false</code> is byte-identical (D51–D53).</li>
+</ul>
+<h2 id="hardware-ops">Hardware / ops<a class="headerlink" href="#hardware-ops" title="Permanent link">&para;</a></h2>
+<h3 id="rtx-4060-ti-16-gb-the-card">RTX 4060 Ti 16 GB / "the card"<a class="headerlink" href="#rtx-4060-ti-16-gb-the-card" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: The one graphics card everything runs on: 16 GB of fast
+  memory. Everything about the project's size choices (124M, micro-batch
+  8×1024, bf16) is constrained by it.</li>
+<li><strong>Junior dev</strong>: <code>docs/notes/env.md</code> (the measured ground truth: VRAM,
+  TFLOPS, thermals); the operating rule — stop llama-server before GPU
+  work (D56).</li>
+<li><strong>ML engineer</strong>: The fit check (D28) and the memory model (D24/D25)
+  make the card's limits <em>predicted</em> rather than discovered; 51.03 h
+  wall / 2.44 USD on it for the capstone (README).</li>
+</ul>
+<h3 id="llama-server">llama-server<a class="headerlink" href="#llama-server" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A separate program the user runs on the same card to serve
+  other models. It must be stopped before this project uses the card —
+  that's a standing operating rule.</li>
+<li><strong>Junior dev</strong>: <code>docs/notes/env.md</code> (the stop/start procedure); the
+  fit check in <code>train/train.py</code> prints exactly this advice when VRAM is
+  short (D56).</li>
+<li><strong>ML engineer</strong>: No code enforces it (single user, documented); the
+  crash runbook covers what to do when a run dies mid-flight.</li>
+</ul>
+<h3 id="tensorboard">TensorBoard<a class="headerlink" href="#tensorboard" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A dashboard that plots the training's numbers (loss, speed,
+  memory) as live charts.</li>
+<li><strong>Junior dev</strong>: <code>events/</code> dir per run (<code>train/runio.py</code> creates it;
+  <code>train/train.py</code> writes scalars); <code>tensorboard --logdir runs/&lt;run&gt;/events</code>.
+  Wandb was deliberately omitted — local run, no account (D32).</li>
+<li><strong>ML engineer</strong>: "The roadmap's dashboard" role, filled by TB.</li>
+</ul>
+<h2 id="datasets">Datasets<a class="headerlink" href="#datasets" title="Permanent link">&para;</a></h2>
+<h3 id="redpajama-commoncrawl-fineweb-openwebtext-owt">RedPajama / CommonCrawl / FineWeb / OpenWebText (OWT)<a class="headerlink" href="#redpajama-commoncrawl-fineweb-openwebtext-owt" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: Names of famous text collections other projects train on.
+  Ours is a slice of CommonCrawl (the raw web) via the RedPajama
+  release; FineWeb is a published cleaned set used as a quality benchmark
+  only; OpenWebText is the old standard set the published comparison
+  numbers were made on.</li>
+<li><strong>Junior dev</strong>: Sources in <code>data/provenance.md</code>; the CC-slice selection
+  rule (round-robin over 5 crawl dumps) is recorded there and in
+  <code>data/download.py</code>.</li>
+<li><strong>ML engineer</strong>: The OWT vs CC distinction is why the original gate
+  failed cross-distribution and was re-scoped (deviation #9, D33):
+  3.7734 on our frozen CC set vs 3.0 ± 0.05 OWT anchor, our 1B→2B
+  descent 0.086 nats vs the reference's 0.25 — the data-entropy floor is
+  the dominant effect, not under-training or LR.</li>
+</ul>
+<h3 id="ultrachat-200k">UltraChat-200k<a class="headerlink" href="#ultrachat-200k" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A published collection of 200k real human–AI chat
+  conversations (MIT license) used as the "good chat" course in the
+  fine-tuning stage.</li>
+<li><strong>Junior dev</strong>: <code>posttrain/prepare.py</code> — clean pass (valid turns →
+  encode → length/response filters → dedup → shuffle) → masked s-<em>/m-</em>
+  shards. Pass rates per stage in <code>runs/20261108-sft/</code>.</li>
+<li><strong>ML engineer</strong>: Chosen for license cleanliness (MIT) and size; the SFT
+  format v1 pinned in <code>docs/notes/phase-7.md</code> (D40/D41).</li>
+</ul>
+<h3 id="chinchilla-scaling">Chinchilla scaling<a class="headerlink" href="#chinchilla-scaling" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>ELI10</strong>: A published rule of thumb: to train a model well, data and
+  size should grow together in proportion. (Used as background for the
+  2B-token / 124M choice.)</li>
+<li><strong>Junior dev</strong>: Referenced in the roadmap (training phase) for the
+  tokens↔params balance.</li>
+<li><strong>ML engineer</strong>: Not directly used as a sizing tool here — the capstone
+  size is fixed by the "124M class" comparability goal (D17); Chinchilla
+  is context for why 2B tokens on 124M is over-trained by that rule
+  (small model, big data), which is exactly the nanoGPT reference recipe.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/javascript/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

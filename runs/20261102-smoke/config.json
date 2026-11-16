@@ -1,0 +1,38 @@
+{
+  "batch": 8,
+  "checkpoint_interval": 50,
+  "data_paths": {
+    "eval_manifest_hash": "none (frozen eval set lands in US2)",
+    "train_shard": "random(int64, vocab=50257, batch=8, seq=1024, seed=1234, in-memory)"
+  },
+  "dim": 768,
+  "grad_checkpointing": true,
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_free_at_start_gb": 15.52
+  },
+  "lr": {
+    "base": 0.0002,
+    "min": 1.0,
+    "shape": "constant",
+    "warmup_steps": 0
+  },
+  "mlp_width": 2048,
+  "n_heads": 12,
+  "n_kv_heads": 12,
+  "n_layers": 12,
+  "precision": "bf16",
+  "seeds": {
+    "data": 1234,
+    "dropout": 1234,
+    "init": 1234,
+    "rng": 1234
+  },
+  "seq_len": 1024,
+  "tie_weights": true,
+  "tokenizer": {
+    "path": "token/vocab.json (built in Phase 3; vocab size pinned now)",
+    "vocab_size": 50257
+  },
+  "vocab": 50257
+}

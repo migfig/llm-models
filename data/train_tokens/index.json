@@ -1,0 +1,608 @@
+{
+ "shards": [
+  {
+   "file": "t-000-000.bin",
+   "n_tokens": 99998468,
+   "n_docs": 61690,
+   "n_bytes": 474758463
+  },
+  {
+   "file": "t-000-001.bin",
+   "n_tokens": 99997641,
+   "n_docs": 62777,
+   "n_bytes": 474480593
+  },
+  {
+   "file": "t-000-002.bin",
+   "n_tokens": 99999668,
+   "n_docs": 62576,
+   "n_bytes": 474956506
+  },
+  {
+   "file": "t-000-003.bin",
+   "n_tokens": 99996085,
+   "n_docs": 62283,
+   "n_bytes": 474503632
+  },
+  {
+   "file": "t-000-004.bin",
+   "n_tokens": 99994957,
+   "n_docs": 62616,
+   "n_bytes": 473917778
+  },
+  {
+   "file": "t-000-005.bin",
+   "n_tokens": 99999499,
+   "n_docs": 62701,
+   "n_bytes": 473959319
+  },
+  {
+   "file": "t-000-006.bin",
+   "n_tokens": 99999002,
+   "n_docs": 63170,
+   "n_bytes": 473970733
+  },
+  {
+   "file": "t-000-007.bin",
+   "n_tokens": 99997942,
+   "n_docs": 63027,
+   "n_bytes": 473951329
+  },
+  {
+   "file": "t-000-008.bin",
+   "n_tokens": 99999175,
+   "n_docs": 62196,
+   "n_bytes": 473305645
+  },
+  {
+   "file": "t-000-009.bin",
+   "n_tokens": 99992811,
+   "n_docs": 61881,
+   "n_bytes": 473730353
+  },
+  {
+   "file": "t-000-010.bin",
+   "n_tokens": 99999853,
+   "n_docs": 61597,
+   "n_bytes": 473670877
+  },
+  {
+   "file": "t-000-011.bin",
+   "n_tokens": 99999451,
+   "n_docs": 62035,
+   "n_bytes": 473895868
+  },
+  {
+   "file": "t-000-012.bin",
+   "n_tokens": 99989615,
+   "n_docs": 62337,
+   "n_bytes": 474175981
+  },
+  {
+   "file": "t-000-013.bin",
+   "n_tokens": 99999094,
+   "n_docs": 61683,
+   "n_bytes": 474053406
+  },
+  {
+   "file": "t-000-014.bin",
+   "n_tokens": 99999845,
+   "n_docs": 61677,
+   "n_bytes": 474107423
+  },
+  {
+   "file": "t-000-015.bin",
+   "n_tokens": 99999024,
+   "n_docs": 62191,
+   "n_bytes": 474376013
+  },
+  {
+   "file": "t-000-016.bin",
+   "n_tokens": 99999598,
+   "n_docs": 63302,
+   "n_bytes": 474646965
+  },
+  {
+   "file": "t-000-017.bin",
+   "n_tokens": 99998222,
+   "n_docs": 63152,
+   "n_bytes": 474643717
+  },
+  {
+   "file": "t-000-018.bin",
+   "n_tokens": 99997421,
+   "n_docs": 62755,
+   "n_bytes": 474025940
+  },
+  {
+   "file": "t-000-019.bin",
+   "n_tokens": 99999661,
+   "n_docs": 62263,
+   "n_bytes": 473977805
+  },
+  {
+   "file": "t-000-020.bin",
+   "n_tokens": 99999892,
+   "n_docs": 61308,
+   "n_bytes": 473418322
+  },
+  {
+   "file": "t-000-021.bin",
+   "n_tokens": 99999239,
+   "n_docs": 55141,
+   "n_bytes": 473585204
+  },
+  {
+   "file": "t-000-022.bin",
+   "n_tokens": 99999891,
+   "n_docs": 55064,
+   "n_bytes": 474018163
+  },
+  {
+   "file": "t-000-023.bin",
+   "n_tokens": 99998741,
+   "n_docs": 55281,
+   "n_bytes": 474566176
+  },
+  {
+   "file": "t-000-024.bin",
+   "n_tokens": 99997316,
+   "n_docs": 55703,
+   "n_bytes": 474325126
+  },
+  {
+   "file": "t-000-025.bin",
+   "n_tokens": 99999270,
+   "n_docs": 55541,
+   "n_bytes": 474029633
+  },
+  {
+   "file": "t-000-026.bin",
+   "n_tokens": 99999974,
+   "n_docs": 56261,
+   "n_bytes": 474111239
+  },
+  {
+   "file": "t-000-027.bin",
+   "n_tokens": 99993392,
+   "n_docs": 57110,
+   "n_bytes": 473904732
+  },
+  {
+   "file": "t-000-028.bin",
+   "n_tokens": 99996944,
+   "n_docs": 56431,
+   "n_bytes": 474278215
+  },
+  {
+   "file": "t-000-029.bin",
+   "n_tokens": 99986076,
+   "n_docs": 57104,
+   "n_bytes": 473978338
+  },
+  {
+   "file": "t-000-030.bin",
+   "n_tokens": 99999322,
+   "n_docs": 56709,
+   "n_bytes": 474020205
+  },
+  {
+   "file": "t-000-031.bin",
+   "n_tokens": 99999972,
+   "n_docs": 56208,
+   "n_bytes": 473603607
+  },
+  {
+   "file": "t-000-032.bin",
+   "n_tokens": 99996573,
+   "n_docs": 56856,
+   "n_bytes": 474109415
+  },
+  {
+   "file": "t-000-033.bin",
+   "n_tokens": 99999483,
+   "n_docs": 57401,
+   "n_bytes": 474076746
+  },
+  {
+   "file": "t-000-034.bin",
+   "n_tokens": 99999477,
+   "n_docs": 56598,
+   "n_bytes": 474241845
+  },
+  {
+   "file": "t-000-035.bin",
+   "n_tokens": 99990364,
+   "n_docs": 56903,
+   "n_bytes": 474174521
+  },
+  {
+   "file": "t-000-036.bin",
+   "n_tokens": 99995990,
+   "n_docs": 56758,
+   "n_bytes": 473987015
+  },
+  {
+   "file": "t-000-037.bin",
+   "n_tokens": 99995400,
+   "n_docs": 57663,
+   "n_bytes": 474535423
+  },
+  {
+   "file": "t-000-038.bin",
+   "n_tokens": 99999722,
+   "n_docs": 57500,
+   "n_bytes": 474404389
+  },
+  {
+   "file": "t-000-039.bin",
+   "n_tokens": 99997782,
+   "n_docs": 56451,
+   "n_bytes": 473504041
+  },
+  {
+   "file": "t-000-040.bin",
+   "n_tokens": 99999483,
+   "n_docs": 59691,
+   "n_bytes": 474069982
+  },
+  {
+   "file": "t-000-041.bin",
+   "n_tokens": 99999413,
+   "n_docs": 73820,
+   "n_bytes": 475989907
+  },
+  {
+   "file": "t-000-042.bin",
+   "n_tokens": 99999884,
+   "n_docs": 73477,
+   "n_bytes": 475797916
+  },
+  {
+   "file": "t-000-043.bin",
+   "n_tokens": 99999576,
+   "n_docs": 73435,
+   "n_bytes": 475784693
+  },
+  {
+   "file": "t-000-044.bin",
+   "n_tokens": 99998406,
+   "n_docs": 71591,
+   "n_bytes": 475314680
+  },
+  {
+   "file": "t-000-045.bin",
+   "n_tokens": 99999863,
+   "n_docs": 63777,
+   "n_bytes": 474224158
+  },
+  {
+   "file": "t-000-046.bin",
+   "n_tokens": 99999337,
+   "n_docs": 63852,
+   "n_bytes": 474320301
+  },
+  {
+   "file": "t-000-047.bin",
+   "n_tokens": 99997082,
+   "n_docs": 63789,
+   "n_bytes": 474667368
+  },
+  {
+   "file": "t-000-048.bin",
+   "n_tokens": 99996545,
+   "n_docs": 64192,
+   "n_bytes": 474422162
+  },
+  {
+   "file": "t-000-049.bin",
+   "n_tokens": 99990526,
+   "n_docs": 64170,
+   "n_bytes": 474682837
+  },
+  {
+   "file": "t-000-050.bin",
+   "n_tokens": 99998613,
+   "n_docs": 63313,
+   "n_bytes": 474656831
+  },
+  {
+   "file": "t-000-051.bin",
+   "n_tokens": 99999190,
+   "n_docs": 62695,
+   "n_bytes": 474507879
+  },
+  {
+   "file": "t-000-052.bin",
+   "n_tokens": 99998739,
+   "n_docs": 64018,
+   "n_bytes": 474349556
+  },
+  {
+   "file": "t-000-053.bin",
+   "n_tokens": 99997965,
+   "n_docs": 63176,
+   "n_bytes": 474350907
+  },
+  {
+   "file": "t-000-054.bin",
+   "n_tokens": 99999932,
+   "n_docs": 63097,
+   "n_bytes": 474673233
+  },
+  {
+   "file": "t-000-055.bin",
+   "n_tokens": 99998835,
+   "n_docs": 62564,
+   "n_bytes": 473899424
+  },
+  {
+   "file": "t-000-056.bin",
+   "n_tokens": 99998007,
+   "n_docs": 62778,
+   "n_bytes": 474239013
+  },
+  {
+   "file": "t-000-057.bin",
+   "n_tokens": 99999983,
+   "n_docs": 63142,
+   "n_bytes": 474229730
+  },
+  {
+   "file": "t-000-058.bin",
+   "n_tokens": 99999425,
+   "n_docs": 62876,
+   "n_bytes": 474231317
+  },
+  {
+   "file": "t-000-059.bin",
+   "n_tokens": 99999894,
+   "n_docs": 62861,
+   "n_bytes": 474314807
+  },
+  {
+   "file": "t-000-060.bin",
+   "n_tokens": 99999887,
+   "n_docs": 63609,
+   "n_bytes": 474647795
+  },
+  {
+   "file": "t-000-061.bin",
+   "n_tokens": 99999955,
+   "n_docs": 66023,
+   "n_bytes": 474897902
+  },
+  {
+   "file": "t-000-062.bin",
+   "n_tokens": 99999909,
+   "n_docs": 65443,
+   "n_bytes": 474218448
+  },
+  {
+   "file": "t-000-063.bin",
+   "n_tokens": 99998963,
+   "n_docs": 66209,
+   "n_bytes": 474618348
+  },
+  {
+   "file": "t-000-064.bin",
+   "n_tokens": 99998771,
+   "n_docs": 65512,
+   "n_bytes": 474375144
+  },
+  {
+   "file": "t-000-065.bin",
+   "n_tokens": 99999190,
+   "n_docs": 65529,
+   "n_bytes": 474378299
+  },
+  {
+   "file": "t-000-066.bin",
+   "n_tokens": 99997673,
+   "n_docs": 64851,
+   "n_bytes": 474992571
+  },
+  {
+   "file": "t-000-067.bin",
+   "n_tokens": 99999639,
+   "n_docs": 65169,
+   "n_bytes": 474880168
+  },
+  {
+   "file": "t-000-068.bin",
+   "n_tokens": 99994081,
+   "n_docs": 65559,
+   "n_bytes": 474584453
+  },
+  {
+   "file": "t-000-069.bin",
+   "n_tokens": 99999137,
+   "n_docs": 65452,
+   "n_bytes": 474862658
+  },
+  {
+   "file": "t-000-070.bin",
+   "n_tokens": 99991779,
+   "n_docs": 64107,
+   "n_bytes": 474955997
+  },
+  {
+   "file": "t-000-071.bin",
+   "n_tokens": 99999454,
+   "n_docs": 64070,
+   "n_bytes": 474979842
+  },
+  {
+   "file": "t-000-072.bin",
+   "n_tokens": 99999981,
+   "n_docs": 64502,
+   "n_bytes": 475318153
+  },
+  {
+   "file": "t-000-073.bin",
+   "n_tokens": 99999410,
+   "n_docs": 64259,
+   "n_bytes": 474913806
+  },
+  {
+   "file": "t-000-074.bin",
+   "n_tokens": 99999908,
+   "n_docs": 63825,
+   "n_bytes": 474998611
+  },
+  {
+   "file": "t-000-075.bin",
+   "n_tokens": 99999562,
+   "n_docs": 64777,
+   "n_bytes": 474767182
+  },
+  {
+   "file": "t-000-076.bin",
+   "n_tokens": 99998398,
+   "n_docs": 64844,
+   "n_bytes": 474775599
+  },
+  {
+   "file": "t-000-077.bin",
+   "n_tokens": 99999516,
+   "n_docs": 64315,
+   "n_bytes": 475013492
+  },
+  {
+   "file": "t-000-078.bin",
+   "n_tokens": 99997939,
+   "n_docs": 64583,
+   "n_bytes": 474874152
+  },
+  {
+   "file": "t-000-079.bin",
+   "n_tokens": 99999749,
+   "n_docs": 64512,
+   "n_bytes": 474478294
+  },
+  {
+   "file": "t-000-080.bin",
+   "n_tokens": 99999424,
+   "n_docs": 64260,
+   "n_bytes": 474418388
+  },
+  {
+   "file": "t-000-081.bin",
+   "n_tokens": 99998127,
+   "n_docs": 64424,
+   "n_bytes": 474349133
+  },
+  {
+   "file": "t-000-082.bin",
+   "n_tokens": 99999812,
+   "n_docs": 64783,
+   "n_bytes": 474931631
+  },
+  {
+   "file": "t-000-083.bin",
+   "n_tokens": 99999037,
+   "n_docs": 64846,
+   "n_bytes": 474661545
+  },
+  {
+   "file": "t-000-084.bin",
+   "n_tokens": 99989586,
+   "n_docs": 66388,
+   "n_bytes": 475761609
+  },
+  {
+   "file": "t-000-085.bin",
+   "n_tokens": 99999165,
+   "n_docs": 66201,
+   "n_bytes": 475350321
+  },
+  {
+   "file": "t-000-086.bin",
+   "n_tokens": 99999765,
+   "n_docs": 66680,
+   "n_bytes": 475355608
+  },
+  {
+   "file": "t-000-087.bin",
+   "n_tokens": 99995915,
+   "n_docs": 66113,
+   "n_bytes": 474939943
+  },
+  {
+   "file": "t-000-088.bin",
+   "n_tokens": 99999563,
+   "n_docs": 66227,
+   "n_bytes": 475266463
+  },
+  {
+   "file": "t-000-089.bin",
+   "n_tokens": 99998527,
+   "n_docs": 66766,
+   "n_bytes": 475422432
+  },
+  {
+   "file": "t-000-090.bin",
+   "n_tokens": 99998401,
+   "n_docs": 65978,
+   "n_bytes": 475727963
+  },
+  {
+   "file": "t-000-091.bin",
+   "n_tokens": 99997718,
+   "n_docs": 66222,
+   "n_bytes": 475662681
+  },
+  {
+   "file": "t-000-092.bin",
+   "n_tokens": 99998854,
+   "n_docs": 66410,
+   "n_bytes": 475662825
+  },
+  {
+   "file": "t-000-093.bin",
+   "n_tokens": 99992490,
+   "n_docs": 66754,
+   "n_bytes": 475695934
+  },
+  {
+   "file": "t-000-094.bin",
+   "n_tokens": 99999050,
+   "n_docs": 66526,
+   "n_bytes": 475792766
+  },
+  {
+   "file": "t-000-095.bin",
+   "n_tokens": 99999159,
+   "n_docs": 65199,
+   "n_bytes": 475149711
+  },
+  {
+   "file": "t-000-096.bin",
+   "n_tokens": 99999119,
+   "n_docs": 65201,
+   "n_bytes": 475206680
+  },
+  {
+   "file": "t-000-097.bin",
+   "n_tokens": 99995004,
+   "n_docs": 65449,
+   "n_bytes": 475344839
+  },
+  {
+   "file": "t-000-098.bin",
+   "n_tokens": 89588978,
+   "n_docs": 58652,
+   "n_bytes": 425767149
+  }
+ ],
+ "totals": {
+  "n_tokens": 9889393145,
+  "n_shards": 99,
+  "n_docs": 6224443,
+  "n_bytes": 46932705937
+ },
+ "tokenizer": {
+  "vocab_size": 50257,
+  "vocab_sha256": "63c4403b144de48d6da9000ccbcb8ed5d3b813d48ae060fb79d66965aa8f9635"
+ }
+}

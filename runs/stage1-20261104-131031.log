@@ -1,0 +1,49 @@
+=== stage1 start 2026-11-04T13:10:31-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 44
+=== [A] 60s window run (12 steps)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user_name/code/apps/python/llm-models/train/train.py", line 450, in <module>
+    main()
+    ~~~~^^
+  File "/home/user_name/code/apps/python/llm-models/train/train.py", line 444, in main
+    train_run(cfg, Path(a.config).parent)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/train/train.py", line 290, in train_run
+    loss0, ppl0 = evaluate(model, ev, device, vocab)
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/user_name/code/apps/python/llm-models/train/train.py", line 187, in evaluate
+    nll = F.cross_entropy(model(x).view(-1, vocab), y.view(-1), reduction="sum")
+                          ~~~~~^^^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/user_name/code/apps/python/llm-models/llm/model.py", line 66, in forward
+    h = self.transform(x)
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        self.sparse,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/functional.py", line 2615, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected tensor for argument #1 'indices' to have one of the following scalar types: Long, Int; but got CUDAUInt32Type instead (while checking arguments for embedding)
+=== final numbers
+window: (no log)
+pilot: (no log)
+=== stage1 done 2026-11-04T13:10:34-07:00  STATUS=11  log: runs/stage1-20261104-131031.log

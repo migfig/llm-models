@@ -1,0 +1,39 @@
+=== phase12-kvrerun start 2026-11-10 17:32:31 -0700 ===
+git: 0040280
+free: 16019 MiB
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/user_name/code/apps/python/llm-models/.venv-dry/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user_name/code/apps/python/llm-models
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_eval_harness.py::test_memorized_toy_model_scores_90 PASSED    [ 16%]
+tests/test_eval_reference.py::test_gpt2_within_3pt_of_published PASSED   [ 33%]
+tests/test_kv_cache.py::test_cache_byte_math PASSED                      [ 50%]
+tests/test_kv_cache.py::test_equivalence_small_cpu PASSED                [ 66%]
+tests/test_kv_cache.py::test_equivalence_capstone_fp32_64_tokens PASSED  [ 83%]
+tests/test_kv_cache.py::test_generation_256_benchmark PASSED             [100%]
+
+============================= slowest 15 durations =============================
+155.97s call     tests/test_eval_reference.py::test_gpt2_within_3pt_of_published
+107.74s call     tests/test_eval_harness.py::test_memorized_toy_model_scores_90
+5.32s call     tests/test_kv_cache.py::test_generation_256_benchmark
+2.30s call     tests/test_kv_cache.py::test_equivalence_capstone_fp32_64_tokens
+0.63s setup    tests/test_eval_harness.py::test_memorized_toy_model_scores_90
+0.17s teardown tests/test_eval_reference.py::test_gpt2_within_3pt_of_published
+0.17s teardown tests/test_eval_harness.py::test_memorized_toy_model_scores_90
+0.14s teardown tests/test_kv_cache.py::test_generation_256_benchmark
+0.13s teardown tests/test_kv_cache.py::test_cache_byte_math
+0.13s teardown tests/test_kv_cache.py::test_equivalence_small_cpu
+0.13s teardown tests/test_kv_cache.py::test_equivalence_capstone_fp32_64_tokens
+0.04s call     tests/test_kv_cache.py::test_equivalence_small_cpu
+0.01s call     tests/test_kv_cache.py::test_cache_byte_math
+
+(2 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================== 6 passed in 275.83s (0:04:35) =========================
+
+=== phase12-kvrerun end 2026-11-10 17:37:10 -0700 ===
+log: logs/phase12-kvrerun-20261110-173231.log
+STATUS=0

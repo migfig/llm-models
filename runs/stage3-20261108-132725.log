@@ -1,0 +1,132 @@
+=== stage3 start 2026-11-08T13:27:25-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 47
+=== [A] single-process baseline (20 steps)
+{"mode": "single", "world": 1, "steps": 20, "shape": "b8 s1024", "device": "cuda:0", "backend": "gloo", "peak_vram_gib": 8.799, "mean_step_ms": 611.4, "total_s": 12.23, "first_loss": 11.0, "final_loss": 10.9375}
+=== [B] DDP 2 procs / 1 GPU (20 steps, gloo — NCCL forbids 2 ranks per GPU)
+W1108 13:27:41.445000 614659 torch/distributed/run.py:874]
+W1108 13:27:41.445000 614659 torch/distributed/run.py:874] *****************************************
+W1108 13:27:41.445000 614659 torch/distributed/run.py:874] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1108 13:27:41.445000 614659 torch/distributed/run.py:874] *****************************************
+[rank0]:[W1108 13:27:44.347502342 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 824180736 bytes (free: 96075776, total: 16809590784).
+[rank0]:[W1108 13:27:44.730250633 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 824180736 bytes (free: 121241600, total: 16809590784).
+[rank1]:[W1108 13:27:44.731235364 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 824180736 bytes (free: 121241600, total: 16809590784).
+[rank1]:[W1108 13:27:44.735199270 CUDACachingAllocator.cpp:3933] memory allocation failed with OOM on device 0 while trying to allocate 824180736 bytes (free: 146407424, total: 16809590784).
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank0]:   File "<frozen runpy>", line 88, in _run_code
+[rank0]:   File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 188, in <module>
+[rank0]:     main()
+[rank0]:     ~~~~^^
+[rank0]:   File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 183, in main
+[rank0]:     run(args.mode, args.steps, args.batch, args.seq, args.out,
+[rank0]:     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:         args.device, args.backend)
+[rank0]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 134, in run
+[rank0]:     loss = F.cross_entropy(model(x).view(-1, VOCAB), y.reshape(-1))
+[rank0]:   File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/functional.py", line 3555, in cross_entropy
+[rank0]:     return torch._C._nn.cross_entropy_loss(
+[rank0]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+[rank0]:         input,
+[rank0]:         ^^^^^^
+[rank0]:     ...<5 lines>...
+[rank0]:         label_smoothing,
+[rank0]:         ^^^^^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 786.00 MiB. GPU 0 has a total capacity of 15.66 GiB of which 115.62 MiB is free. Including non-PyTorch memory, this process has 7.36 GiB memory in use. Process 614691 has 8.13 GiB memory in use. Of the allocated memory 7.02 GiB is allocated by PyTorch, and 175.64 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "<frozen runpy>", line 198, in _run_module_as_main
+[rank1]:   File "<frozen runpy>", line 88, in _run_code
+[rank1]:   File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 188, in <module>
+[rank1]:     main()
+[rank1]:     ~~~~^^
+[rank1]:   File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 183, in main
+[rank1]:     run(args.mode, args.steps, args.batch, args.seq, args.out,
+[rank1]:     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:         args.device, args.backend)
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 136, in run
+[rank1]:     loss.backward()  # DDP/FSDP all-reduce fires here
+[rank1]:     ~~~~~~~~~~~~~^^
+[rank1]:   File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/_tensor.py", line 623, in backward
+[rank1]:     torch.autograd.backward(
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         self, gradient, retain_graph, create_graph, inputs=inputs
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/autograd/__init__.py", line 395, in backward
+[rank1]:     _engine_run_backward(
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~^
+[rank1]:         tensors,
+[rank1]:         ^^^^^^^^
+[rank1]:     ...<5 lines>...
+[rank1]:         accumulate_grad=True,
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/autograd/graph.py", line 979, in _engine_run_backward
+[rank1]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+[rank1]:            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:         t_outputs, *args, **kwargs
+[rank1]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]:     )  # Calls into the C++ engine to run the backward pass
+[rank1]:     ^
+[rank1]: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 786.00 MiB. GPU 0 has a total capacity of 15.66 GiB of which 139.62 MiB is free. Process 614690 has 7.36 GiB memory in use. Including non-PyTorch memory, this process has 8.13 GiB memory in use. Of the allocated memory 7.79 GiB is allocated by PyTorch, and 177.21 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+W1108 13:27:45.331000 614659 torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 614691 closing signal SIGTERM
+E1108 13:27:45.363000 614659 torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 0 (pid: 614690) of binary: /home/user_name/code/apps/python/llm-models/.venv/bin/python
+Traceback (most recent call last):
+  File "/home/user_name/code/apps/python/llm-models/.venv/bin/torchrun", line 10, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 367, in wrapper
+    return f(*args, **kwargs)
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/distributed/run.py", line 1028, in main
+    run(args)
+    ~~~^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/distributed/run.py", line 1019, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 194, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 383, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError:
+============================================================
+train.distributed FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-08_13:27:45
+  host      : laptop1
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 614691)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-08_13:27:45
+  host      : laptop1
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 614690)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+WARNING: DDP on CUDA failed — CPU fallback (gloo)
+W1108 13:27:46.420000 614719 torch/distributed/run.py:874]
+W1108 13:27:46.420000 614719 torch/distributed/run.py:874] *****************************************
+W1108 13:27:46.420000 614719 torch/distributed/run.py:874] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1108 13:27:46.420000 614719 torch/distributed/run.py:874] *****************************************

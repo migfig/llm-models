@@ -1,0 +1,4 @@
+{"step": 500, "eval_loss": 6.258858, "eval_ppl": 522.6219}
+{"step": 1000, "eval_loss": 5.372939, "eval_ppl": 215.4953}
+{"step": 1500, "eval_loss": 5.019278, "eval_ppl": 151.302}
+{"step": 1526, "eval_loss": 5.017153, "eval_ppl": 150.9809}

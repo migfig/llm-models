@@ -1,0 +1,50 @@
+# US5 T048/T049 — 100M-token pilot (roadmap Phase 5 milestone 2).
+# Effective batch: 64 x 1024 = 65,536 tokens/optimizer-step (research R6 pin),
+# realized as grad_accum x (micro_batch x seq_len) micro-batches (deviation #7).
+# Run: python -m train.train --config runs/20261104-pilot/config.yml
+n_layers: 12
+dim: 768
+n_heads: 12
+n_kv_heads: 12
+mlp_width: 2048
+vocab: 50257
+tie_weights: true
+
+data_paths:
+  train_shard: data/train_tokens        # 99 x ~100M-token uint32 shards (US2)
+  eval_manifest_hash: "254185f943a1409c70e7a9ba9017d5769ec73f93e4b053f3e6777af3e73b8d4a"
+eval_file: data/eval_tokens/eval.bin   # frozen 10M-token set (US2)
+
+tokenizer:
+  path: tokenizer/
+  vocab_size: 50257
+
+precision: bfloat16
+lr:
+  base: 2.0e-4
+  warmup_steps: 1000
+  shape: cosine
+  min: 0.1                # min LR = 10% of base (roadmap full-run recipe)
+
+batch: 64                 # effective tokens-per-step / seq_len (pinned)
+seq_len: 1024
+micro_batch: 8            # micro-batch rows; 8 x 8 x 1024 = 65,536 tokens/step
+grad_accum: 8
+grad_checkpointing: true
+grad_clip: 1.0
+betas: [0.9, 0.95]
+weight_decay: 0.1
+eval_batch: 8
+
+checkpoint_interval: 500
+eval_interval: 500
+max_steps: 1526           # 1526 x 65,536 = 100,007,936 tokens (~100M)
+
+seeds:
+  data: 42
+  init: 13
+  rng: 7
+  dropout: 11             # model has no dropout layers; contract seed
+
+usd_per_kwh: 0.40
+hardware: {}              # filled by the harness (measured GPU + free VRAM)

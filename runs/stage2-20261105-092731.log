@@ -1,0 +1,19 @@
+=== stage2 start 2026-11-05T09:27:31-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 26
+=== [A] T045 resume proof (3 x 150-step real runs, ~40 min)
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/user_name/code/apps/python/llm-models/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user_name/code/apps/python/llm-models
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_pilot_gate.py::test_pilot_resume_continuity PASSED            [100%]
+
+======================== 1 passed in 2943.16s (0:49:03) ========================
+=== [B] capstone run: 30,518 steps, ~43 h (checkpoints every 500, evals every 1000)
+runs/20261104-capstone/log.jsonl already exists — the log appends; never merge runs into one dir. Delete the dir or use a new path.
+=== final numbers
+pilot: steps 1526/1526 | train 11.0000 -> 5.0469 | peak 3.47 GiB | 10876 tok/s | evals @500:6.2589 @1000:5.3729 @1500:5.0193 @1526:5.0172
+capstone: steps 806/30518 | train 11.0000 -> 5.5078 | peak 3.47 GiB | 11056 tok/s | evals @0:10.9946
+=== stage2 done 2026-11-05T10:16:36-07:00  STATUS=22  log: runs/stage2-20261105-092731.log

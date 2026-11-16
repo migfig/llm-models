@@ -1,0 +1,108 @@
+=== stage1 start 2026-11-04T13:28:00-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 39
+=== [A] 60s window run (12 steps)
+step 12/12  loss 10.9453  grad 10.051  10942 tok/s  8.11 TFLOPS  peak 3.46 GiB
+  eval @ 12: loss 10.9489  ppl 56892.837
+=== [A'] window self-check
+window OK: 12 steps | loss 11.0000 -> 10.9453 | peak 3.46 GiB (mem.py 3.60) | 10942 tok/s | 8.11 TFLOPS
+=== [B] pilot run: 1526 steps, ~2.2 h (checkpoints 500/1000/1500/final, evals 500/1000/1500/final)
+step 50/1526  loss 9.7344  grad 2.945  10960 tok/s  8.13 TFLOPS  peak 3.47 GiB
+step 100/1526  loss 9.1641  grad 2.099  10975 tok/s  8.14 TFLOPS  peak 3.47 GiB
+step 150/1526  loss 8.6719  grad 1.816  10987 tok/s  8.14 TFLOPS  peak 3.47 GiB
+step 200/1526  loss 8.0039  grad 1.579  11052 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 250/1526  loss 7.3711  grad 1.273  11037 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 300/1526  loss 7.0547  grad 1.630  11055 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 350/1526  loss 6.7695  grad 1.289  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 400/1526  loss 6.5938  grad 1.271  11056 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 450/1526  loss 6.3008  grad 1.386  11048 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 500/1526  loss 6.2344  grad 1.396  11067 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 500: loss 6.2589  ppl 522.622
+step 550/1526  loss 6.0586  grad 1.332  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 600/1526  loss 6.0156  grad 1.322  11056 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 650/1526  loss 5.8672  grad 1.271  11046 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 700/1526  loss 5.6602  grad 1.357  11050 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 750/1526  loss 5.7070  grad 1.260  11050 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 800/1526  loss 5.5977  grad 1.004  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 850/1526  loss 5.5703  grad 1.078  11057 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 900/1526  loss 5.4180  grad 0.994  11070 tok/s  8.21 TFLOPS  peak 3.47 GiB
+step 950/1526  loss 5.2969  grad 0.968  11060 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1000/1526  loss 5.2695  grad 0.968  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 1000: loss 5.3729  ppl 215.495
+step 1050/1526  loss 5.2109  grad 0.836  11057 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1100/1526  loss 5.2109  grad 0.808  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1150/1526  loss 5.1133  grad 0.895  11047 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1200/1526  loss 5.1797  grad 0.815  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1250/1526  loss 5.0391  grad 0.859  11060 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1300/1526  loss 4.9805  grad 0.750  11066 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1350/1526  loss 5.0156  grad 0.784  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1400/1526  loss 4.9297  grad 0.746  11057 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1450/1526  loss 4.9375  grad 0.744  11053 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1500/1526  loss 4.9297  grad 0.758  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 1500: loss 5.0193  ppl 151.302
+step 1526/1526  loss 5.0469  grad 0.743  10876 tok/s  8.06 TFLOPS  peak 3.47 GiB
+  eval @ 1526: loss 5.0172  ppl 150.981
+=== [C] gates: T045 (incl. ~40-min SIGKILL/resume sub-test) T046-day0 T047
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/user_name/code/apps/python/llm-models/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user_name/code/apps/python/llm-models
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+tests/test_pilot_gate.py::test_pilot_log_complete_no_nan PASSED          [ 16%]
+tests/test_pilot_gate.py::test_pilot_grad_norm_stable PASSED             [ 33%]
+tests/test_pilot_gate.py::test_pilot_vram_within_20pct PASSED            [ 50%]
+tests/test_pilot_gate.py::test_pilot_resume_continuity FAILED            [ 66%]
+tests/test_reference_curve.py::test_day0_anchors_recorded PASSED         [ 83%]
+tests/test_flop_check.py::test_flop_check PASSED                         [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_pilot_resume_continuity _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user_name/pytest-5/test_pilot_resume_continuity0')
+
+    def test_pilot_resume_continuity(tmp_path):
+        if not torch.cuda.is_available():
+            pytest.skip("CUDA unavailable in this environment")
+        if _free_gib() < 6.0:
+            pytest.skip("GPU busy (< 6 GiB free) — stop llama-server (docs/notes/env.md)")
+
+        ref, killed = tmp_path / "ref", tmp_path / "killed"
+        _write_cfg(ref, MAX_STEPS, 50)
+        _write_cfg(killed, MAX_STEPS, 50)
+
+        # 1. uninterrupted reference
+        p = _spawn(ref)
+        p.wait(timeout=1800)
+        assert p.returncode == 0, f"reference run failed (see {ref})"
+
+        # 2. kill at 50%
+        p = _spawn(killed)
+        try:
+            _wait_lines(killed / "log.jsonl", KILL_AT, timeout=1200)
+            p.kill()  # SIGKILL — the simulated crash
+        finally:
+            p.wait(timeout=120)
+
+        # 3. resume from the latest checkpoint (at step 50) to MAX_STEPS
+        r = subprocess.run(
+            [sys.executable, "-m", "train.train", "--resume", "--run-dir", str(killed)],
+            cwd=REPO, capture_output=True, text=True, timeout=1800)
+        assert r.returncode == 0, f"resume failed: {r.stderr[-2000:]}"
+
+        a = [json.loads(l) for l in (ref / "log.jsonl").read_text().splitlines()]
+        b = [json.loads(l) for l in (killed / "log.jsonl").read_text().splitlines()]
+>       assert len(a) == MAX_STEPS and len(b) == MAX_STEPS, (len(a), len(b))
+E       AssertionError: (150, 175)
+E       assert (150 == 150 and 175 == 150)
+E        +  where 150 = len([{'step': 1, 'loss': 11.0, 'grad_norm': 10.051627159118652, 'tokens_s': 10993.515856396198, ...}, {'step': 2, 'loss': 11.0, 'grad_norm': 9.964526176452637, 'tokens_s': 11062.93209472877, ...}, {'step': 3, 'loss': 10.9921875, 'grad_norm': 10.432012557983398, 'tokens_s': 11062.162805548807, ...}, {'step': 4, 'loss': 10.984375, 'grad_norm': 10.54786491394043, 'tokens_s': 11057.81831696498, ...}, {'step': 5, 'loss': 10.984375, 'grad_norm': 10.105659484863281, 'tokens_s': 11063.474422714606, ...}, {'step': 6, 'loss': 10.984375, 'grad_norm': 10.03475284576416, 'tokens_s': 11057.02260121016, ...}, ...])
+E        +  and   175 = len([{'step': 1, 'loss': 11.0, 'grad_norm': 10.051627159118652, 'tokens_s': 10994.295417500336, ...}, {'step': 2, 'loss': 11.0, 'grad_norm': 9.964526176452637, 'tokens_s': 11061.866178134744, ...}, {'step': 3, 'loss': 10.9921875, 'grad_norm': 10.432012557983398, 'tokens_s': 11063.339260155544, ...}, {'step': 4, 'loss': 10.984375, 'grad_norm': 10.54786491394043, 'tokens_s': 11055.958302371757, ...}, {'step': 5, 'loss': 10.984375, 'grad_norm': 10.105659484863281, 'tokens_s': 11063.512631901765, ...}, {'step': 6, 'loss': 10.984375, 'grad_norm': 10.03475284576416, 'tokens_s': 11059.192450920673, ...}, ...])
+
+tests/test_pilot_gate.py:156: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pilot_gate.py::test_pilot_resume_continuity - AssertionErro...
+=================== 1 failed, 5 passed in 2933.02s (0:48:53) ===================
+=== final numbers
+window: steps 12/12 | train loss 11.0000 -> 10.9453 | peak 3.46 GiB | 10942 tok/s | eval@0 10.9489
+pilot: steps 1526/1526 | train loss 11.0000 -> 5.0469 | peak 3.47 GiB | 10876 tok/s | eval@0 6.2589 | final-eval 5.0172 (ppl 150.98)
+=== stage1 done 2026-11-04T17:18:14-07:00  STATUS=20  log: runs/stage1-20261104-132800.log

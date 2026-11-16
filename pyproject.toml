@@ -1,0 +1,28 @@
+[project]
+name = "llm-models"
+version = "0.1.0"
+description = "Build an LLM from scratch: 10-phase journey (see docs/llm-from-scratch-roadmap.md)"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "vllm>=0.32.0",
+    "torch>=2.13.0",
+    "fastapi>=0.136.0",
+    "uvicorn>=0.54.0",
+    "datasets>=3.0",
+    "tensorboard>=2.19.0",
+    "torchao>=0.9.0",
+    "regex>=2024.0",
+    "pytest>=8.0",
+    "matplotlib>=3.11.2",
+]
+
+[dependency-groups]
+dev = [
+    "mkdocs>=1.6",
+    "mkdocs-material>=9.6",
+    "mkdocstrings[python]>=0.26",
+]
+
+[tool.pytest.ini_options]
+markers = ["slow: long-running tests (BPE training, 1 GB benchmark)"]

@@ -1,0 +1,127 @@
+=== stage2 start 2026-11-05T12:29:41-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 34 
+=== [A] skipped (SKIP_A=1)
+=== [B] capstone run: RESUME from latest checkpoint (log exists; append-only)
+resume: ckpt-000000500.pt @ step 500/30518
+step 550/30518  loss 6.0586  grad 1.332  10935 tok/s  8.11 TFLOPS  peak 3.47 GiB
+step 600/30518  loss 6.0156  grad 1.322  11008 tok/s  8.16 TFLOPS  peak 3.47 GiB
+step 650/30518  loss 5.8672  grad 1.271  11028 tok/s  8.17 TFLOPS  peak 3.47 GiB
+step 700/30518  loss 5.6602  grad 1.357  11021 tok/s  8.17 TFLOPS  peak 3.47 GiB
+step 750/30518  loss 5.7070  grad 1.260  11027 tok/s  8.17 TFLOPS  peak 3.47 GiB
+step 800/30518  loss 5.5977  grad 1.004  11032 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 850/30518  loss 5.5703  grad 1.078  11053 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 900/30518  loss 5.4180  grad 0.994  11066 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 950/30518  loss 5.2969  grad 0.968  11041 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 1000/30518  loss 5.2695  grad 0.968  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+  eval @ 1000: loss 5.3729  ppl 215.495
+step 1050/30518  loss 5.2109  grad 0.847  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1100/30518  loss 5.2109  grad 0.821  11049 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1150/30518  loss 5.1172  grad 0.905  11049 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1200/30518  loss 5.1875  grad 0.830  11050 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1250/30518  loss 5.0430  grad 0.889  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1300/30518  loss 4.9766  grad 0.787  11051 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 1350/30518  loss 4.9961  grad 0.828  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1400/30518  loss 4.9062  grad 0.727  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1450/30518  loss 4.8906  grad 0.807  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1500/30518  loss 4.8672  grad 0.833  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1550/30518  loss 4.9336  grad 0.732  10937 tok/s  8.11 TFLOPS  peak 3.47 GiB
+step 1600/30518  loss 4.8672  grad 0.724  10972 tok/s  8.13 TFLOPS  peak 3.47 GiB
+step 1650/30518  loss 4.8320  grad 0.738  10977 tok/s  8.14 TFLOPS  peak 3.47 GiB
+step 1700/30518  loss 4.7227  grad 0.714  10972 tok/s  8.13 TFLOPS  peak 3.47 GiB
+step 1750/30518  loss 4.6992  grad 0.699  11060 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1800/30518  loss 4.7305  grad 0.743  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 1850/30518  loss 4.7344  grad 0.799  11035 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 1900/30518  loss 4.6836  grad 0.665  11033 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 1950/30518  loss 4.6250  grad 0.721  11065 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2000/30518  loss 4.5977  grad 0.674  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 2000: loss 4.6624  ppl 105.894
+step 2050/30518  loss 4.5312  grad 0.708  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2100/30518  loss 4.5938  grad 0.690  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2150/30518  loss 4.5000  grad 0.699  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2200/30518  loss 4.5039  grad 0.662  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2250/30518  loss 4.4922  grad 0.654  11065 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2300/30518  loss 4.4844  grad 0.667  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2350/30518  loss 4.4727  grad 0.664  11053 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 2400/30518  loss 4.4609  grad 0.670  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2450/30518  loss 4.3438  grad 0.682  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 2500/30518  loss 4.4766  grad 0.681  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2550/30518  loss 4.4414  grad 0.702  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2600/30518  loss 4.4102  grad 0.654  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2650/30518  loss 4.3672  grad 0.655  11059 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2700/30518  loss 4.2969  grad 0.611  11065 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2750/30518  loss 4.3867  grad 0.698  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2800/30518  loss 4.3633  grad 0.651  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2850/30518  loss 4.3320  grad 0.623  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2900/30518  loss 4.3281  grad 0.690  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 2950/30518  loss 4.2969  grad 0.673  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3000/30518  loss 4.3477  grad 0.642  11057 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 3000: loss 4.4094  ppl 82.222
+step 3050/30518  loss 4.4258  grad 0.668  10901 tok/s  8.08 TFLOPS  peak 3.47 GiB
+step 3100/30518  loss 4.2930  grad 0.603  10952 tok/s  8.12 TFLOPS  peak 3.47 GiB
+step 3150/30518  loss 4.2969  grad 0.606  10967 tok/s  8.13 TFLOPS  peak 3.47 GiB
+step 3200/30518  loss 4.2852  grad 0.611  10969 tok/s  8.13 TFLOPS  peak 3.47 GiB
+step 3250/30518  loss 4.3477  grad 0.658  11036 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 3300/30518  loss 4.1758  grad 0.606  11046 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 3350/30518  loss 4.2930  grad 0.596  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3400/30518  loss 4.2773  grad 0.605  11034 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 3450/30518  loss 4.2402  grad 0.646  11053 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 3500/30518  loss 4.2109  grad 0.601  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3550/30518  loss 4.2266  grad 0.578  11050 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 3600/30518  loss 4.2656  grad 0.586  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3650/30518  loss 4.2227  grad 0.573  11041 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 3700/30518  loss 4.1406  grad 0.611  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3750/30518  loss 4.1875  grad 0.612  11056 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3800/30518  loss 4.1367  grad 0.579  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3850/30518  loss 4.1250  grad 0.579  11055 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 3900/30518  loss 4.1230  grad 0.643  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 3950/30518  loss 4.0898  grad 0.608  11059 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4000/30518  loss 4.1875  grad 0.640  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 4000: loss 4.2681  ppl 71.388
+step 4050/30518  loss 4.2148  grad 0.608  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4100/30518  loss 4.1699  grad 0.614  11060 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4150/30518  loss 4.1250  grad 0.593  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4200/30518  loss 4.1367  grad 0.582  11052 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 4250/30518  loss 4.0703  grad 0.564  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4300/30518  loss 4.0508  grad 0.596  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4350/30518  loss 4.0527  grad 0.582  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4400/30518  loss 3.9805  grad 0.607  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4450/30518  loss 4.0469  grad 0.578  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4500/30518  loss 4.0664  grad 0.583  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4550/30518  loss 4.0645  grad 0.598  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4600/30518  loss 4.1719  grad 0.568  10925 tok/s  8.10 TFLOPS  peak 3.47 GiB
+step 4650/30518  loss 4.1562  grad 0.560  10966 tok/s  8.13 TFLOPS  peak 3.47 GiB
+step 4700/30518  loss 4.1426  grad 0.540  11014 tok/s  8.16 TFLOPS  peak 3.47 GiB
+step 4750/30518  loss 4.1602  grad 0.627  11023 tok/s  8.17 TFLOPS  peak 3.47 GiB
+step 4800/30518  loss 4.1230  grad 0.558  11048 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 4850/30518  loss 4.1484  grad 0.551  11039 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 4900/30518  loss 4.1719  grad 0.542  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 4950/30518  loss 4.0781  grad 0.558  11056 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5000/30518  loss 4.1035  grad 0.567  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 5000: loss 4.1716  ppl 64.820
+step 5050/30518  loss 4.0391  grad 0.559  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5100/30518  loss 4.0566  grad 0.588  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5150/30518  loss 4.1270  grad 0.563  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5200/30518  loss 4.0605  grad 0.573  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5250/30518  loss 4.1172  grad 0.587  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5300/30518  loss 4.0977  grad 0.570  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5350/30518  loss 4.1211  grad 0.577  11055 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5400/30518  loss 4.0195  grad 0.563  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5450/30518  loss 3.9902  grad 0.605  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5500/30518  loss 4.0449  grad 0.562  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5550/30518  loss 4.0332  grad 0.559  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5600/30518  loss 4.0039  grad 0.571  11061 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5650/30518  loss 4.0312  grad 0.595  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5700/30518  loss 3.9961  grad 0.573  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5750/30518  loss 3.9180  grad 0.606  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5800/30518  loss 3.9785  grad 0.563  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5850/30518  loss 3.9492  grad 0.553  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5900/30518  loss 3.9746  grad 0.587  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 5950/30518  loss 3.9824  grad 0.564  11064 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 6000/30518  loss 3.9785  grad 0.593  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+  eval @ 6000: loss 4.1076  ppl 60.800
+step 6050/30518  loss 3.9922  grad 0.616  11065 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 6100/30518  loss 4.0703  grad 0.595  10905 tok/s  8.08 TFLOPS  peak 3.47 GiB
+Terminated                 "$PY" -m train.train --resume --run-dir runs/20261104-capstone
+=== final numbers
+pilot: steps 1526/1526 (1526 unique, 1526 lines) | train 11.0000 -> 5.0469 | peak 3.47 GiB | 10876 tok/s | evals @500:6.2589 @1000:5.3729 @1500:5.0193 @1526:5.0172
+capstone: steps 6133/30518 (6133 unique, 6439 lines) | train 11.0000 -> 4.0625 | peak 3.47 GiB | 10944 tok/s | evals @0:10.9946 @1000:5.3729 @2000:4.6624 @3000:4.4094 @4000:4.2681 @5000:4.1716 @6000:4.1076
+=== stage2 done 2026-11-05T22:12:18-07:00  STATUS=22  log: runs/stage2-20261105-122941.log

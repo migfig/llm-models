@@ -1,0 +1,63 @@
+# US7 T063 — SFT run (roadmap Phase 7 milestone 2), from the capstone final.
+# 763 steps x 65,536 seq tokens/step = 50,003,968 sequence tokens (~50M budget,
+# pinned in docs/notes/phase-7.md day-0: 48,832 rows of 89,785 cleaned
+# UltraChat-200k train_sft (MIT) rows = 0.54 epoch, budget-capped).
+# Masked next-token loss on "User: h / Assistant: a" rows (format v1).
+# Run: python -m posttrain.sft --config runs/20261108-sft/config.yml
+n_layers: 12
+dim: 768
+n_heads: 12
+n_kv_heads: 12
+mlp_width: 2048
+vocab: 50257
+tie_weights: true
+
+data_paths:
+  train_shard: posttrain/data/sft_shards
+  eval_manifest_hash: "254185f943a1409c70e7a9ba9017d5769ec73f93e4b053f3e6777af3e73b8d4a"
+eval_file: data/eval_tokens/eval.bin   # frozen 10M-token set (US2)
+
+# SFT start point: the US5 capstone final (T063 "continue from the US5
+# final"). Identity-checked at step 0 against the recorded in-run eval
+# (loss 3.773387 / ppl 43.5272, +/-0.05 on loss).
+init_checkpoint: runs/20261104-capstone/checkpoints/final-000030518.pt
+
+tokenizer:
+  path: tokenizer/
+  vocab_size: 50257
+
+precision: bfloat16
+lr:
+  base: 1.0e-5          # roadmap Phase 7: SFT LR 1e-5
+  warmup_steps: 100
+  shape: cosine
+  min: 0.1
+
+batch: 64               # same effective shape as pretrain: 64 x 1024
+seq_len: 1024
+micro_batch: 8
+grad_accum: 8
+grad_checkpointing: true
+grad_clip: 1.0
+betas: [0.9, 0.95]
+weight_decay: 0.1
+eval_batch: 8
+
+checkpoint_interval: 200
+eval_interval: 250      # evals at 250, 500 + final 763 (+ step-0 identity)
+max_steps: 763          # 763 x 65,536 = 50,003,968 seq tokens
+
+sft:
+  budget_seq_tokens: 50003968
+  pretrain_anchor_in_run: {loss: 3.773387, ppl: 43.5272}
+  ppl_gate_in_run: 45.7036     # 1.05 x 43.5272 (T063, Constitution II)
+  heldout_prompts: 20          # eval/generate.PROMPTS (T060/T064)
+
+seeds:
+  data: 42
+  init: 13
+  rng: 7
+  dropout: 11
+
+usd_per_kwh: 0.40
+hardware: {}              # filled by the harness (measured GPU + free VRAM)

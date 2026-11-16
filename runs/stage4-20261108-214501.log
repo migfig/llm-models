@@ -1,0 +1,29 @@
+=== stage4 start 2026-11-08T21:45:01-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 47
+=== [A] CPU gate tests (US7: stream/format/DPO)
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/user_name/code/apps/python/llm-models/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user_name/code/apps/python/llm-models
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_sft.py::test_stream_contents_align_x_y_mask PASSED            [ 14%]
+tests/test_sft.py::test_stream_steps_disjoint_and_resume_idempotent PASSED [ 28%]
+tests/test_dpo.py::test_dpo_training_lowers_loss_and_raises_margin PASSED [ 42%]
+tests/test_dpo.py::test_dpo_loss_invariant_to_prompt_loglikelihood PASSED [ 57%]
+tests/test_dpo.py::test_dpo_loss_monotone_in_margin PASSED               [ 71%]
+tests/test_dpo.py::test_dpo_loss_matches_explicit_sigmoid_form PASSED    [ 85%]
+tests/test_dpo.py::test_dpo_loss_rejects_bad_shapes_and_beta PASSED      [100%]
+
+============================== 7 passed in 3.62s ===============================
+=== [B] SFT run: already complete (run.md exists) — skip
+=== [C] harness eval (frozen-set ppl + HellaSwag) on the SFT final
+=== [D] T060 format gate: 20 held-out prompts, before (capstone) vs after (SFT)
+wrote 20 generations, format pass 19/20 -> runs/20261108-sft/heldout-before.jsonl
+wrote 20 generations, format pass 18/20 -> runs/20261108-sft/heldout-after.jsonl
+before: format pass 19/20 (95%) — failed checks: no_echo_20
+after: format pass 18/20 (90%) — failed checks: no_echo_20
+T060 gate: after rate 90% >= 80% -> PASS
+wrote runs/20261108-sft/format-check.json
+=== stage4 done 2026-11-08T21:50:30-07:00  STATUS=0  log: runs/stage4-20261108-214501.log

@@ -1,0 +1,19 @@
+[cc 1/14] exists: common_crawl/2019-30/en_head_0000.json.gz.dedup.classifier.jsonl.zst (2.16 GB)
+[cc 2/14] exists: common_crawl/2020-05/en_head_0000.json.gz.dedup.classifier.jsonl.zst (2.15 GB)
+[cc 3/14] exists: common_crawl/2021-04/en_head_0000.json.gz.dedup.classifier.jsonl.zst (2.11 GB)
+[cc 4/14] exists: common_crawl/2022-05/en_head_0000.json.gz.dedup.classifier.jsonl.zst (2.18 GB)
+[cc 5/14] exists: common_crawl/2023-06/en_head_0000.json.gz.dedup.classifier.jsonl.zst (2.20 GB)
+[cc 6/14] exists: common_crawl/2019-30/en_head_0001.json.gz.dedup.classifier.jsonl.zst (2.16 GB)
+[cc 7/14] exists: common_crawl/2020-05/en_head_0001.json.gz.dedup.classifier.jsonl.zst (2.07 GB)
+[cc 8/14] exists: common_crawl/2021-04/en_head_0001.json.gz.dedup.classifier.jsonl.zst (1.91 GB)
+[cc 9/14] exists: common_crawl/2022-05/en_head_0001.json.gz.dedup.classifier.jsonl.zst (2.15 GB)
+[cc 10/14] exists: common_crawl/2023-06/en_head_0001.json.gz.dedup.classifier.jsonl.zst (2.19 GB)
+[cc 11/14] exists: common_crawl/2019-30/en_head_0002.json.gz.dedup.classifier.jsonl.zst (2.16 GB)
+[cc 12/14] exists: common_crawl/2020-05/en_head_0002.json.gz.dedup.classifier.jsonl.zst (2.03 GB)
+[cc 13/14] exists: common_crawl/2021-04/en_head_0002.json.gz.dedup.classifier.jsonl.zst (1.90 GB)
+[cc 14/14] exists: common_crawl/2022-05/en_head_0002.json.gz.dedup.classifier.jsonl.zst (2.23 GB)
+[fw 1] exists: 013_00007.parquet
+[fw] cumulative tokens: 75.0M
+[fw 2] exists: 013_00008.parquet
+[fw] cumulative tokens: 312.9M
+download stage done in 32s

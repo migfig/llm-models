@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exhibit 06 · The Instrument (recommended hybrid)</title>
+<style>
+/* ============ THEME SYSTEM (shared with widgets.html) ============ */
+:root[data-theme="dark"]{
+  --bg:#0b1020; --bg2:#0e1529; --panel:#121b36; --panel2:#0f1730;
+  --ink:#e8ecff; --dim:#8b93b8; --line:#26304f;
+  --acc1:#6ee7ff; --acc2:#a78bfa; --acc3:#f472b6; --good:#34d399; --warn:#fbbf24;
+  --chip:#1a2547; --glow:0 0 18px rgba(110,231,255,.22);
+}
+:root[data-theme="light"]{
+  --bg:#f4f2ec; --bg2:#fbfaf6; --panel:#ffffff; --panel2:#f6f4ee;
+  --ink:#1c2130; --dim:#6a7185; --line:#dcd8cc;
+  --acc1:#0891b2; --acc2:#7c3aed; --acc3:#db2777; --good:#059669; --warn:#d97706;
+  --chip:#eceae2; --glow:0 2px 14px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .3s,color .3s}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:16px;font-weight:700}
+header h1 span{color:var(--acc1)}
+.status{font-size:12.5px;color:var(--dim)}
+.status b{color:var(--ink)}
+.controls{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 13px;font-size:13px;cursor:pointer;transition:all .15s}
+button:hover{border-color:var(--acc1);box-shadow:var(--glow)}
+button.primary{background:var(--acc1);color:#04121a;border-color:var(--acc1);font-weight:700}
+button.modeon{background:var(--acc3);border-color:var(--acc3);color:#fff;font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:none;border-radius:0;background:transparent;color:var(--dim)}
+.seg button.on{background:var(--acc2);color:#fff;font-weight:700}
+.seg button + button{border-left:1px solid var(--line)}
+/* ============ LAYOUT ============ */
+main{max-width:1220px;margin:0 auto;padding:8px 22px 80px}
+.intro{color:var(--dim);font-size:13.5px;margin:14px 0 18px;max-width:900px}
+.intro b{color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chips span{background:var(--chip);border:1px solid var(--line);border-radius:16px;padding:3px 11px;font-size:12px;color:var(--dim)}
+.chips b{color:var(--ink)}
+/* ============ THE INSTRUMENT ============ */
+.instrument{position:relative;padding:6px 0 4px}
+.lane{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:var(--glow)}
+.lane .lane-t{position:absolute;top:-9px;left:14px;font-size:10px;letter-spacing:1.5px;color:var(--dim);background:var(--bg);padding:0 8px;text-transform:uppercase;font-weight:700}
+/* human lane */
+.human{display:flex;gap:22px;flex-wrap:wrap;align-items:center;min-height:70px}
+.hprompt{flex:1 1 340px;font-size:14px}
+.ptoks span{border:1px solid var(--line);border-radius:4px;padding:1px 4px;margin:1px 0;display:inline-block;transition:all .2s;white-space:pre}
+.ptoks span.on{background:var(--chip);border-color:var(--acc2)}
+.hmerge{min-width:210px;font-family:ui-monospace,monospace;font-size:12.5px}
+.hmerge .bead{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin:0 2px;transition:all .4s}
+.hmerge .bead.j{color:var(--acc3);border-color:var(--acc3)}
+.hmerge .arrow{color:var(--dim);margin:0 4px}
+.hmerge .joined{background:var(--acc1);color:#04121a;font-weight:700}
+.hout{flex:1 1 300px;font-size:15px;line-height:1.8;border-top:1px dashed var(--line);padding-top:8px}
+.hout span{white-space:pre;border-radius:3px;transition:all .2s}
+.hout span.new{background:var(--acc3);color:#fff}
+/* membrane (token strip) */
+.membrane{display:flex;align-items:center;gap:7px;background:var(--panel2);border:1px dashed var(--acc2);border-radius:12px;padding:9px 14px;margin:12px 0;overflow-x:auto;scrollbar-width:thin}
+.membrane .mt{flex:0 0 auto;font-size:10px;letter-spacing:1.5px;color:var(--dim);font-weight:700;text-transform:uppercase;margin-right:4px}
+.tchip{font-family:ui-monospace,monospace;font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:pre;background:var(--chip);flex:0 0 auto}
+.tchip.gen{border-color:var(--acc2)}
+.tchip.new{background:var(--acc3);border-color:var(--acc3);color:#fff;box-shadow:0 0 10px var(--acc3);animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.mem-kv{margin-left:auto;flex:0 0 auto;font-size:11px;color:var(--dim);white-space:nowrap;padding-left:12px}
+.mem-kv b{color:var(--good)}
+/* model lane */
+.model{display:flex;gap:12px;align-items:stretch;min-height:252px}
+.ro{position:absolute;top:-9px;right:14px;font-size:10.5px;color:var(--dim);background:var(--bg);padding:0 8px;font-family:ui-monospace,monospace}
+.mA{width:112px;flex:0 0 112px;display:flex;flex-direction:column;gap:5px}
+.mA .ml{font-size:10px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:700}
+.mA canvas{width:100%;height:64px;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.mA .tokno{font-size:11px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-family:ui-monospace,monospace}
+.stack{flex:1;display:flex;gap:4px;align-items:stretch;position:relative;min-width:0}
+.col{flex:1;min-width:44px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 4px 5px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative}
+.col:hover{border-color:var(--acc1)}
+.col .cl{font-size:9.5px;color:var(--dim);text-align:center;font-weight:800}
+.col canvas{width:100%;height:14px;image-rendering:pixelated;background:var(--chip);border-radius:3px}
+.col .ffn{height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.col .ffn i{display:block;height:100%;background:var(--acc2);width:0;transition:width .4s}
+.col .res{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.col .res i{display:block;height:100%;background:var(--good);width:20%;transition:width .4s}
+.col .cap{font-size:8px;color:var(--dim);text-align:center}
+.col.hot{border-color:var(--acc1);box-shadow:0 0 14px rgba(110,231,255,.45);transform:translateY(-4px)}
+.sweepbar{position:absolute;top:-4px;bottom:-4px;width:64px;background:linear-gradient(90deg,transparent,rgba(110,231,255,.3),transparent);opacity:0;pointer-events:none;border-radius:8px;left:0;transition:left .85s cubic-bezier(.4,.1,.4,.9),opacity .3s}
+.kvrow{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11px;color:var(--dim)}
+.kvbar{flex:1;height:8px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.kvbar i{display:block;height:100%;background:var(--good);width:0;transition:width .5s}
+.kvrow code{color:var(--good)}
+/* console (out) */
+.mC{width:344px;flex:0 0 344px;display:flex;flex-direction:column;gap:7px}
+.mC .ml{font-size:10px;color:var(--dim);letter-spacing:.8px;text-transform:uppercase;font-weight:700}
+.mC canvas{width:100%;height:150px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+.sliders{display:flex;gap:10px}
+.slider{flex:1}
+.slider label{font-size:10px;color:var(--dim);display:flex;justify-content:space-between}
+.slider label b{color:var(--acc1);font-family:ui-monospace,monospace}
+.slider input[type=range]{width:100%;accent-color:var(--acc2)}
+.chosenrow{display:flex;align-items:center;gap:8px}
+.chosen{flex:1;display:flex;align-items:center;justify-content:center;background:var(--panel2);border:2px solid var(--acc3);border-radius:10px;font-size:22px;font-weight:800;min-height:54px;padding:4px 8px;word-break:break-all}
+.chosen.flip{animation:flip .55s}
+@keyframes flip{0%{transform:scale(.3) rotate(-10deg);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.chosenlab{font-size:10px;color:var(--dim);width:74px;line-height:1.3}
+/* loop arrow */
+.loop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.looppath{stroke:var(--acc3);stroke-width:2;stroke-dasharray:6 5;opacity:.45;fill:none}
+.loopdot{fill:var(--acc3);opacity:0}
+/* vector space mode */
+.csbox{display:none;width:100%;height:300px;position:relative}
+.csbox canvas{width:100%;height:100%}
+.clegend{position:absolute;left:12px;bottom:8px;font-size:11px;color:var(--dim);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
+body.vectors .model-inner{display:none}
+body.vectors .csbox{display:block}
+body.vectors .model{min-height:310px}
+/* ============ DRAWER (shared weights inspector) ============ */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(4,8,20,.55);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);z-index:95;background:var(--panel);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .28s cubic-bezier(.3,.8,.3,1);display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.3)}
+.drawer.open{transform:translateX(0)}
+.dr-head{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dr-head span{font-size:15px;font-weight:700}
+.dr-head button{margin-left:auto;font-size:18px;line-height:1}
+.dr-body{padding:14px 16px;overflow-y:auto}
+.dr-note{font-size:12px;color:var(--dim);margin:4px 0 12px}
+.dr-note b{color:var(--acc1)}
+.matgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mat{text-align:center}
+.mat canvas{width:100%;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated}
+.mat .ml{font-size:11px;color:var(--dim);margin-top:4px}
+.mat .ml b{color:var(--ink)}
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);margin-top:36px;padding:18px 0;color:var(--dim);font-size:12.5px;display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--acc1)}
+@media(max-width:900px){.model{flex-wrap:wrap}.mC{width:100%;flex:1 1 100%}.mA{flex:1 1 100%;flex-direction:row;gap:8px;align-items:center}.mA canvas{height:44px;width:120px;flex:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Exhibit 06 · <span>The Instrument</span> <small style="font-weight:400;color:var(--dim)">(recommended hybrid)</small></h1>
+  <div class="status mono" id="status">idle — press RUN</div>
+  <div class="controls">
+    <button class="primary" id="btnRun">▶ RUN</button>
+    <button id="btnPause">⏸</button>
+    <button id="btnReset">⟲</button>
+    <div class="seg" id="speedSeg">
+      <button data-s="0.5">½×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+    </div>
+    <button id="btnVectors">◐ vector space</button>
+    <button id="btnTheme">☀ light</button>
+  </div>
+</header>
+
+<main>
+  <div class="chips">
+    <span><b>Split Lens</b> frame · <b>Conveyor</b> loop · <b>Tower</b> depth · <b>Flight Deck</b> console · <b>Constellation</b> mode</span>
+    <span>capstone <b>123.5M</b> · 12×768×12h · SwiGLU 2048 · vocab 50,257 (tied)</span>
+  </div>
+  <p class="intro">
+    The recommended hybrid, live. <b>Top lane = the human world</b> (your text, BPE merging, the answer
+    as it streams). <b>The dashed membrane = the token sequence</b> — the one object both worlds share.
+    <b>Bottom lane = the machine</b>: the current token's embedding, the 12 layers working left→right
+    (each strip is that layer's attention over <i>every past token this step</i>; click a layer for its
+    weight blueprint), then the nucleus console where temperature/top-k/top-p cut the distribution.
+    The <b>pink loop</b> carries the chosen token back into the membrane — the autoregressive cycle.
+    Toggle <b>vector space</b> for the Constellation view of the same data.
+  </p>
+
+  <div class="instrument" id="instr">
+
+    <!-- HUMAN LANE -->
+    <div class="lane human">
+      <span class="lane-t">human lane · your world</span>
+      <div class="hprompt"><span class="ptoks" id="hPrompt"></span></div>
+      <div class="hmerge" id="hMerge"><span style="color:var(--dim);font-size:11.5px">BPE microscope idle…</span></div>
+      <div class="hout" id="hOut"><span style="color:var(--dim);font-size:12.5px">generated text streams here…</span></div>
+    </div>
+
+    <!-- MEMBRANE -->
+    <div class="membrane" id="membrane">
+      <span class="mt">tokens</span>
+      <span class="mem-kv" id="memKv">n = 0 · KV 0.000 MiB</span>
+    </div>
+
+    <!-- MODEL LANE -->
+    <div class="lane model" id="modelLane">
+      <span class="lane-t">model lane · tensor world</span>
+      <span class="ro" id="ro">–</span>
+      <div class="model-inner" style="display:contents">
+        <div class="mA">
+          <span class="ml">embed</span>
+          <canvas id="mWave" width="112" height="64"></canvas>
+          <span class="ml">current token</span>
+          <span class="tokno" id="mTok">–</span>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+          <div class="stack" id="stack"><div class="sweepbar" id="sweep"></div></div>
+          <div class="kvrow">
+            <span>KV cache</span>
+            <div class="kvbar"><i id="kvFill"></i></div>
+            <span class="mono" id="kvTxt">0.000 MiB</span>
+            <span>· <code>bytes = 2·L·kv·d_head·n</code></span>
+          </div>
+        </div>
+        <div class="mC">
+          <span class="ml">logits → nucleus · T→k→p</span>
+          <canvas id="mNuc" width="344" height="150"></canvas>
+          <div class="sliders">
+            <div class="slider"><label>temp <b id="mTv">1.00</b></label><input type="range" id="mT" min="0.2" max="2" step="0.05" value="1"></div>
+            <div class="slider"><label>top-k <b id="mKv">40</b></label><input type="range" id="mK" min="1" max="40" step="1" value="40"></div>
+            <div class="slider"><label>top-p <b id="mPv">0.90</b></label><input type="range" id="mP" min="0.05" max="1" step="0.05" value="0.9"></div>
+          </div>
+          <div class="chosenrow">
+            <div class="chosen" id="chosen">?</div>
+            <span class="chosenlab">chosen token → loop carries it back ↑</span>
+          </div>
+        </div>
+      </div>
+      <div class="csbox"><canvas id="csCanvas" width="1120" height="300"></canvas>
+        <div class="clegend">stars = positions · lines = heads reading past keys · glow = KV memory · aurora = nucleus</div>
+      </div>
+    </div>
+
+    <!-- LOOP ARROW -->
+    <svg class="loop" viewBox="0 0 1000 470" preserveAspectRatio="none">
+      <path id="loopPath" class="looppath" d="M 872 330 C 940 400, 986 360, 984 274 C 982 208, 968 150, 946 118"/>
+      <circle id="loopDot" r="5.5" class="loopdot"/>
+    </svg>
+  </div>
+
+  <footer>
+    <span>Same simulated request as <a href="widgets.html">widgets.html</a> — one state, all exhibits in lockstep. Tensors are seeded stand-ins; production data arrives via the 3 inspector hooks in <a href="brainstorm.html">brainstorm.html</a>.</span>
+  </footer>
+</main>
+
+<!-- shared weights drawer -->
+<div class="drawer-backdrop" id="drBack"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-head"><span id="drTitle">Layer blueprint</span><button id="drClose" aria-label="close">✕</button></div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<script>
+/* ================= UTILITIES (shared) ================= */
+function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const seeded=s=>mulberry32(s>>>0);
+const HEAT=[[68,1,84],[65,68,135],[42,120,142],[34,168,132],[122,209,81],[253,231,37]];
+function heatColor(t){t=Math.min(.9999,Math.max(0,t))*5;const i=Math.floor(t),f=t-i,a=HEAT[i],b=HEAT[Math.min(5,i+1)];
+  return "rgb("+Math.round(a[0]+(b[0]-a[0])*f)+","+Math.round(a[1]+(b[1]-a[1])*f)+","+Math.round(a[2]+(b[2]-a[2])*f)+")";}
+function heatGrid(seed,w,h){const r=seeded(seed),a=new Float32Array(w*h);let mn=1e9,mx=-1e9;
+  for(let i=0;i<a.length;i++){a[i]=(r()+r()+r())/3;if(a[i]<mn)mn=a[i];if(a[i]>mx)mx=a[i];}
+  for(let i=0;i<a.length;i++)a[i]=(a[i]-mn)/(mx-mn||1);return a;}
+function drawHeat(cv,arr,w,h){const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+  const cw=cv.width/w,ch=cv.height/h;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){ctx.fillStyle=heatColor(arr[y*w+x]);ctx.fillRect(x*cw,y*ch,cw+.5,ch+.5);}}
+const fmtMiB=b=>(b/1048576).toFixed(3);
+const PAL={};
+function readPalette(){const cs=getComputedStyle(document.documentElement);
+  ["--ink","--dim","--line","--acc1","--acc2","--acc3","--good","--warn"].forEach(v=>PAL[v]=cs.getPropertyValue(v).trim());}
+readPalette();
+
+/* ================= MODEL FACTS (llm/model.py, infer/*) ================= */
+const CFG={layers:12,dim:768,heads:12,kv:12,dHead:64,mlp:2048,vocab:50257};
+const KV_PER_TOK=2*CFG.layers*CFG.kv*CFG.dHead*2;
+const PROMPT_T=["The"," quick"," brown"," fox"," jumps"," over"," the"," lazy"," dog"];
+const OUT=["A"," small"," fox"," is"," fast",".", " It"," jumps"," high"," over"," the"," lazy"," dog","."];
+const MERGES=[["b","y","by"],["qu","ick","quick"],["j","ump","jump"],["l","azy","lazy"],["f","ox","fox"],["o","ver","over"],["s","mall","small"],["h","igh","high"]];
+const POOL=[" a"," the"," is"," fox"," quick"," brown"," jumps"," over"," dog"," lazy"," small"," big"," very"," fast"," slow"," high"," runs"," even"," faster"," it"," was"," were"," has"," can"," will"," and"," but"," not"," in"," on"," at"," to"," of"," big"," red"," blue"];
+const tokId=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h;};
+
+function baseLogits(step){
+  const r=seeded(1000+step*77),out=[];
+  for(const t of POOL)out.push({t,l:r()*3});
+  const chosen=OUT[Math.max(0,step)];
+  let c=out.find(d=>d.t===chosen);
+  if(!c){c={t:chosen,l:0};out.unshift(c);}
+  c.l+=4;
+  return out;
+}
+function softmaxL(ls){const m=Math.max(...ls);const e=ls.map(l=>Math.exp(l-m));const s=e.reduce((a,b)=>a+b,0);return e.map(x=>x/s);}
+function filteredDist(step,p){
+  let d=baseLogits(step).map(x=>({t:x.t,l:x.l/p.temp}));
+  d.sort((a,b)=>b.l-a.l);
+  let kept=d.slice(0,p.topK);
+  const p0=softmaxL(kept.map(x=>x.l));
+  let cum=0,stop=kept.length;
+  for(let i=0;i<kept.length;i++){cum+=p0[i];if(cum>=p.topP){stop=i+1;break;}}
+  const nuc=kept.slice(0,stop),pr=softmaxL(nuc.map(x=>x.l));
+  return {nuc:nuc.map((x,i)=>({t:x.t,p:pr[i]})),preTop:d.slice(0,24)};
+}
+
+/* ================= SIMULATION (mimics serve/server.py) ================= */
+const SIM={
+  phase:"idle",step:-1,out:[],params:{temp:1.0,topK:40,topP:0.9},
+  interval:1400,speed:1,timer:null,subs:[],_pIdx:0,
+  kvBytes(){return KV_PER_TOK*(PROMPT_T.length+this.out.length);},
+  act(step,layer){return seeded((step+1)*131+layer*17)();},
+  on(fn){this.subs.push(fn);},
+  emit(){
+    const st={phase:this.phase,step:this.step,out:this.out.slice(),prompt:PROMPT_T,
+      params:Object.assign({},this.params),kvB:this.kvBytes(),
+      chosen:this.out.length?this.out[this.out.length-1]:null,prefillIdx:this._pIdx,
+      tokS:(1000/this.interval)*this.speed};
+    for(const f of this.subs)try{f(st);}catch(e){console.warn(e);}
+  },
+  start(){
+    if(this.timer||this.phase==="done")return;
+    this.phase="prefill";this._pIdx=0;
+    for(let i=0;i<PROMPT_T.length;i++){const idx=i;setTimeout(()=>{this._pIdx=idx+1;this.emit();},idx*90);}
+    this.timer=setTimeout(()=>{this.phase="decode";this.tick();},PROMPT_T.length*90+200);
+  },
+  tick(){
+    this.step++;
+    const t=OUT[this.step];
+    if(t===undefined){this.finish();return;}
+    this.out.push(t);this.emit();
+    this.timer=setTimeout(()=>this.tick(),this.interval/this.speed);
+  },
+  finish(){this.phase="done";this.timer=null;this.emit();},
+  pause(){if(this.timer){clearTimeout(this.timer);this.timer=null;this.phase="paused";}this.emit();},
+  resume(){if(this.phase==="paused"){this.phase="decode";this.tick();}},
+  reset(){this.pause();this.step=-1;this.out=[];this.phase="idle";this._pIdx=0;this.emit();}
+};
+
+/* ================= SHARED WEIGHTS DRAWER ================= */
+const MATS=[
+  {n:"Wq",w:96,h:96,a:"768×768",p:768*768},
+  {n:"Wk",w:96,h:96,a:"768×768",p:768*768},
+  {n:"Wv",w:96,h:96,a:"768×768",p:768*768},
+  {n:"Wo",w:96,h:96,a:"768×768",p:768*768},
+  {n:"W1 gate",w:96,h:44,a:"768×2048",p:768*2048},
+  {n:"W2 value",w:96,h:44,a:"768×2048",p:768*2048},
+  {n:"W3 down",w:96,h:44,a:"2048×768",p:2048*768},
+  {n:"RMSNorm γ",w:96,h:6,a:"768",p:768},
+];
+const drawer={
+  el:document.getElementById("drawer"),back:document.getElementById("drBack"),
+  body:document.getElementById("drBody"),title:document.getElementById("drTitle"),
+  open(layer,opts){
+    opts=opts||{};
+    this.title.textContent="Layer "+layer+" — blueprint";
+    let html='<p class="dr-note">Per-matrix weight heatmaps, downsampled. <b>Seeded stand-ins</b> — in production these stream from the checkpoint via the inspector hook. Shapes &amp; param counts are the real capstone geometry. Click any layer column (L1–L12) to compare.</p><div class="matgrid">';
+    MATS.forEach((m,i)=>{
+      html+='<div class="mat"><canvas width="'+m.w+'" height="'+m.h+'" data-mat="'+i+'"></canvas>'+
+        '<div class="ml"><b>'+m.n+'</b> · '+m.a+' · '+(m.p/1e6).toFixed(2)+'M</div></div>';
+    });
+    html+='</div>';
+    if(opts.emb){
+      html+='<p class="dr-note" style="margin-top:14px"><b>Embedding matrix</b> — 50,257×768, the door <i>and</i> the exit (tied to lm_head).</p>'+
+        '<div class="mat"><canvas id="drEmb" width="192" height="120"></canvas><div class="ml">rows = tokens · cols = dims</div></div>';
+    }
+    this.body.innerHTML=html;
+    this.body.querySelectorAll("canvas[data-mat]").forEach(cv=>{
+      const m=MATS[+cv.dataset.mat];
+      drawHeat(cv,heatGrid((layer+1)*1013+(+cv.dataset.mat)*991,m.w,m.h),m.w,m.h);
+    });
+    if(opts.emb)drawHeat(document.getElementById("drEmb"),heatGrid(99*733,192,120),192,120);
+    this.el.classList.add("open");this.back.classList.add("open");
+  },
+  close(){this.el.classList.remove("open");this.back.classList.remove("open");}
+};
+document.getElementById("drClose").onclick=()=>drawer.close();
+document.getElementById("drBack").onclick=()=>drawer.close();
+document.addEventListener("keydown",e=>{if(e.key==="Escape")drawer.close();});
+
+/* ================= INSTRUMENT RENDERERS ================= */
+const hPrompt=document.getElementById("hPrompt"),hMerge=document.getElementById("hMerge"),hOut=document.getElementById("hOut");
+const membrane=document.getElementById("membrane"),memKv=document.getElementById("memKv");
+const stack=document.getElementById("stack"),sweep=document.getElementById("sweep");
+const mWave=document.getElementById("mWave"),mTok=document.getElementById("mTok"),mNuc=document.getElementById("mNuc");
+const chosen=document.getElementById("chosen"),kvFill=document.getElementById("kvFill"),kvTxt=document.getElementById("kvTxt"),ro=document.getElementById("ro");
+
+hPrompt.innerHTML=PROMPT_T.map(t=>'<span>'+t+'</span>').join("");
+const genChips=[];
+let hotTimers=[],ttftSet=false;
+
+/* build 12 layer columns */
+const cols=[];
+for(let l=1;l<=12;l++){
+  const c=document.createElement("div");c.className="col";c.title="Layer "+l+" — click for weight blueprint";
+  c.innerHTML='<span class="cl">L'+l+'</span><canvas width="48" height="12"></canvas>'+
+    '<div class="ffn"><i></i></div><div class="res"><i></i></div><span class="cap">attn · ffn</span>';
+  c.onclick=()=>drawer.open(l,{});
+  stack.appendChild(c);cols.push(c);
+}
+
+function drawWave(tok){
+  const ctx=mWave.getContext("2d");ctx.clearRect(0,0,mWave.width,mWave.height);
+  const r=seeded(tokId(tok)*7919+11),pts=[];let v=0;
+  for(let i=0;i<112;i++){v=v*.92+(r()-.5)*.38;pts.push(v);}
+  ctx.beginPath();
+  for(let i=0;i<pts.length;i++)ctx[i?"lineTo":"moveTo"](i,mWave.height/2-pts[i]*mWave.height*.44);
+  ctx.strokeStyle=PAL["--acc1"];ctx.lineWidth=1.3;ctx.stroke();
+}
+function drawNuc(st){
+  const ctx=mNuc.getContext("2d"),W=mNuc.width,H=mNuc.height;
+  ctx.clearRect(0,0,W,H);
+  const s=Math.max(0,st.step),d=filteredDist(s,st.params);
+  const n=d.nuc.length,barW=W/n;
+  for(let i=0;i<d.preTop.length;i++){
+    const h=(d.preTop[i].l/8)*H*.72;
+    ctx.fillStyle=PAL["--dim"];ctx.globalAlpha=.22;ctx.fillRect(i*barW+1,H-h-14,barW-2,h);ctx.globalAlpha=1;
+  }
+  for(let i=0;i<n;i++){
+    const t=d.nuc[i],h=Math.max(3,t.p*H*.72),ch=st.chosen&&t.t===st.chosen;
+    ctx.fillStyle=ch?PAL["--acc3"]:(i===0?PAL["--acc1"]:PAL["--acc2"]);
+    ctx.fillRect(i*barW+1,H-h-14,barW-2,h);
+    if(t.p>.03){ctx.fillStyle=PAL["--ink"];ctx.font="9px monospace";ctx.fillText(t.t.trim().slice(0,7),i*barW+2,H-h-18);}
+  }
+  ctx.fillStyle=PAL["--dim"];ctx.font="10px monospace";
+  ctx.fillText("nucleus: "+n+" of 50,257 · T→k→p (infer/sampling.py order)",6,10);
+}
+function drawCols(st){
+  const n=PROMPT_T.length+st.out.length;
+  cols.forEach((c,ix)=>{
+    const l=ix+1,cv=c.querySelector("canvas"),ctx=cv.getContext("2d");
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(let i=0;i<n;i++){
+      const w=st.phase==="idle"?0:Math.pow(seeded((st.step+1)*53+l*11+i)(),3);
+      ctx.fillStyle=st.phase==="idle"?PAL["--line"]:heatColor(w);
+      ctx.fillRect(i*(cv.width/n),0,cv.width/n+.5,cv.height);
+    }
+    c.querySelector(".ffn i").style.width=(st.phase==="idle"?0:Math.round(SIM.act(st.step,l)*100))+"%";
+    c.querySelector(".res i").style.width=(20+Math.min(70,st.out.length*5))+"%";
+  });
+}
+function sweepAndHot(st){
+  hotTimers.forEach(clearTimeout);hotTimers=[];
+  cols.forEach(c=>c.classList.remove("hot"));
+  if(st.step<0)return;
+  sweep.style.transition="none";sweep.style.opacity="0";sweep.style.left="0%";
+  void sweep.offsetHeight;
+  sweep.style.transition="left .85s cubic-bezier(.4,.1,.4,.9),opacity .3s";
+  sweep.style.opacity="1";
+  const w=stack.clientWidth/12;
+  sweep.style.left="0%";
+  requestAnimationFrame(()=>{sweep.style.left="92%";});
+  cols.forEach((c,ix)=>{
+    hotTimers.push(setTimeout(()=>{
+      c.classList.add("hot");
+      hotTimers.push(setTimeout(()=>c.classList.remove("hot"),130));
+    },ix*70));
+  });
+}
+const loopPath=document.getElementById("loopPath"),loopDot=document.getElementById("loopDot");
+function loopGo(){
+  const len=loopPath.getTotalLength(),t0=performance.now(),dur=680;
+  (function f(){
+    const t=performance.now()-t0;
+    if(t>=dur){loopDot.style.opacity=0;return;}
+    const p=loopPath.getPointAtLength((t/dur)*len);
+    loopDot.setAttribute("cx",p.x);loopDot.setAttribute("cy",p.y);
+    loopDot.style.opacity=.95;
+    requestAnimationFrame(f);
+  })();
+}
+function resetView(){
+  genChips.splice(0).forEach(e=>e.remove());
+  cols.forEach(c=>c.classList.remove("hot"));
+  hMerge.innerHTML='<span style="color:var(--dim);font-size:11.5px">BPE microscope idle…</span>';
+  hOut.innerHTML='<span style="color:var(--dim);font-size:12.5px">generated text streams here…</span>';
+  mTok.textContent="–";chosen.textContent="?";
+  ctxClear(mWave);ctxClear(mNuc);
+  function ctxClear(cv){cv.getContext("2d").clearRect(0,0,cv.width,cv.height);}
+}
+
+SIM.on(st=>{
+  /* human lane */
+  [...hPrompt.children].forEach((e,i)=>e.classList.toggle("on",st.phase!=="idle"&&(st.phase==="prefill"?i<st.prefillIdx:true)));
+  if(st.step>=0&&st.phase!=="idle"){
+    const m=MERGES[st.step%MERGES.length];
+    hMerge.innerHTML='<span class="bead j">'+m[0]+'</span><span class="bead j">'+m[1]+'</span><span class="arrow"> → </span><span class="bead joined">'+m[2]+'</span>';
+  }
+  if(st.phase==="idle"){resetView();memKv.textContent="n = 0 · KV 0.000 MiB";return;}
+  hOut.innerHTML=st.out.map((t,i)=>'<span'+(i===st.out.length-1?' class="new"':'')+'>'+t+'</span>').join("");
+  /* membrane */
+  while(genChips.length<st.out.length){
+    const s=document.createElement("span");s.className="tchip gen";s.textContent=st.out[genChips.length];
+    membrane.insertBefore(s,memKv);genChips.push(s);
+  }
+  genChips.forEach((e,i)=>e.classList.toggle("new",i===st.out.length-1));
+  membrane.scrollTo({left:membrane.scrollWidth,behavior:"smooth"});
+  const n=PROMPT_T.length+st.out.length;
+  memKv.innerHTML="n = <b>"+n+"</b> · KV <b>"+fmtMiB(st.kvB)+" MiB</b>";
+  /* model lane */
+  const lastTok=st.out.length?st.out[st.out.length-1]:(st.phase==="prefill"?PROMPT_T[st.prefillIdx-1]:null);
+  if(lastTok){drawWave(lastTok);mTok.textContent=JSON.stringify(lastTok.trim())+" · #"+tokId(lastTok);
+    if(st.phase==="prefill")drawCols(st);}
+  drawCols(st);drawNuc(st);
+  if(st.phase==="decode"||st.phase==="done"){
+    sweepAndHot(st);
+    if(st.chosen&&st.step>=0){
+      chosen.classList.remove("flip");void chosen.offsetWidth;
+      chosen.textContent=st.chosen;chosen.classList.add("flip");
+      loopGo();
+    }
+  }
+  /* kv + readouts */
+  kvFill.style.width=Math.min(100,st.kvBytes_pct())+"%";
+  kvFill.style.width=Math.min(100,(st.kvB/(KV_PER_TOK*2048))*100*8)+"%";
+  kvTxt.textContent=fmtMiB(st.kvB)+" MiB · "+(KV_PER_TOK/1024).toFixed(0)+" KB/tok";
+  if(!ttftSet&&st.phase!=="prefill"&&st.phase!=="idle"){ttftSet=true;
+    ro.textContent="TTFT "+((PROMPT_T.length*90+200)/1000).toFixed(3)+" s · "+st.tokS.toFixed(2)+" tok/s";}
+  else ro.textContent="TTFT "+(ttftSet?((PROMPT_T.length*90+200)/1000).toFixed(3):"…")+" s · "+st.tokS.toFixed(2)+" tok/s";
+});
+
+/* nucleus sliders */
+const $=id=>document.getElementById(id);
+$("mT").oninput=e=>{SIM.params.temp=+e.target.value;$("mTv").textContent=SIM.params.temp.toFixed(2);SIM.emit();};
+$("mK").oninput=e=>{SIM.params.topK=+e.target.value;$("mKv").textContent=SIM.params.topK;SIM.emit();};
+$("mP").oninput=e=>{SIM.params.topP=+e.target.value;$("mPv").textContent=SIM.params.topP.toFixed(2);SIM.emit();};
+
+/* ================= VECTOR SPACE MODE (Constellation) ================= */
+(function(){
+  const cv=document.getElementById("csCanvas"),ctx=cv.getContext("2d");
+  const MAXT=PROMPT_T.length+OUT.length;
+  function pos(i){const x=60+(cv.width-120)*(i/(MAXT-1));return [x,110+Math.sin(i*.9)*20];}
+  let nodes=[],events=[],lastSt=null;
+  SIM.on(st=>{
+    if(st.phase==="idle"){nodes=[];events=[];return;}
+    const total=PROMPT_T.length+st.out.length;
+    while(nodes.length<total){
+      const i=nodes.length;
+      nodes.push({i,tok:i<PROMPT_T.length?PROMPT_T[i]:st.out[i-PROMPT_T.length],
+        parts:Array.from({length:16},(_,k)=>({a:seeded(i*31+k)()*6.28,r:6+seeded(i*31+k+9)()*12,s:.4+seeded(i*31+k+5)()}))});
+    }
+    if(st.phase==="decode"&&st.chosen&&st.out.length>0){
+      const from=nodes.length-1;
+      for(let h=0;h<12;h++){
+        const tgt=Math.floor(seeded((st.step+1)*17+h*3)*Math.max(1,from));
+        events.push({from,to:Math.max(0,tgt),h,w:.3+seeded((st.step+1)*23+h*7)*.7,t0:performance.now()});
+      }
+      events.push({ring:true,from,t0:performance.now()});
+    }
+    lastSt=st;
+  });
+  function draw(){
+    const W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    if(lastSt&&lastSt.step>=0){
+      const d=filteredDist(lastSt.step,lastSt.params),n=d.nuc.length;
+      for(let i=0;i<n;i++){
+        const t=d.nuc[i],x=40+i*((W-80)/n);
+        const g=ctx.createLinearGradient(0,H,0,H-64);
+        g.addColorStop(0,heatColor(t.p*3).replace("rgb","rgba").replace(")",",.5)"));
+        g.addColorStop(1,"rgba(0,0,0,0)");
+        ctx.fillStyle=g;ctx.fillRect(x,H-64,(W-80)/n+1,64);
+      }
+      ctx.fillStyle=PAL["--dim"];ctx.font="10px monospace";ctx.fillText("nucleus — sampling distribution",12,H-70);
+    }
+    if(nodes.length>1){
+      const last=nodes[nodes.length-1];
+      for(const nd of nodes.slice(0,-1)){
+        ctx.strokeStyle="rgba(110,231,255,.06)";ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(...pos(last.i));ctx.lineTo(...pos(nd.i));ctx.stroke();
+      }
+    }
+    const now=performance.now();
+    events=events.filter(e=>now-e.t0<1600);
+    for(const e of events){
+      const age=(now-e.t0)/1000;
+      if(e.ring){
+        const p=pos(e.from),r=age*150;
+        ctx.strokeStyle="rgba(244,114,182,"+Math.max(0,.8-age*.5)+")";
+        ctx.beginPath();ctx.arc(p[0],p[1],r,0,6.28);ctx.stroke();
+      } else {
+        const a=pos(e.from),b=pos(e.to),f=Math.min(1,age/.5);
+        ctx.strokeStyle="hsla("+(190+e.h*14)+",85%,65%,"+Math.max(0,e.w*(1-age/1.6))+")";
+        ctx.lineWidth=e.w*2;
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0]+(a[0]-b[0])*(1-f),b[1]+(a[1]-b[1])*(1-f));ctx.stroke();
+      }
+    }
+    for(const nd of nodes){
+      const [x,y]=pos(nd.i);
+      const g=ctx.createRadialGradient(x,y,0,x,y,15);
+      g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(.3,"rgba(110,231,255,.35)");g.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,15,0,6.28);ctx.fill();
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x,y,2.2,0,6.28);ctx.fill();
+      for(const p of nd.parts){
+        const a=p.a+now*.0004*p.s,rr=p.r+Math.sin(now*.001+p.a)*2;
+        ctx.fillStyle="rgba(167,139,250,.5)";
+        ctx.beginPath();ctx.arc(x+Math.cos(a)*rr,y+Math.sin(a)*rr*.6,1,0,6.28);ctx.fill();
+      }
+      if(nd.i===nodes.length-1&&lastSt&&lastSt.phase==="decode"){
+        ctx.strokeStyle="rgba(251,191,36,.8)";ctx.lineWidth=1.2;ctx.beginPath();
+        for(let t=0;t<120;t++){const th=t*.22,rr=1+t*.26,rot=now*.001;
+          const px=x+Math.cos(th+rot)*rr,py=y+Math.sin(th+rot)*rr*.5;
+          t?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+        ctx.stroke();
+      }
+    }
+    ctx.fillStyle=PAL["--dim"];ctx.font="10px monospace";
+    if(nodes.length){ctx.fillText("prompt →",12,20);ctx.fillText("← current",cv.width-110,20);}
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ================= GLOBAL CONTROLS ================= */
+const statusEl=document.getElementById("status");
+const PHASES={idle:"idle",prefill:"prefill",decode:"decode",done:"✓ done",paused:"paused"};
+SIM.on(st=>{
+  statusEl.innerHTML="phase <b>"+PHASES[st.phase]+"</b> · step <b>"+Math.max(0,st.step+1)+"</b>/"+OUT.length+
+    " · KV <b>"+fmtMiB(st.kvB)+" MiB</b> · <b>"+st.tokS.toFixed(2)+" tok/s</b>";
+  document.getElementById("btnRun").textContent=(st.phase==="done")?"⟲ replay":(st.phase==="prefill"||st.phase==="decode"?"◼ running":"▶ RUN");
+});
+document.getElementById("btnRun").onclick=()=>{
+  if(SIM.phase==="done")SIM.reset();
+  if(SIM.phase==="idle")SIM.start();
+  else if(SIM.phase==="paused")SIM.resume();
+};
+document.getElementById("btnPause").onclick=()=>SIM.pause();
+document.getElementById("btnReset").onclick=()=>SIM.reset();
+document.getElementById("speedSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  SIM.speed=+b.dataset.s;
+  document.querySelectorAll("#speedSeg button").forEach(x=>x.classList.toggle("on",x===b));
+});
+const themeBtn=document.getElementById("btnTheme");
+themeBtn.onclick=()=>{
+  const r=document.documentElement,d=r.getAttribute("data-theme")==="dark";
+  r.setAttribute("data-theme",d?"light":"dark");
+  themeBtn.textContent=d?"☾ dark":"☀ light";
+  readPalette();
+};
+const vecBtn=document.getElementById("btnVectors");
+vecBtn.onclick=()=>{
+  document.body.classList.toggle("vectors");
+  vecBtn.classList.toggle("modeon",document.body.classList.contains("vectors"));
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+=== stage4 start 2026-11-08T19:37:46-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 34
+=== [A] CPU gate tests (US7: stream/format/DPO)
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/user_name/code/apps/python/llm-models/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user_name/code/apps/python/llm-models
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 7 items
+
+tests/test_sft.py::test_stream_contents_align_x_y_mask PASSED            [ 14%]
+tests/test_sft.py::test_stream_steps_disjoint_and_resume_idempotent PASSED [ 28%]
+tests/test_dpo.py::test_dpo_training_lowers_loss_and_raises_margin PASSED [ 42%]
+tests/test_dpo.py::test_dpo_loss_invariant_to_prompt_loglikelihood PASSED [ 57%]
+tests/test_dpo.py::test_dpo_loss_monotone_in_margin PASSED               [ 71%]
+tests/test_dpo.py::test_dpo_loss_matches_explicit_sigmoid_form PASSED    [ 85%]
+tests/test_dpo.py::test_dpo_loss_rejects_bad_shapes_and_beta PASSED      [100%]
+
+============================== 7 passed in 3.60s ===============================
+=== [B] SFT run: 763 steps x 65,536 seq tokens (~50M), bf16, from capstone final
+  eval @ 0: loss 3.7734  ppl 43.527
+step 50/763  loss 3.0576  grad 2.668  10893 tok/s  8.07 TFLOPS  peak 4.23 GiB
+step 100/763  loss 3.0050  grad 1.122  10918 tok/s  8.09 TFLOPS  peak 4.23 GiB
+step 150/763  loss 2.9646  grad 1.048  10941 tok/s  8.11 TFLOPS  peak 4.23 GiB
+step 200/763  loss 2.8842  grad 0.995  10957 tok/s  8.12 TFLOPS  peak 4.23 GiB
+step 250/763  loss 2.9353  grad 0.978  10987 tok/s  8.14 TFLOPS  peak 4.23 GiB
+  eval @ 250: loss 3.7948  ppl 44.469
+step 300/763  loss 2.8501  grad 0.908  11000 tok/s  8.15 TFLOPS  peak 4.23 GiB
+step 350/763  loss 2.8881  grad 0.974  11023 tok/s  8.17 TFLOPS  peak 4.23 GiB
+step 400/763  loss 3.0440  grad 1.005  11003 tok/s  8.16 TFLOPS  peak 4.23 GiB
+step 450/763  loss 2.7890  grad 1.065  11003 tok/s  8.16 TFLOPS  peak 4.23 GiB
+step 500/763  loss 2.8591  grad 1.047  11016 tok/s  8.17 TFLOPS  peak 4.23 GiB
+  eval @ 500: loss 3.7992  ppl 44.665
+step 550/763  loss 3.0100  grad 1.057  11008 tok/s  8.16 TFLOPS  peak 4.23 GiB
+step 600/763  loss 2.8622  grad 0.970  11006 tok/s  8.16 TFLOPS  peak 4.23 GiB
+step 650/763  loss 2.8681  grad 1.087  11014 tok/s  8.17 TFLOPS  peak 4.23 GiB
+step 700/763  loss 2.9217  grad 0.884  11025 tok/s  8.17 TFLOPS  peak 4.23 GiB
+step 750/763  loss 2.9446  grad 1.014  11009 tok/s  8.16 TFLOPS  peak 4.23 GiB
+  eval @ 750: loss 3.7995  ppl 44.681
+step 763/763  loss 2.9596  grad 1.179  11021 tok/s  8.17 TFLOPS  peak 4.23 GiB
+  eval @ 763: loss 3.7996  ppl 44.683
+wrote loss plot -> /home/user_name/code/apps/python/llm-models/docs/notes/sft-loss-20261108sft.png
+=== [C] harness eval (frozen-set ppl + HellaSwag) on the SFT final
+=== stage4 done 2026-11-08T21:14:35-07:00  STATUS=43  log: runs/stage4-20261108-193746.log

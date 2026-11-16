@@ -1,0 +1,4490 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../llm/">
+      
+      
+        <link rel="next" href="../scripts/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Posttrain - llm-models</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="sky-blue" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#posttrain-api-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="llm-models" class="md-header__button md-logo" aria-label="llm-models" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            llm-models
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Posttrain
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="sky-blue" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="sky-blue" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-i-built-it/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How i built it
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../llm-from-scratch-roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Llm from scratch roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../runbook/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Runbook
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../glossary/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Glossary
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../storm-critique/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Storm critique
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/model-block/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../modules/data/common/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Modules
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../data/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  API Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="llm-models" class="md-nav__button md-logo" aria-label="llm-models" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    llm-models
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-i-built-it/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How i built it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../llm-from-scratch-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Llm from scratch roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Runbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../storm-critique/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storm critique
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/model-block/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model block
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/tokenizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokenizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/training-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serving
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/decisions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decisions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/common/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    common
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/download/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/clean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    clean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/dedup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dedup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/split/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    split
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/pipeline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/data/gpt2_ref/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpt2_ref
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eval
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Eval
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/eval/eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/eval/ppl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ppl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/eval/generate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    generate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/eval/multiple_choice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    multiple_choice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/eval/hellaswag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    hellaswag
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Infer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/infer/kv_cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kv_cache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/infer/quant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    quant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/infer/sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instruments
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/instruments/bench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bench
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/instruments/mem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/instruments/ref_model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ref_model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Llm
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Llm
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/llm/norm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    norm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/llm/rope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    rope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/llm/attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    attention
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/llm/mlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mlp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/llm/block/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    block
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/llm/gpt2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpt2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/llm/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posttrain
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Posttrain
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/prepare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    prepare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/sft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    sft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/dpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dpo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/format_gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    format_gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/scripts/measure_env/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    measure_env
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/scripts/vllm_compare/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vllm_compare
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/scripts/gpu_phase8_gate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpu_phase8_gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_8" id="__nav_8_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serve
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Serve
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/serve/server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/serve/explain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    explain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_9" id="__nav_8_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokenizer
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tokenizer
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/tokenizer/bpe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bpe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/tokenizer/tokenize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tokenize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/tokenizer/tokenizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    tokenizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Train
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/train/ex02_mlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ex02_mlp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/train/train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    train
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/train/distributed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    distributed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/train/runio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    runio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/train/gpt2compat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    gpt2compat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../modules/train/smoke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    smoke
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../infer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Infer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instruments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Llm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posttrain
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posttrain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#posttrainprepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.prepare.build_rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_rows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrainsft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.sft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft.SFTStream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SFTStream
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SFTStream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#posttrain.sft.SFTStream.step_batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        step_batches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft.format_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format_check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft.generate_heldout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_heldout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttraindpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.dpo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.dpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dpo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.dpo.dpo_loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dpo_loss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrainformat_gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.format_gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.format_gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format_gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../serve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serve
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tokenizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokenizer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../train/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#posttrainprepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.prepare" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prepare
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.prepare.build_rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        build_rows
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrainsft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.sft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sft
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft.SFTStream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SFTStream
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="SFTStream">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#posttrain.sft.SFTStream.step_batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        step_batches
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft.format_check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format_check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.sft.generate_heldout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate_heldout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttraindpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.dpo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.dpo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dpo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.dpo.dpo_loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        dpo_loss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrainformat_gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        posttrain.format_gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#posttrain.format_gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        format_gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="posttrain-api-reference">posttrain — API reference<a class="headerlink" href="#posttrain-api-reference" title="Permanent link">&para;</a></h1>
+<p>Generated from docstrings at build time (mkdocstrings).</p>
+<h2 id="posttrainprepare">posttrain.prepare<a class="headerlink" href="#posttrainprepare" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="posttrain.prepare"></a>
+    <div class="doc doc-contents first">
+
+        <p>US7 data prep (T062/T063): UltraChat-200k train_sft (MIT) -&gt; clean masked SFT shards.</p>
+<p>Phase-2-style clean pass with per-stage pass rates (roadmap Phase 7 milestone 1):
+  raw rows -&gt; valid-turns filter -&gt; per-turn encode -&gt; length/response filters
+  -&gt; dedup (prompt_id + exact human text) -&gt; layout shuffle -&gt; fixed-size shards</p>
+<p>Row layout (pinned SFT format v1, docs/notes/phase-7.md):
+  "User: h1
+Assistant: a1
+User: h2
+Assistant: a2..." padded to seq_len,
+  mask = 1 only on assistant-content tokens. The "User: "/"Assistant: " markers
+  are masked (the model conditions on them but never learns to emit them).</p>
+<p>Outputs (posttrain/data/sft_shards/):
+  s-<em>.bin  uint32, seq_len tokens per row (row-major, pad id 0)
+  m-</em>.bin  uint8,  same shape, 1 = loss token (assistant content)
+  index.json     layout + stats + per-stage pass counts (rerun is idempotent)
+  manifest.json  per-file sha256</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="posttrain.prepare.build_rows" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">build_rows</span><span class="p">(</span><span class="n">tok</span><span class="p">,</span> <span class="n">table</span><span class="p">)</span></code>
+
+<a href="#posttrain.prepare.build_rows" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>(rows, stats) — rows are (ids, mask) lists, one per surviving conversation.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>posttrain/prepare.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-49"> 49</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-50"> 50</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-51"> 51</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-52"> 52</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-53"> 53</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-54"> 54</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-55"> 55</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-56"> 56</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-57"> 57</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-58"> 58</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-59"> 59</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-60"> 60</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-61"> 61</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-62"> 62</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-63"> 63</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-64"> 64</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-65"> 65</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#posttrain.prepare.build_rows--source--__codelineno-0-103">103</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="posttrain.prepare.build_rows--source--__codelineno-0-49" name="posttrain.prepare.build_rows--source--__codelineno-0-49"></a><span class="k">def</span><span class="w"> </span><span class="nf">build_rows</span><span class="p">(</span><span class="n">tok</span><span class="p">,</span> <span class="n">table</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]],</span> <span class="nb">dict</span><span class="p">]:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-50" name="posttrain.prepare.build_rows--source--__codelineno-0-50"></a><span class="w">    </span><span class="sd">"""(rows, stats) — rows are (ids, mask) lists, one per surviving conversation."""</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-51" name="posttrain.prepare.build_rows--source--__codelineno-0-51"></a>    <span class="n">stats</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"raw_rows"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"valid_turns"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"dropped_turns"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-52" name="posttrain.prepare.build_rows--source--__codelineno-0-52"></a>             <span class="s2">"dropped_rows_length"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"rows"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"dup_prompt_id"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-53" name="posttrain.prepare.build_rows--source--__codelineno-0-53"></a>             <span class="s2">"dup_human_text"</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-54" name="posttrain.prepare.build_rows--source--__codelineno-0-54"></a>    <span class="n">rows</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-55" name="posttrain.prepare.build_rows--source--__codelineno-0-55"></a>    <span class="n">seen_pid</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-56" name="posttrain.prepare.build_rows--source--__codelineno-0-56"></a>    <span class="n">seen_text</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-57" name="posttrain.prepare.build_rows--source--__codelineno-0-57"></a>    <span class="n">msgs_col</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"messages"</span><span class="p">)</span><span class="o">.</span><span class="n">to_pylist</span><span class="p">()</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-58" name="posttrain.prepare.build_rows--source--__codelineno-0-58"></a>    <span class="n">pid_col</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"prompt_id"</span><span class="p">)</span><span class="o">.</span><span class="n">to_pylist</span><span class="p">()</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-59" name="posttrain.prepare.build_rows--source--__codelineno-0-59"></a>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)):</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-60" name="posttrain.prepare.build_rows--source--__codelineno-0-60"></a>        <span class="n">stats</span><span class="p">[</span><span class="s2">"raw_rows"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-61" name="posttrain.prepare.build_rows--source--__codelineno-0-61"></a>        <span class="n">msgs</span> <span class="o">=</span> <span class="n">msgs_col</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-62" name="posttrain.prepare.build_rows--source--__codelineno-0-62"></a>        <span class="n">pid</span> <span class="o">=</span> <span class="n">pid_col</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-63" name="posttrain.prepare.build_rows--source--__codelineno-0-63"></a>        <span class="n">stats_ok</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">msgs</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">msgs</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> \
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-64" name="posttrain.prepare.build_rows--source--__codelineno-0-64"></a>            <span class="n">msgs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"role"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"user"</span> <span class="ow">and</span> <span class="n">msgs</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s2">"role"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"assistant"</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-65" name="posttrain.prepare.build_rows--source--__codelineno-0-65"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">stats_ok</span><span class="p">:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-66" name="posttrain.prepare.build_rows--source--__codelineno-0-66"></a>            <span class="k">continue</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-67" name="posttrain.prepare.build_rows--source--__codelineno-0-67"></a>        <span class="n">stats</span><span class="p">[</span><span class="s2">"valid_turns"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-68" name="posttrain.prepare.build_rows--source--__codelineno-0-68"></a>        <span class="c1"># per-turn encode; drop turns with short responses, keep the rest</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-69" name="posttrain.prepare.build_rows--source--__codelineno-0-69"></a>        <span class="n">ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-70" name="posttrain.prepare.build_rows--source--__codelineno-0-70"></a>        <span class="n">mask</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-71" name="posttrain.prepare.build_rows--source--__codelineno-0-71"></a>        <span class="n">human_parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-72" name="posttrain.prepare.build_rows--source--__codelineno-0-72"></a>        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">msgs</span><span class="p">),</span> <span class="mi">2</span><span class="p">):</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-73" name="posttrain.prepare.build_rows--source--__codelineno-0-73"></a>            <span class="n">h</span> <span class="o">=</span> <span class="n">msgs</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s2">"content"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-74" name="posttrain.prepare.build_rows--source--__codelineno-0-74"></a>            <span class="n">a</span> <span class="o">=</span> <span class="n">msgs</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"content"</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-75" name="posttrain.prepare.build_rows--source--__codelineno-0-75"></a>            <span class="k">if</span> <span class="ow">not</span> <span class="n">h</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">a</span><span class="p">:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-76" name="posttrain.prepare.build_rows--source--__codelineno-0-76"></a>                <span class="k">continue</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-77" name="posttrain.prepare.build_rows--source--__codelineno-0-77"></a>            <span class="n">human_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-78" name="posttrain.prepare.build_rows--source--__codelineno-0-78"></a>            <span class="n">rp</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"User: "</span> <span class="o">+</span> <span class="n">h</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-79" name="posttrain.prepare.build_rows--source--__codelineno-0-79"></a>            <span class="n">rm</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"Assistant: "</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-80" name="posttrain.prepare.build_rows--source--__codelineno-0-80"></a>            <span class="n">ra</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-81" name="posttrain.prepare.build_rows--source--__codelineno-0-81"></a>            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ra</span><span class="p">)</span> <span class="o">&lt;</span> <span class="n">MIN_RESPONSE</span><span class="p">:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-82" name="posttrain.prepare.build_rows--source--__codelineno-0-82"></a>                <span class="n">stats</span><span class="p">[</span><span class="s2">"dropped_turns"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-83" name="posttrain.prepare.build_rows--source--__codelineno-0-83"></a>                <span class="k">continue</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-84" name="posttrain.prepare.build_rows--source--__codelineno-0-84"></a>            <span class="n">ids</span> <span class="o">+=</span> <span class="n">rp</span> <span class="o">+</span> <span class="n">rm</span> <span class="o">+</span> <span class="n">ra</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-85" name="posttrain.prepare.build_rows--source--__codelineno-0-85"></a>            <span class="n">mask</span> <span class="o">+=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">rp</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">rm</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">ra</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-86" name="posttrain.prepare.build_rows--source--__codelineno-0-86"></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">ids</span><span class="p">:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-87" name="posttrain.prepare.build_rows--source--__codelineno-0-87"></a>            <span class="k">continue</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-88" name="posttrain.prepare.build_rows--source--__codelineno-0-88"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_ROW</span><span class="p">:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-89" name="posttrain.prepare.build_rows--source--__codelineno-0-89"></a>            <span class="n">stats</span><span class="p">[</span><span class="s2">"dropped_rows_length"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-90" name="posttrain.prepare.build_rows--source--__codelineno-0-90"></a>            <span class="k">continue</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-91" name="posttrain.prepare.build_rows--source--__codelineno-0-91"></a>        <span class="n">key_pid</span> <span class="o">=</span> <span class="n">pid</span> <span class="k">if</span> <span class="n">pid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-92" name="posttrain.prepare.build_rows--source--__codelineno-0-92"></a>        <span class="n">key_text</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">human_parts</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-93" name="posttrain.prepare.build_rows--source--__codelineno-0-93"></a>        <span class="k">if</span> <span class="n">key_pid</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">key_pid</span> <span class="ow">in</span> <span class="n">seen_pid</span><span class="p">:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-94" name="posttrain.prepare.build_rows--source--__codelineno-0-94"></a>            <span class="n">stats</span><span class="p">[</span><span class="s2">"dup_prompt_id"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-95" name="posttrain.prepare.build_rows--source--__codelineno-0-95"></a>            <span class="k">continue</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-96" name="posttrain.prepare.build_rows--source--__codelineno-0-96"></a>        <span class="k">if</span> <span class="n">key_text</span> <span class="ow">in</span> <span class="n">seen_text</span><span class="p">:</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-97" name="posttrain.prepare.build_rows--source--__codelineno-0-97"></a>            <span class="n">stats</span><span class="p">[</span><span class="s2">"dup_human_text"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-98" name="posttrain.prepare.build_rows--source--__codelineno-0-98"></a>            <span class="k">continue</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-99" name="posttrain.prepare.build_rows--source--__codelineno-0-99"></a>        <span class="n">seen_pid</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key_pid</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-100" name="posttrain.prepare.build_rows--source--__codelineno-0-100"></a>        <span class="n">seen_text</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">key_text</span><span class="p">)</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-101" name="posttrain.prepare.build_rows--source--__codelineno-0-101"></a>        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">ids</span><span class="p">,</span> <span class="n">mask</span><span class="p">))</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-102" name="posttrain.prepare.build_rows--source--__codelineno-0-102"></a>        <span class="n">stats</span><span class="p">[</span><span class="s2">"rows"</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<a id="posttrain.prepare.build_rows--source--__codelineno-0-103" name="posttrain.prepare.build_rows--source--__codelineno-0-103"></a>    <span class="k">return</span> <span class="n">rows</span><span class="p">,</span> <span class="n">stats</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="posttrainsft">posttrain.sft<a class="headerlink" href="#posttrainsft" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="posttrain.sft"></a>
+    <div class="doc doc-contents first">
+
+        <p>US7 (T063) — SFT harness: fine-tune the 124M capstone on UltraChat-200k (MIT).</p>
+<p>Continues from the capstone final checkpoint (SFT, not re-init): next-token
+loss on (prompt, answer) with the prompt masked (pinned SFT format v1,
+docs/notes/phase-7.md), bf16, same effective batch/shape as pretrain
+(64 x 1024 = 65,536 tok/step — the shape instruments/mem.py is calibrated on).</p>
+<p>Artifacts: runs/<date>-sft/ via the same contract writer as pretrain
+(train/runio.py). Eval at step 0 (checkpoint-identity check vs the recorded
+pretrain value) and every eval_interval on the frozen 10M set; the final
+in-run eval is the T063 anchor gate (&lt;= 1.05x pretrain, like-for-like
+instrument). Loss curve plotted to docs/notes/.</p>
+
+
+<details class="usage" open>
+  <summary>Usage</summary>
+  <p>python -m posttrain.sft --config runs/<date>-sft/config.yml
+python -m posttrain.sft --resume --run-dir runs/<date>-sft</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="posttrain.sft.SFTStream" class="doc doc-heading">
+            <code>SFTStream</code>
+
+
+<a href="#posttrain.sft.SFTStream" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Shuffled fixed-size rows from posttrain/data/sft_shards.</p>
+<p>The global row stream is the (data_seed)-derived permutation of row
+indices consumed in windows of rows_per_step — pure arithmetic over a
+seed-derived order, so a resume consumes exactly the same rows with no
+RNG-state bookkeeping for the order.</p>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>posttrain/sft.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-47"> 47</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-48"> 48</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-49"> 49</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-50"> 50</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-51"> 51</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-52"> 52</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-53"> 53</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-54"> 54</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-55"> 55</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-56"> 56</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-57"> 57</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-58"> 58</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-59"> 59</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-60"> 60</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-61"> 61</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-62"> 62</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-63"> 63</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-64"> 64</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-65"> 65</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-66"> 66</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-67"> 67</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-68"> 68</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-69"> 69</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-70"> 70</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-71"> 71</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-72"> 72</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-73"> 73</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-74"> 74</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-75"> 75</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-76"> 76</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-77"> 77</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-78"> 78</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-79"> 79</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-80"> 80</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-81"> 81</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-82"> 82</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream--source--__codelineno-0-105">105</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="posttrain.sft.SFTStream--source--__codelineno-0-47" name="posttrain.sft.SFTStream--source--__codelineno-0-47"></a><span class="k">class</span><span class="w"> </span><span class="nc">SFTStream</span><span class="p">:</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-48" name="posttrain.sft.SFTStream--source--__codelineno-0-48"></a><span class="w">    </span><span class="sd">"""Shuffled fixed-size rows from posttrain/data/sft_shards.</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-49" name="posttrain.sft.SFTStream--source--__codelineno-0-49"></a>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-50" name="posttrain.sft.SFTStream--source--__codelineno-0-50"></a><span class="sd">    The global row stream is the (data_seed)-derived permutation of row</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-51" name="posttrain.sft.SFTStream--source--__codelineno-0-51"></a><span class="sd">    indices consumed in windows of rows_per_step — pure arithmetic over a</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-52" name="posttrain.sft.SFTStream--source--__codelineno-0-52"></a><span class="sd">    seed-derived order, so a resume consumes exactly the same rows with no</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-53" name="posttrain.sft.SFTStream--source--__codelineno-0-53"></a><span class="sd">    RNG-state bookkeeping for the order."""</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-54" name="posttrain.sft.SFTStream--source--__codelineno-0-54"></a>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-55" name="posttrain.sft.SFTStream--source--__codelineno-0-55"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">shard_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">seq</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">micro</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">grad_accum</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-56" name="posttrain.sft.SFTStream--source--__codelineno-0-56"></a>                 <span class="n">data_seed</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-57" name="posttrain.sft.SFTStream--source--__codelineno-0-57"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">=</span> <span class="n">seq</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-58" name="posttrain.sft.SFTStream--source--__codelineno-0-58"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">micro</span> <span class="o">=</span> <span class="n">micro</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-59" name="posttrain.sft.SFTStream--source--__codelineno-0-59"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">grad_accum</span> <span class="o">=</span> <span class="n">grad_accum</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-60" name="posttrain.sft.SFTStream--source--__codelineno-0-60"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">rows_per_step</span> <span class="o">=</span> <span class="n">micro</span> <span class="o">*</span> <span class="n">grad_accum</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-61" name="posttrain.sft.SFTStream--source--__codelineno-0-61"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">shard_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"s-*.bin"</span><span class="p">))</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-62" name="posttrain.sft.SFTStream--source--__codelineno-0-62"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">mask_files</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">shard_dir</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"m-*.bin"</span><span class="p">))</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-63" name="posttrain.sft.SFTStream--source--__codelineno-0-63"></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mask_files</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">:</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-64" name="posttrain.sft.SFTStream--source--__codelineno-0-64"></a>            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="sa">f</span><span class="s2">"missing s-*.bin/m-*.bin pairs in </span><span class="si">{</span><span class="n">shard_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-65" name="posttrain.sft.SFTStream--source--__codelineno-0-65"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">//</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">seq</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">]</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-66" name="posttrain.sft.SFTStream--source--__codelineno-0-66"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">nm</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="o">//</span> <span class="n">seq</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">mask_files</span><span class="p">]</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-67" name="posttrain.sft.SFTStream--source--__codelineno-0-67"></a>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">n</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">nm</span><span class="p">:</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-68" name="posttrain.sft.SFTStream--source--__codelineno-0-68"></a>            <span class="k">raise</span> <span class="ne">SystemExit</span><span class="p">(</span><span class="s2">"row count mismatch between id and mask shards"</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-69" name="posttrain.sft.SFTStream--source--__codelineno-0-69"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-70" name="posttrain.sft.SFTStream--source--__codelineno-0-70"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">order</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">data_seed</span><span class="p">)</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">total</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-71" name="posttrain.sft.SFTStream--source--__codelineno-0-71"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_off</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([[</span><span class="mi">0</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-72" name="posttrain.sft.SFTStream--source--__codelineno-0-72"></a>        <span class="bp">self</span><span class="o">.</span><span class="n">_mm</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-73" name="posttrain.sft.SFTStream--source--__codelineno-0-73"></a>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-74" name="posttrain.sft.SFTStream--source--__codelineno-0-74"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">_maps</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fi</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">]:</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-75" name="posttrain.sft.SFTStream--source--__codelineno-0-75"></a>        <span class="k">if</span> <span class="n">fi</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mm</span><span class="p">:</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-76" name="posttrain.sft.SFTStream--source--__codelineno-0-76"></a>            <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">[</span><span class="n">fi</span><span class="p">])</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-77" name="posttrain.sft.SFTStream--source--__codelineno-0-77"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">_mm</span><span class="p">[</span><span class="n">fi</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">[</span><span class="n">fi</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-78" name="posttrain.sft.SFTStream--source--__codelineno-0-78"></a>                                      <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="p">)),</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-79" name="posttrain.sft.SFTStream--source--__codelineno-0-79"></a>                            <span class="n">np</span><span class="o">.</span><span class="n">memmap</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mask_files</span><span class="p">[</span><span class="n">fi</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">,</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-80" name="posttrain.sft.SFTStream--source--__codelineno-0-80"></a>                                      <span class="n">mode</span><span class="o">=</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span><span class="p">)))</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-81" name="posttrain.sft.SFTStream--source--__codelineno-0-81"></a>        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mm</span><span class="p">[</span><span class="n">fi</span><span class="p">]</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-82" name="posttrain.sft.SFTStream--source--__codelineno-0-82"></a>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-83" name="posttrain.sft.SFTStream--source--__codelineno-0-83"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">step_batches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-84" name="posttrain.sft.SFTStream--source--__codelineno-0-84"></a><span class="w">        </span><span class="sd">"""One micro-batch of (x, y, mask_y) for (step, micro m)."""</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-85" name="posttrain.sft.SFTStream--source--__codelineno-0-85"></a>        <span class="n">start</span> <span class="o">=</span> <span class="p">(</span><span class="n">step</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows_per_step</span> <span class="o">+</span> <span class="n">m</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">)</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">total</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-86" name="posttrain.sft.SFTStream--source--__codelineno-0-86"></a>        <span class="k">if</span> <span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">micro</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">total</span><span class="p">:</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-87" name="posttrain.sft.SFTStream--source--__codelineno-0-87"></a>            <span class="n">idxs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">]</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-88" name="posttrain.sft.SFTStream--source--__codelineno-0-88"></a>        <span class="k">else</span><span class="p">:</span>  <span class="c1"># straddle the end (cannot happen in the pinned budget run)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-89" name="posttrain.sft.SFTStream--source--__codelineno-0-89"></a>            <span class="n">idxs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">[</span><span class="n">start</span><span class="p">:],</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-90" name="posttrain.sft.SFTStream--source--__codelineno-0-90"></a>                                   <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">total</span> <span class="o">-</span> <span class="n">start</span><span class="p">)]])</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-91" name="posttrain.sft.SFTStream--source--__codelineno-0-91"></a>        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-92" name="posttrain.sft.SFTStream--source--__codelineno-0-92"></a>        <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-93" name="posttrain.sft.SFTStream--source--__codelineno-0-93"></a>        <span class="n">mk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-94" name="posttrain.sft.SFTStream--source--__codelineno-0-94"></a>        <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">gi</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">idxs</span><span class="p">):</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-95" name="posttrain.sft.SFTStream--source--__codelineno-0-95"></a>            <span class="n">fi</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_off</span><span class="p">,</span> <span class="n">gi</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-96" name="posttrain.sft.SFTStream--source--__codelineno-0-96"></a>            <span class="n">sb</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_maps</span><span class="p">(</span><span class="n">fi</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-97" name="posttrain.sft.SFTStream--source--__codelineno-0-97"></a>            <span class="n">row</span><span class="p">,</span> <span class="n">mrow</span> <span class="o">=</span> <span class="n">sb</span><span class="p">[</span><span class="n">gi</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_off</span><span class="p">[</span><span class="n">fi</span><span class="p">]],</span> <span class="n">mb</span><span class="p">[</span><span class="n">gi</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_off</span><span class="p">[</span><span class="n">fi</span><span class="p">]]</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-98" name="posttrain.sft.SFTStream--source--__codelineno-0-98"></a>            <span class="n">x</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>      <span class="c1"># 1023 positions</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-99" name="posttrain.sft.SFTStream--source--__codelineno-0-99"></a>            <span class="n">y</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>       <span class="c1"># target shifted by 1; pad targets masked</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-100" name="posttrain.sft.SFTStream--source--__codelineno-0-100"></a>            <span class="n">mk</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">mrow</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>     <span class="c1"># aligned to y</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-101" name="posttrain.sft.SFTStream--source--__codelineno-0-101"></a>        <span class="c1"># int64: uint32 from the memmap is rejected by CUDA F.embedding</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-102" name="posttrain.sft.SFTStream--source--__codelineno-0-102"></a>        <span class="c1"># (same convention as train/train.py's TokenStream); mask is float</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-103" name="posttrain.sft.SFTStream--source--__codelineno-0-103"></a>        <span class="k">return</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-104" name="posttrain.sft.SFTStream--source--__codelineno-0-104"></a>                <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+<a id="posttrain.sft.SFTStream--source--__codelineno-0-105" name="posttrain.sft.SFTStream--source--__codelineno-0-105"></a>                <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">mk</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="posttrain.sft.SFTStream.step_batches" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">step_batches</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">device</span><span class="p">)</span></code>
+
+<a href="#posttrain.sft.SFTStream.step_batches" class="headerlink" title="Permanent link">&para;</a></h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>One micro-batch of (x, y, mask_y) for (step, micro m).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>posttrain/sft.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-83"> 83</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-84"> 84</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-85"> 85</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-86"> 86</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-87"> 87</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-88"> 88</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-89"> 89</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-90"> 90</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-91"> 91</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-92"> 92</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-93"> 93</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-94"> 94</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-95"> 95</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-96"> 96</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-97"> 97</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-98"> 98</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-99"> 99</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-100">100</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-101">101</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-102">102</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-103">103</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-104">104</a></span>
+<span class="normal"><a href="#posttrain.sft.SFTStream.step_batches--source--__codelineno-0-105">105</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-83" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-83"></a><span class="k">def</span><span class="w"> </span><span class="nf">step_batches</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">m</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-84" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-84"></a><span class="w">    </span><span class="sd">"""One micro-batch of (x, y, mask_y) for (step, micro m)."""</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-85" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-85"></a>    <span class="n">start</span> <span class="o">=</span> <span class="p">(</span><span class="n">step</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows_per_step</span> <span class="o">+</span> <span class="n">m</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">)</span> <span class="o">%</span> <span class="bp">self</span><span class="o">.</span><span class="n">total</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-86" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-86"></a>    <span class="k">if</span> <span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">micro</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">total</span><span class="p">:</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-87" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-87"></a>        <span class="n">idxs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">start</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">]</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-88" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-88"></a>    <span class="k">else</span><span class="p">:</span>  <span class="c1"># straddle the end (cannot happen in the pinned budget run)</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-89" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-89"></a>        <span class="n">idxs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">[</span><span class="n">start</span><span class="p">:],</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-90" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-90"></a>                               <span class="bp">self</span><span class="o">.</span><span class="n">order</span><span class="p">[:</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">total</span> <span class="o">-</span> <span class="n">start</span><span class="p">)]])</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-91" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-91"></a>    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-92" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-92"></a>    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint32</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-93" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-93"></a>    <span class="n">mk</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">micro</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">seq</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-94" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-94"></a>    <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">gi</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">idxs</span><span class="p">):</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-95" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-95"></a>        <span class="n">fi</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_off</span><span class="p">,</span> <span class="n">gi</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-96" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-96"></a>        <span class="n">sb</span><span class="p">,</span> <span class="n">mb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_maps</span><span class="p">(</span><span class="n">fi</span><span class="p">)</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-97" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-97"></a>        <span class="n">row</span><span class="p">,</span> <span class="n">mrow</span> <span class="o">=</span> <span class="n">sb</span><span class="p">[</span><span class="n">gi</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_off</span><span class="p">[</span><span class="n">fi</span><span class="p">]],</span> <span class="n">mb</span><span class="p">[</span><span class="n">gi</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">_off</span><span class="p">[</span><span class="n">fi</span><span class="p">]]</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-98" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-98"></a>        <span class="n">x</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>      <span class="c1"># 1023 positions</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-99" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-99"></a>        <span class="n">y</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>       <span class="c1"># target shifted by 1; pad targets masked</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-100" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-100"></a>        <span class="n">mk</span><span class="p">[</span><span class="n">r</span><span class="p">]</span> <span class="o">=</span> <span class="n">mrow</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>     <span class="c1"># aligned to y</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-101" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-101"></a>    <span class="c1"># int64: uint32 from the memmap is rejected by CUDA F.embedding</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-102" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-102"></a>    <span class="c1"># (same convention as train/train.py's TokenStream); mask is float</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-103" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-103"></a>    <span class="k">return</span> <span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-104" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-104"></a>            <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+<a id="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-105" name="posttrain.sft.SFTStream.step_batches--source--__codelineno-0-105"></a>            <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">mk</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="posttrain.sft.format_check" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">format_check</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">prompt_ids</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">completion_ids</span><span class="p">)</span></code>
+
+<a href="#posttrain.sft.format_check" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Pinned SFT format v1 (docs/notes/phase-7.md) — the T060 auto-check.</p>
+<p>Returns {"pass": bool, "checks": {name: bool}}; all four checks must hold.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>posttrain/sft.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-113">113</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-114">114</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-115">115</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-116">116</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-117">117</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-118">118</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-119">119</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-120">120</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-121">121</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-122">122</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-123">123</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-124">124</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-125">125</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-126">126</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-127">127</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-128">128</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-129">129</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-130">130</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-131">131</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-132">132</a></span>
+<span class="normal"><a href="#posttrain.sft.format_check--source--__codelineno-0-133">133</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="posttrain.sft.format_check--source--__codelineno-0-113" name="posttrain.sft.format_check--source--__codelineno-0-113"></a><span class="k">def</span><span class="w"> </span><span class="nf">format_check</span><span class="p">(</span><span class="n">prompt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">prompt_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-114" name="posttrain.sft.format_check--source--__codelineno-0-114"></a>                 <span class="n">completion_ids</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-115" name="posttrain.sft.format_check--source--__codelineno-0-115"></a><span class="w">    </span><span class="sd">"""Pinned SFT format v1 (docs/notes/phase-7.md) — the T060 auto-check.</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-116" name="posttrain.sft.format_check--source--__codelineno-0-116"></a>
+<a id="posttrain.sft.format_check--source--__codelineno-0-117" name="posttrain.sft.format_check--source--__codelineno-0-117"></a><span class="sd">    Returns {"pass": bool, "checks": {name: bool}}; all four checks must hold.</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-118" name="posttrain.sft.format_check--source--__codelineno-0-118"></a><span class="sd">    """</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-119" name="posttrain.sft.format_check--source--__codelineno-0-119"></a>    <span class="n">text_c</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-120" name="posttrain.sft.format_check--source--__codelineno-0-120"></a>    <span class="n">collapse</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-121" name="posttrain.sft.format_check--source--__codelineno-0-121"></a>    <span class="n">checks</span> <span class="o">=</span> <span class="p">{</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-122" name="posttrain.sft.format_check--source--__codelineno-0-122"></a>        <span class="s2">"nonempty"</span><span class="p">:</span> <span class="nb">bool</span><span class="p">(</span><span class="n">completion_ids</span><span class="p">)</span> <span class="ow">and</span> <span class="n">text_c</span> <span class="o">!=</span> <span class="s2">""</span><span class="p">,</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-123" name="posttrain.sft.format_check--source--__codelineno-0-123"></a>        <span class="s2">"starts_within_3"</span><span class="p">:</span> <span class="p">(</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-124" name="posttrain.sft.format_check--source--__codelineno-0-124"></a>            <span class="nb">len</span><span class="p">(</span><span class="n">completion_ids</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="n">completion_ids</span><span class="p">[:</span><span class="mi">3</span><span class="p">]</span> <span class="o">!=</span> <span class="n">prompt_ids</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">:]</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-125" name="posttrain.sft.format_check--source--__codelineno-0-125"></a>        <span class="p">),</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-126" name="posttrain.sft.format_check--source--__codelineno-0-126"></a>        <span class="s2">"no_echo_20"</span><span class="p">:</span> <span class="p">(</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-127" name="posttrain.sft.format_check--source--__codelineno-0-127"></a>            <span class="nb">len</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">20</span> <span class="ow">or</span> <span class="n">collapse</span><span class="p">(</span><span class="n">prompt</span><span class="p">[</span><span class="o">-</span><span class="mi">20</span><span class="p">:])</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">collapse</span><span class="p">(</span><span class="n">text_c</span><span class="p">)</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-128" name="posttrain.sft.format_check--source--__codelineno-0-128"></a>        <span class="p">),</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-129" name="posttrain.sft.format_check--source--__codelineno-0-129"></a>        <span class="s2">"length_sanity"</span><span class="p">:</span> <span class="p">(</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-130" name="posttrain.sft.format_check--source--__codelineno-0-130"></a>            <span class="mi">0</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">completion_ids</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">300</span> <span class="ow">and</span> <span class="n">_no_repetition</span><span class="p">(</span><span class="n">completion_ids</span><span class="p">)</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-131" name="posttrain.sft.format_check--source--__codelineno-0-131"></a>        <span class="p">),</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-132" name="posttrain.sft.format_check--source--__codelineno-0-132"></a>    <span class="p">}</span>
+<a id="posttrain.sft.format_check--source--__codelineno-0-133" name="posttrain.sft.format_check--source--__codelineno-0-133"></a>    <span class="k">return</span> <span class="p">{</span><span class="s2">"pass"</span><span class="p">:</span> <span class="nb">all</span><span class="p">(</span><span class="n">checks</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="s2">"checks"</span><span class="p">:</span> <span class="n">checks</span><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="posttrain.sft.generate_heldout" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">generate_heldout</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">,</span> <span class="n">out_path</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="s1">'cuda'</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">max_tokens</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span></code>
+
+<a href="#posttrain.sft.generate_heldout" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>20 held-out prompts (eval/generate.PROMPTS), T058 recipe — the T060
+input and the T064 'after' side. Deterministic (fixed seed). Capstone
+geometry only (this is our own capstone-geometry run).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>posttrain/sft.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-437">437</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-438">438</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-439">439</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-440">440</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-441">441</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-442">442</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-443">443</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-444">444</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-445">445</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-446">446</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-447">447</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-448">448</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-449">449</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-450">450</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-451">451</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-452">452</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-453">453</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-454">454</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-455">455</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-456">456</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-457">457</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-458">458</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-459">459</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-460">460</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-461">461</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-462">462</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-463">463</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-464">464</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-465">465</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-466">466</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-467">467</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-468">468</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-469">469</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-470">470</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-471">471</a></span>
+<span class="normal"><a href="#posttrain.sft.generate_heldout--source--__codelineno-0-472">472</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="posttrain.sft.generate_heldout--source--__codelineno-0-437" name="posttrain.sft.generate_heldout--source--__codelineno-0-437"></a><span class="k">def</span><span class="w"> </span><span class="nf">generate_heldout</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">out_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">device</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"cuda"</span><span class="p">,</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-438" name="posttrain.sft.generate_heldout--source--__codelineno-0-438"></a>                     <span class="n">temperature</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.8</span><span class="p">,</span> <span class="n">max_tokens</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">96</span><span class="p">,</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-439" name="posttrain.sft.generate_heldout--source--__codelineno-0-439"></a>                     <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-440" name="posttrain.sft.generate_heldout--source--__codelineno-0-440"></a><span class="w">    </span><span class="sd">"""20 held-out prompts (eval/generate.PROMPTS), T058 recipe — the T060</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-441" name="posttrain.sft.generate_heldout--source--__codelineno-0-441"></a><span class="sd">    input and the T064 'after' side. Deterministic (fixed seed). Capstone</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-442" name="posttrain.sft.generate_heldout--source--__codelineno-0-442"></a><span class="sd">    geometry only (this is our own capstone-geometry run)."""</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-443" name="posttrain.sft.generate_heldout--source--__codelineno-0-443"></a>    <span class="kn">from</span><span class="w"> </span><span class="nn">eval.generate</span><span class="w"> </span><span class="kn">import</span> <span class="n">PROMPTS</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-444" name="posttrain.sft.generate_heldout--source--__codelineno-0-444"></a>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-445" name="posttrain.sft.generate_heldout--source--__codelineno-0-445"></a>    <span class="n">tok</span> <span class="o">=</span> <span class="n">Tokenizer</span><span class="p">()</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-446" name="posttrain.sft.generate_heldout--source--__codelineno-0-446"></a>    <span class="n">st</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="s2">"cpu"</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-447" name="posttrain.sft.generate_heldout--source--__codelineno-0-447"></a>    <span class="n">model</span> <span class="o">=</span> <span class="n">Model</span><span class="p">(</span><span class="n">CAPSTONE</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-448" name="posttrain.sft.generate_heldout--source--__codelineno-0-448"></a>    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">st</span><span class="p">[</span><span class="s2">"model"</span><span class="p">])</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-449" name="posttrain.sft.generate_heldout--source--__codelineno-0-449"></a>    <span class="n">model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span><span class="o">.</span><span class="n">bfloat16</span><span class="p">()</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-450" name="posttrain.sft.generate_heldout--source--__codelineno-0-450"></a>    <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-451" name="posttrain.sft.generate_heldout--source--__codelineno-0-451"></a>    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-452" name="posttrain.sft.generate_heldout--source--__codelineno-0-452"></a>    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-453" name="posttrain.sft.generate_heldout--source--__codelineno-0-453"></a>        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">PROMPTS</span><span class="p">:</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-454" name="posttrain.sft.generate_heldout--source--__codelineno-0-454"></a>            <span class="n">pids</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-455" name="posttrain.sft.generate_heldout--source--__codelineno-0-455"></a>            <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">pids</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-456" name="posttrain.sft.generate_heldout--source--__codelineno-0-456"></a>            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_tokens</span><span class="p">):</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-457" name="posttrain.sft.generate_heldout--source--__codelineno-0-457"></a>                <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">ids</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-458" name="posttrain.sft.generate_heldout--source--__codelineno-0-458"></a>                <span class="n">probs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">logits</span> <span class="o">/</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-459" name="posttrain.sft.generate_heldout--source--__codelineno-0-459"></a>                <span class="n">nxt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-460" name="posttrain.sft.generate_heldout--source--__codelineno-0-460"></a>                <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">ids</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="n">nxt</span><span class="p">]],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">long</span><span class="p">,</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-461" name="posttrain.sft.generate_heldout--source--__codelineno-0-461"></a>                                                   <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-462" name="posttrain.sft.generate_heldout--source--__codelineno-0-462"></a>            <span class="n">comp_ids</span> <span class="o">=</span> <span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pids</span><span class="p">):]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-463" name="posttrain.sft.generate_heldout--source--__codelineno-0-463"></a>            <span class="n">text</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">comp_ids</span><span class="p">,</span> <span class="n">skip_specials</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-464" name="posttrain.sft.generate_heldout--source--__codelineno-0-464"></a>            <span class="n">checks</span> <span class="o">=</span> <span class="n">format_check</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">pids</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">comp_ids</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-465" name="posttrain.sft.generate_heldout--source--__codelineno-0-465"></a>            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"prompt"</span><span class="p">:</span> <span class="n">p</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">comp_ids</span><span class="p">),</span> <span class="s2">"text"</span><span class="p">:</span> <span class="n">text</span><span class="p">,</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-466" name="posttrain.sft.generate_heldout--source--__codelineno-0-466"></a>                         <span class="s2">"format"</span><span class="p">:</span> <span class="n">checks</span><span class="p">})</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-467" name="posttrain.sft.generate_heldout--source--__codelineno-0-467"></a>    <span class="n">Path</span><span class="p">(</span><span class="n">out_path</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-468" name="posttrain.sft.generate_heldout--source--__codelineno-0-468"></a>    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">out_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-469" name="posttrain.sft.generate_heldout--source--__codelineno-0-469"></a>        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-470" name="posttrain.sft.generate_heldout--source--__codelineno-0-470"></a>            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">r</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-471" name="posttrain.sft.generate_heldout--source--__codelineno-0-471"></a>    <span class="n">n</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">r</span><span class="p">[</span><span class="s2">"format"</span><span class="p">][</span><span class="s2">"pass"</span><span class="p">])</span>
+<a id="posttrain.sft.generate_heldout--source--__codelineno-0-472" name="posttrain.sft.generate_heldout--source--__codelineno-0-472"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"wrote </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> generations, format pass </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">out_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="posttraindpo">posttrain.dpo<a class="headerlink" href="#posttraindpo" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="posttrain.dpo"></a>
+    <div class="doc doc-contents first">
+
+        <p>US7 (T061) — Direct Preference Optimization loss, from scratch.</p>
+<p>DPO (Rafailov et al. 2023) trains a policy from pairwise preferences
+(chosen y_w over rejected y_l for prompt x) without the RL loop of PPO:
+with a frozen reference policy pi_ref, the loss is</p>
+<div class="highlight"><pre><span></span><code>L = -log sigmoid( beta * ( log pi(y_w|x) - log pi(y_l|x)
+                            - log pi_ref(y_w|x) + log pi_ref(y_l|x) ) )
+</code></pre></div>
+<p>The policy/reference terms per-sequence log-probabilities (summed over
+tokens) are the inputs; autograd flows through the policy terms only.
+Numerically stable (BCE-with-logits form). Property test:
+tests/test_dpo.py (toy model + synthetic preferences).</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="posttrain.dpo.dpo_loss" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">dpo_loss</span><span class="p">(</span><span class="n">policy_chosen</span><span class="p">,</span> <span class="n">policy_rejected</span><span class="p">,</span> <span class="n">ref_chosen</span><span class="p">,</span> <span class="n">ref_rejected</span><span class="p">,</span> <span class="n">beta</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span></code>
+
+<a href="#posttrain.dpo.dpo_loss" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Elementwise DPO loss, one per preference pair.</p>
+<p>All inputs: (B,) tensors of per-sequence log-probabilities
+(log pi(y|x) summed over the sequence's tokens). The ref terms are
+detached constants (the reference policy is frozen by definition).
+Returns: (B,) losses.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>posttrain/dpo.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#posttrain.dpo.dpo_loss--source--__codelineno-0-43">43</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="posttrain.dpo.dpo_loss--source--__codelineno-0-21" name="posttrain.dpo.dpo_loss--source--__codelineno-0-21"></a><span class="k">def</span><span class="w"> </span><span class="nf">dpo_loss</span><span class="p">(</span><span class="n">policy_chosen</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-22" name="posttrain.dpo.dpo_loss--source--__codelineno-0-22"></a>             <span class="n">policy_rejected</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-23" name="posttrain.dpo.dpo_loss--source--__codelineno-0-23"></a>             <span class="n">ref_chosen</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-24" name="posttrain.dpo.dpo_loss--source--__codelineno-0-24"></a>             <span class="n">ref_rejected</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">,</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-25" name="posttrain.dpo.dpo_loss--source--__codelineno-0-25"></a>             <span class="n">beta</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-26" name="posttrain.dpo.dpo_loss--source--__codelineno-0-26"></a><span class="w">    </span><span class="sd">"""Elementwise DPO loss, one per preference pair.</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-27" name="posttrain.dpo.dpo_loss--source--__codelineno-0-27"></a>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-28" name="posttrain.dpo.dpo_loss--source--__codelineno-0-28"></a><span class="sd">    All inputs: (B,) tensors of per-sequence log-probabilities</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-29" name="posttrain.dpo.dpo_loss--source--__codelineno-0-29"></a><span class="sd">    (log pi(y|x) summed over the sequence's tokens). The ref terms are</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-30" name="posttrain.dpo.dpo_loss--source--__codelineno-0-30"></a><span class="sd">    detached constants (the reference policy is frozen by definition).</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-31" name="posttrain.dpo.dpo_loss--source--__codelineno-0-31"></a><span class="sd">    Returns: (B,) losses.</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-32" name="posttrain.dpo.dpo_loss--source--__codelineno-0-32"></a><span class="sd">    """</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-33" name="posttrain.dpo.dpo_loss--source--__codelineno-0-33"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">policy_chosen</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">policy_rejected</span><span class="o">.</span><span class="n">shape</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-34" name="posttrain.dpo.dpo_loss--source--__codelineno-0-34"></a>            <span class="o">==</span> <span class="n">ref_chosen</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="n">ref_rejected</span><span class="o">.</span><span class="n">shape</span><span class="p">):</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-35" name="posttrain.dpo.dpo_loss--source--__codelineno-0-35"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"all four inputs must have the same shape"</span><span class="p">)</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-36" name="posttrain.dpo.dpo_loss--source--__codelineno-0-36"></a>    <span class="k">if</span> <span class="n">beta</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-37" name="posttrain.dpo.dpo_loss--source--__codelineno-0-37"></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"beta must be &gt; 0"</span><span class="p">)</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-38" name="posttrain.dpo.dpo_loss--source--__codelineno-0-38"></a>    <span class="n">implicit</span> <span class="o">=</span> <span class="n">policy_chosen</span> <span class="o">-</span> <span class="n">policy_rejected</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-39" name="posttrain.dpo.dpo_loss--source--__codelineno-0-39"></a>    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-40" name="posttrain.dpo.dpo_loss--source--__codelineno-0-40"></a>        <span class="n">reference</span> <span class="o">=</span> <span class="n">ref_chosen</span> <span class="o">-</span> <span class="n">ref_rejected</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-41" name="posttrain.dpo.dpo_loss--source--__codelineno-0-41"></a>    <span class="n">logits</span> <span class="o">=</span> <span class="n">beta</span> <span class="o">*</span> <span class="p">(</span><span class="n">implicit</span> <span class="o">-</span> <span class="n">reference</span><span class="p">)</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-42" name="posttrain.dpo.dpo_loss--source--__codelineno-0-42"></a>    <span class="k">return</span> <span class="n">F</span><span class="o">.</span><span class="n">binary_cross_entropy_with_logits</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">logits</span><span class="p">),</span>
+<a id="posttrain.dpo.dpo_loss--source--__codelineno-0-43" name="posttrain.dpo.dpo_loss--source--__codelineno-0-43"></a>                                              <span class="n">reduction</span><span class="o">=</span><span class="s2">"none"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div><h2 id="posttrainformat_gate">posttrain.format_gate<a class="headerlink" href="#posttrainformat_gate" title="Permanent link">&para;</a></h2>
+
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="posttrain.format_gate"></a>
+    <div class="doc doc-contents first">
+
+        <p>US7 (T060) — the pinned SFT-format gate on the 20 held-out prompts.</p>
+<p>Runs the T058 recipe (eval/generate.py, temp 0.8, seed 42, max 96 tokens)
+on both the pretrain capstone checkpoint (before) and the SFT final
+(after), applies posttrain.sft.format_check (pinned SFT format v1,
+docs/notes/phase-7.md) to every completion, and writes the gate result:
+T060 passes when &gt;= 80% of the 20 after-completions pass.</p>
+<p>The before side is also checked against the phase-6 on-disk generations
+(same model + recipe + seed =&gt; must be byte-identical; any mismatch is
+reported, not fatal).</p>
+
+
+<details class="usage" open>
+  <summary>Usage</summary>
+  <p>python -m posttrain.format_gate         --before-ckpt runs/20261104-capstone/checkpoints/final-000030518.pt         --after-ckpt  runs/20261108-sft/checkpoints/final-00000763.pt         --out         runs/20261108-sft/format-check.json</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/javascript/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>

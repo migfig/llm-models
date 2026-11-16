@@ -1,0 +1,29 @@
+=== stage3 start 2026-11-08T12:45:10-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 45
+=== [A] single-process baseline (20 steps)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 163, in <module>
+    main()
+    ~~~~^^
+  File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 159, in main
+    run(args.mode, args.steps, args.batch, args.seq, args.out)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user_name/code/apps/python/llm-models/train/distributed.py", line 113, in run
+    loss = F.cross_entropy(model(x).view(-1, VOCAB), y.reshape(-1))
+  File "/home/user_name/code/apps/python/llm-models/.venv/lib/python3.13/site-packages/torch/nn/functional.py", line 3555, in cross_entropy
+    return torch._C._nn.cross_entropy_loss(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        label_smoothing,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+ValueError: Expected input batch_size (8192) to match target batch_size (8184).
+=== lab results
+single: (no result file)
+ddp: (no result file)
+fsdp: (no result file)
+=== stage3 done 2026-11-08T12:45:14-07:00  STATUS=31  log: runs/stage3-20261108-124510.log

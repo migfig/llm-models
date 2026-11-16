@@ -1,0 +1,18 @@
+{
+ "mode": "ddp",
+ "world": 2,
+ "steps": 20,
+ "shape": "b4 s1024",
+ "device": "cuda:0",
+ "backend": "gloo",
+ "peak_vram_gib": 4.995,
+ "mean_step_ms": 711.9,
+ "total_s": 14.28,
+ "first_loss": 11.0,
+ "final_loss": 10.9375,
+ "grad_norms_by_rank": [
+  0.511874,
+  0.511874
+ ],
+ "grad_sync_parity": true
+}

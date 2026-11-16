@@ -1,0 +1,29 @@
+{
+ "source": "HuggingFaceH4/ultrachat_200k train_sft",
+ "license": "MIT (per HF dataset card)",
+ "source_sha256": "2de92bb5bce0d86de9e9f25e1e802d8f84cbd62f8cc8c594b2eb6b078d3a73a0",
+ "seq_len": 1024,
+ "rows_per_shard": 32768,
+ "n_shards": 3,
+ "total_rows": 89785,
+ "total_row_tokens": 63373009,
+ "total_response_tokens": 44620380,
+ "avg_row_tokens": 705.8,
+ "avg_response_tokens": 497.0,
+ "layout_seed": 1234,
+ "filters": {
+  "max_row_tokens": 1023,
+  "min_response_tokens": 8,
+  "dedup": "prompt_id + exact human text"
+ },
+ "clean_pass_stats": {
+  "raw_rows": 207865,
+  "valid_turns": 207865,
+  "dropped_turns": 344,
+  "dropped_rows_length": 118079,
+  "rows": 89785,
+  "dup_prompt_id": 0,
+  "dup_human_text": 0
+ },
+ "row_format": "User: h\\nAssistant: a... (pinned SFT format v1, docs/notes/phase-7.md)"
+}

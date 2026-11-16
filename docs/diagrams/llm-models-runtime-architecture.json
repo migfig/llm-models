@@ -1,0 +1,359 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "llm-models \u2014 Runtime Architecture",
+  "locale": "en",
+  "quality_profile": "showcase",
+  "views": [
+   {
+    "id": "data-path",
+    "label": "Data path",
+    "focus": [
+     "web",
+     "pipeline",
+     "tokenizer",
+     "shards",
+     "training"
+    ],
+    "note": "Untrusted web text is sanitized, tokenized, and hash-pinned before any training."
+   },
+   {
+    "id": "train-serve",
+    "label": "Train \u2192 serve",
+    "focus": [
+     "training",
+     "model",
+     "checkpoints",
+     "eval",
+     "sft",
+     "server"
+    ],
+    "note": "One model, gated checkpoints, post-training, and the streaming endpoint."
+   },
+   {
+    "id": "trust-boundaries",
+    "label": "Trust boundaries",
+    "focus": [
+     "web",
+     "pipeline",
+     "server",
+     "client"
+    ],
+    "note": "Untrusted input enters at the pipeline; public SSE traffic leaves at the server."
+   }
+  ]
+ },
+ "components": [
+  {
+   "id": "web",
+   "type": "external",
+   "label": "CommonCrawl",
+   "sublabel": "raw public web",
+   "tag": "phase 2",
+   "pos": [
+    20,
+    30
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "pipeline",
+   "type": "backend",
+   "label": "Data Pipeline",
+   "sublabel": "clean \u00b7 dedup \u00b7 quality",
+   "tag": "phase 2",
+   "pos": [
+    252,
+    30
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "tokenizer",
+   "type": "backend",
+   "label": "BPE Tokenizer",
+   "sublabel": "project-built BPE",
+   "tag": "phase 3",
+   "pos": [
+    455,
+    30
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "shards",
+   "type": "database",
+   "label": "Token Shards",
+   "sublabel": "2.03B tokens \u00b7 hash-pinned",
+   "tag": "phase 3",
+   "pos": [
+    629,
+    30
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "training",
+   "type": "backend",
+   "label": "Training Loop",
+   "sublabel": "bf16 \u00b7 AdamW \u00b7 grad-accum 8",
+   "tag": "phase 4",
+   "pos": [
+    20,
+    170
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "model",
+   "type": "backend",
+   "label": "124M Transformer",
+   "sublabel": "RoPE \u00b7 RMSNorm \u00b7 SwiGLU",
+   "tag": "phase 4",
+   "pos": [
+    247,
+    170
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "checkpoints",
+   "type": "database",
+   "label": "Checkpoints",
+   "sublabel": "atomic .pt \u00b7 config",
+   "tag": "phase 4",
+   "pos": [
+    508,
+    170
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "eval",
+   "type": "backend",
+   "label": "Eval Harness",
+   "sublabel": "frozen-set ppl \u00b7 HellaSwag",
+   "tag": "phase 5",
+   "pos": [
+    762,
+    170
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "ultrachat",
+   "type": "external",
+   "label": "UltraChat-200k",
+   "sublabel": "instruction pairs \u00b7 MIT",
+   "tag": "phase 6",
+   "pos": [
+    20,
+    310
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "sft",
+   "type": "backend",
+   "label": "Post-training",
+   "sublabel": "SFT / DPO \u00b7 format gate",
+   "tag": "phase 6",
+   "pos": [
+    238,
+    310
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "Streaming Server",
+   "sublabel": "FastAPI \u00b7 KV-cache \u00b7 SSE",
+   "tag": "phase 7",
+   "pos": [
+    445,
+    310
+   ],
+   "size": [
+    110,
+    62
+   ]
+  },
+  {
+   "id": "client",
+   "type": "external",
+   "label": "User Client",
+   "sublabel": "HTTP \u00b7 SSE stream",
+   "tag": "phase 7",
+   "pos": [
+    658,
+    310
+   ],
+   "size": [
+    110,
+    62
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "security-group",
+   "label": "untrusted public web",
+   "wraps": [
+    "web"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "security-group",
+   "label": "RTX 4060 Ti 16 GB \u2014 single-GPU host",
+   "wraps": [
+    "training",
+    "model",
+    "checkpoints",
+    "eval",
+    "sft",
+    "server"
+   ],
+   "pad": 12
+  },
+  {
+   "kind": "security-group",
+   "label": "public streaming endpoint",
+   "wraps": [
+    "server"
+   ],
+   "pad": 10
+  }
+ ],
+ "connections": [
+  {
+   "from": "web",
+   "to": "pipeline",
+   "label": "raw HTML (untrusted)",
+   "variant": "security"
+  },
+  {
+   "from": "pipeline",
+   "to": "tokenizer",
+   "label": "cleaned corpus"
+  },
+  {
+   "from": "tokenizer",
+   "to": "shards",
+   "label": "token IDs"
+  },
+  {
+   "from": "shards",
+   "to": "training",
+   "label": "micro-batches 8\u00d71024",
+   "fromSide": "bottom",
+   "toSide": "top"
+  },
+  {
+   "from": "training",
+   "to": "model",
+   "label": "bf16 gradient steps"
+  },
+  {
+   "from": "model",
+   "to": "checkpoints",
+   "label": "weights \u00b7 ckpt / 500 steps"
+  },
+  {
+   "from": "checkpoints",
+   "to": "eval",
+   "label": "frozen-set ppl \u00b7 MCQ"
+  },
+  {
+   "from": "checkpoints",
+   "to": "sft",
+   "label": "continue from final ckpt",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelDx": -40
+  },
+  {
+   "from": "ultrachat",
+   "to": "sft",
+   "label": "instruction pairs"
+  },
+  {
+   "from": "checkpoints",
+   "to": "server",
+   "label": "final weights + tokenizer",
+   "fromSide": "bottom",
+   "toSide": "top",
+   "labelAt": [
+    648,
+    258
+   ]
+  },
+  {
+   "from": "server",
+   "to": "client",
+   "label": "SSE token stream"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Data plane",
+   "items": [
+    "download \u2192 clean \u2192 minhash dedup \u2192 2.03B tokens; 99/1 train / held-out split",
+    "Every artifact on disk is hash-pinned (source + license per path)",
+    "Held-out eval set: frozen 10M tokens \u2014 instrument, never tuned against"
+   ]
+  },
+  {
+   "dot": "violet",
+   "title": "Training & model",
+   "items": [
+    "123.5M params, decoder-only: RoPE \u00b7 RMSNorm \u00b7 SwiGLU \u00b7 GQA 8:4",
+    "2,028,797,952 tokens \u00b7 batch 64\u00d71024 as 8\u00d71024 micro-batches, bf16 AdamW",
+    "Atomic ckpt every 500 steps (last 3 + final); resume via captured RNG"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Serving, trust & gates",
+   "items": [
+    "Hand-rolled: one prefill + KV-cache decode, fp32 sampling, true SSE",
+    "vLLM (v0.2.0, Qwen2.5-1.5B-IT) compared side-by-side on the same contract",
+    "Eval set sha256-verified at load; a tampered instrument aborts",
+    "Post-training format gate; GPU fit check refuses a busy GPU"
+   ]
+  }
+ ]
+}

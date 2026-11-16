@@ -1,0 +1,15 @@
+{
+  "task": "distributed-mini-lab",
+  "purpose": "T052 (US5) — 2-process DDP on 1 GPU + 1-GPU FSDP overhead measurement, grad-sync proof, 1B-scale memory math input",
+  "model": "capstone geometry: 123,551,232 params (12L x 768d x 12h, vocab 50,257, tie_weights)",
+  "shape": "b4 s1024",
+  "steps_per_mode": 20,
+  "modes": ["single (world 1)", "ddp (world 2)", "fsdp (world 2)"],
+  "backend": "gloo",
+  "backend_note": "NCCL forbids 2 ranks per GPU (Duplicate GPU); gloo is the one-GPU comm path — overheads below are gloo's, not NCCL's",
+  "device": "cuda:0 (RTX 4060 Ti 16 GB)",
+  "precision": "bf16",
+  "init": "fresh per mode (first_loss 11.0 ~ ln V 10.82)",
+  "log": "single.json / ddp.json / fsdp.json (per-mode measurement streams)",
+  "checkpoints": "N/A — measurement run, no training; empty checkpoints/ satisfies the contract layout"
+}

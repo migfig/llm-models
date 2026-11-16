@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LLM Inner-Workings — 5 Widget Concepts</title>
+<style>
+/* ============ THEME SYSTEM ============ */
+:root[data-theme="dark"]{
+  --bg:#0b1020; --bg2:#0e1529; --panel:#121b36; --panel2:#0f1730;
+  --ink:#e8ecff; --dim:#8b93b8; --line:#26304f;
+  --acc1:#6ee7ff; --acc2:#a78bfa; --acc3:#f472b6; --good:#34d399; --warn:#fbbf24;
+  --chip:#1a2547; --glow:0 0 18px rgba(110,231,255,.25);
+}
+:root[data-theme="light"]{
+  --bg:#f4f2ec; --bg2:#fbfaf6; --panel:#ffffff; --panel2:#f6f4ee;
+  --ink:#1c2130; --dim:#6a7185; --line:#dcd8cc;
+  --acc1:#0891b2; --acc2:#7c3aed; --acc3:#db2777; --good:#059669; --warn:#d97706;
+  --chip:#eceae2; --glow:0 2px 14px rgba(0,0,0,.10);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  transition:background .3s,color .3s;
+}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+/* ============ HEADER ============ */
+header{
+  position:sticky; top:0; z-index:50; background:var(--bg2);
+  border-bottom:1px solid var(--line); padding:10px 22px;
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+}
+header h1{font-size:16px; font-weight:700; letter-spacing:.3px;}
+header h1 span{color:var(--acc1);}
+.status{font-size:12.5px; color:var(--dim);}
+.status b{color:var(--ink);}
+.controls{margin-left:auto; display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+button, .ctl{
+  background:var(--panel); color:var(--ink); border:1px solid var(--line);
+  border-radius:8px; padding:6px 13px; font-size:13px; cursor:pointer;
+  transition:all .15s;
+}
+button:hover{border-color:var(--acc1); box-shadow:var(--glow);}
+button.primary{background:var(--acc1); color:#04121a; border-color:var(--acc1); font-weight:700;}
+.seg{display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+.seg button{border:none; border-radius:0; background:transparent; color:var(--dim);}
+.seg button.on{background:var(--acc2); color:#fff; font-weight:700;}
+.seg button + button{border-left:1px solid var(--line);}
+/* ============ LAYOUT ============ */
+main{max-width:1180px; margin:0 auto; padding:8px 22px 80px;}
+.hero{padding:26px 0 4px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+.hero .chip{
+  background:var(--chip); border:1px solid var(--line); border-radius:20px;
+  padding:4px 12px; font-size:12px; color:var(--dim);
+}
+.hero .chip b{color:var(--ink);}
+.intro{color:var(--dim); font-size:13.5px; margin:10px 0 26px; max-width:820px;}
+section.exhibit{
+  background:var(--panel); border:1px solid var(--line); border-radius:16px;
+  margin:30px 0; overflow:hidden; box-shadow:var(--glow);
+}
+.ex-head{padding:18px 22px 14px; border-bottom:1px solid var(--line);
+  display:flex; gap:14px; align-items:baseline; flex-wrap:wrap;}
+.ex-num{
+  font-size:13px; font-weight:800; color:#04121a; background:var(--acc1);
+  border-radius:8px; padding:3px 10px; letter-spacing:1px;
+}
+.ex-head h2{font-size:20px;}
+.ex-head .tag{font-size:12px; color:var(--dim); border:1px solid var(--line); border-radius:12px; padding:2px 10px;}
+.ex-thesis{padding:10px 22px 0; color:var(--dim); font-size:13.5px; max-width:860px;}
+.stage{padding:16px 18px 6px; min-height:340px; position:relative;}
+.stage canvas{display:block; max-width:100%;}
+.ex-foot{
+  padding:12px 22px 16px; border-top:1px dashed var(--line);
+  font-size:12.5px; color:var(--dim); display:flex; gap:18px; flex-wrap:wrap;
+}
+.ex-foot b{color:var(--ink);}
+/* ============ EXHIBIT 1 · CONVEYOR ============ */
+.belt{position:relative; height:250px;}
+.stations{position:absolute; inset:0; display:flex; align-items:center; gap:6px; padding:0 2%;}
+.station{
+  background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+  padding:8px 10px; font-size:11px; color:var(--dim); text-align:center; flex:0 0 auto;
+  position:relative; z-index:2;
+}
+.station b{display:block; color:var(--ink); font-size:11.5px; letter-spacing:.5px;}
+.station.gatesbox{flex:1 1 auto; display:flex; gap:3px; align-items:stretch;}
+.gate{
+  flex:1; background:var(--chip); border:1px solid var(--line); border-radius:5px;
+  position:relative; cursor:pointer; transition:all .15s; min-width:14px;
+}
+.gate:hover{border-color:var(--acc1);}
+.gate.lit{background:var(--acc1); box-shadow:0 0 10px var(--acc1);}
+.station.grind .merge{
+  font-size:11px; color:var(--ink); margin-top:5px; white-space:pre;
+  font-family:ui-monospace,monospace; min-height:30px;
+}
+.merge .mk{color:var(--acc3);} .merge .ar{color:var(--acc1);}
+.chiptrack{position:absolute; inset:0; z-index:1; pointer-events:none;}
+.chip{
+  position:absolute; top:44%; transform:translate(-50%,-50%);
+  background:var(--acc2); color:#fff; font-size:11.5px; font-weight:700;
+  border-radius:7px; padding:3px 9px; white-space:nowrap;
+  box-shadow:0 0 12px rgba(167,139,250,.5); transition:opacity .3s;
+}
+.chip.melted{background:var(--acc1); color:#04121a;}
+.wheel{
+  position:absolute; right:-26px; bottom:-26px; width:44px; height:44px; border-radius:50%;
+  background:conic-gradient(var(--acc3) 0 25%, var(--chip) 0 50%, var(--acc1) 0 75%, var(--chip) 0);
+  border:2px solid var(--line); transition:transform .8s cubic-bezier(.3,.7,.3,1);
+}
+.wheel.spin{transform:rotate(720deg);}
+.outstrip{
+  position:absolute; left:0; right:0; bottom:0; height:34px;
+  background:var(--panel2); border:1px solid var(--line); border-radius:8px;
+  display:flex; align-items:center; padding:0 10px; gap:2px; overflow:hidden;
+  font-size:12.5px;
+}
+.outstrip .tok{white-space:pre; color:var(--ink);}
+.outstrip .tok.new{background:var(--acc3); color:#fff; border-radius:4px; padding:0 2px;}
+/* ============ EXHIBIT 2 · TOWER ============ */
+.towerwrap{display:flex; gap:14px; align-items:stretch;}
+.tower{position:relative; width:330px; display:flex; flex-direction:column; gap:4px; padding:8px;}
+.floor{
+  position:relative; height:24px; background:var(--panel2); border:1px solid var(--line);
+  border-radius:6px; display:flex; align-items:center; gap:8px; padding:0 8px;
+  font-size:10.5px; color:var(--dim); cursor:pointer; transition:all .2s; overflow:hidden;
+}
+.floor:hover{border-color:var(--acc1);}
+.floor.hot{border-color:var(--acc2); box-shadow:0 0 12px rgba(167,139,250,.35); background:var(--chip);}
+.floor .fname{font-weight:700; color:var(--ink); width:26px;}
+.floor canvas{width:72px; height:14px; image-rendering:pixelated; flex:0 0 auto;}
+.floor .fbar{flex:1; height:5px; background:var(--line); border-radius:3px; overflow:hidden;}
+.floor .fbar i{display:block; height:100%; background:var(--acc1); width:0%; transition:width .4s;}
+.floor .fkv{position:absolute; right:0; bottom:0; height:2px; background:var(--good); width:0%; transition:width .4s;}
+.floor.roof,.floor.lobby{
+  border-style:dashed; background:
+  repeating-linear-gradient(45deg, transparent 0 6px, var(--line) 6px 8px), var(--panel2);
+}
+.floor.roof b,.floor.lobby b{color:var(--acc1); font-weight:700;}
+.pulse{
+  position:absolute; left:50%; width:12px; height:12px; margin-left:-6px; border-radius:50%;
+  background:#fff; box-shadow:0 0 16px 4px var(--acc1); z-index:5; bottom:8%;
+  transition:bottom .95s cubic-bezier(.4,.1,.4,.9);
+}
+.trail{flex:1; display:flex; flex-direction:column; gap:10px; justify-content:center;}
+.trail .note{font-size:12px; color:var(--dim); border:1px dashed var(--line); border-radius:10px; padding:10px 14px;}
+.trail .note b{color:var(--acc1);}
+.resgauge{width:14px; height:100%; min-height:220px; background:var(--panel2); border:1px solid var(--line); border-radius:7px; position:relative; overflow:hidden; align-self:center; margin-top:6px;}
+.resgauge i{position:absolute; bottom:0; left:0; right:0; height:30%; background:linear-gradient(0deg,var(--acc2),var(--acc1)); transition:height .5s;}
+/* ============ EXHIBIT 3 · FLIGHT DECK ============ */
+.deck{display:flex; gap:16px; flex-wrap:wrap;}
+.gauges{display:flex; gap:14px; flex-wrap:wrap;}
+.gauge{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; text-align:center; width:128px;}
+.gauge svg{width:92px; height:60px;}
+.gauge .gv{font-size:17px; font-weight:800; color:var(--acc1);}
+.gauge .gl{font-size:10.5px; color:var(--dim); letter-spacing:.6px; text-transform:uppercase;}
+.console{flex:1 1 340px; min-width:320px;}
+.console canvas{width:100%; height:170px; background:var(--panel2); border:1px solid var(--line); border-radius:10px;}
+.sliders{display:flex; gap:16px; margin-top:10px; flex-wrap:wrap;}
+.slider{flex:1; min-width:150px;}
+.slider label{font-size:11px; color:var(--dim); display:flex; justify-content:space-between;}
+.slider label b{color:var(--acc1); font-family:ui-monospace,monospace;}
+.slider input[type=range]{width:100%; accent-color:var(--acc2);}
+.stripbox{flex:1 1 220px; min-width:220px; display:flex; flex-direction:column; gap:10px;}
+.stripbox canvas{width:100%; height:96px; background:var(--panel2); border:1px solid var(--line); border-radius:10px;}
+.tape{
+  height:44px; background:var(--panel2); border:1px solid var(--line); border-radius:10px;
+  display:flex; align-items:center; padding:0 12px; overflow:hidden; font-size:13px; position:relative;
+}
+.tape::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg, transparent 60%, var(--acc1) 100%); opacity:.15; animation:sweep 2.2s linear infinite;}
+@keyframes sweep{from{transform:translateX(-60%);}to{transform:translateX(60%);}}
+.tape .tok{white-space:pre;}
+.tape .tok.new{color:var(--acc3); font-weight:800;}
+.formula{font-size:11px; color:var(--dim); margin-top:8px;}
+.formula code{color:var(--good);}
+/* ============ EXHIBIT 4 · SPLIT LENS ============ */
+.lens{display:grid; grid-template-columns:1fr 1.2fr; gap:14px;}
+.pane{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:12px;}
+.pane .pt{font-size:11px; letter-spacing:1px; color:var(--dim); text-transform:uppercase; margin-bottom:8px;}
+.pane .pt b{color:var(--acc1);}
+.ptoks{font-size:13.5px; line-height:2;}
+.ptoks span{
+  border:1px solid var(--line); border-radius:4px; padding:1px 3px; margin:1px;
+  display:inline-block; transition:all .2s; white-space:pre;
+}
+.ptoks span.on{background:var(--chip); border-color:var(--acc2); color:var(--ink);}
+.mergebox{margin-top:10px; min-height:44px; font-family:ui-monospace,monospace; font-size:13px;}
+.mergebox .bead{
+  display:inline-block; background:var(--chip); border:1px solid var(--line); border-radius:5px;
+  padding:2px 7px; margin:0 2px; transition:all .4s;
+}
+.mergebox .bead.j{color:var(--acc3); border-color:var(--acc3);}
+.mergebox .arrow{color:var(--dim); margin:0 4px;}
+.mergebox .joined{background:var(--acc1); color:#04121a; font-weight:700;}
+.outtext{margin-top:12px; font-size:14px; line-height:1.9; border-top:1px dashed var(--line); padding-top:10px;}
+.outtext span{white-space:pre; transition:all .2s; border-radius:3px;}
+.outtext span.new{background:var(--acc3); color:#fff;}
+.modelpane canvas{width:100%; border:1px solid var(--line); border-radius:8px; margin-bottom:8px; background:var(--panel2);}
+.modelpane .cl{font-size:10.5px; color:var(--dim); margin:2px 0 3px;}
+.scrubrow{display:flex; align-items:center; gap:10px; margin-top:8px;}
+.scrubrow input{flex:1; accent-color:var(--acc3);}
+.scrubrow label{font-size:11px; color:var(--dim);}
+/* ============ EXHIBIT 5 · CONSTELLATION ============ */
+.const{position:relative;}
+.const canvas{width:100%; height:360px; background:transparent;}
+.clegend{position:absolute; left:14px; bottom:10px; font-size:11px; color:var(--dim); background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:6px 10px;}
+/* ============ DRAWER (shared weights inspector) ============ */
+.drawer-backdrop{position:fixed; inset:0; background:rgba(4,8,20,.55); z-index:90; opacity:0; pointer-events:none; transition:opacity .25s;}
+.drawer-backdrop.open{opacity:1; pointer-events:auto;}
+.drawer{
+  position:fixed; top:0; right:0; bottom:0; width:min(430px,94vw); z-index:95;
+  background:var(--panel); border-left:1px solid var(--line);
+  transform:translateX(102%); transition:transform .28s cubic-bezier(.3,.8,.3,1);
+  display:flex; flex-direction:column; box-shadow:-8px 0 30px rgba(0,0,0,.3);
+}
+.drawer.open{transform:translateX(0);}
+.dr-head{display:flex; align-items:center; padding:14px 16px; border-bottom:1px solid var(--line);}
+.dr-head span{font-size:15px; font-weight:700;}
+.dr-head button{margin-left:auto; font-size:18px; line-height:1;}
+.dr-body{padding:14px 16px; overflow-y:auto;}
+.dr-note{font-size:12px; color:var(--dim); margin:4px 0 12px;}
+.dr-note b{color:var(--acc1);}
+.matgrid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.mat{text-align:center;}
+.mat canvas{width:100%; border:1px solid var(--line); border-radius:6px; image-rendering:pixelated;}
+.mat .ml{font-size:11px; color:var(--dim); margin-top:4px;}
+.mat .ml b{color:var(--ink);}
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line); margin-top:40px; padding:22px 0; color:var(--dim); font-size:12.5px; display:flex; gap:18px; flex-wrap:wrap;}
+footer a{color:var(--acc1);}
+@media (max-width:800px){ .lens{grid-template-columns:1fr;} .towerwrap{flex-direction:column;} .resgauge{display:none;} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LLM Inner-Workings · <span>5 widget concepts</span></h1>
+  <div class="status mono" id="status">idle — press RUN</div>
+  <div class="controls">
+    <button class="primary" id="btnRun">▶ RUN</button>
+    <button id="btnPause">⏸</button>
+    <button id="btnReset">⟲</button>
+    <div class="seg" id="speedSeg">
+      <button data-s="0.5">½×</button><button data-s="1" class="on">1×</button><button data-s="2">2×</button>
+    </div>
+    <button id="btnTheme">☀ light</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="chip">model <b>capstone 123.5M</b></span>
+    <span class="chip"><b>12</b> layers</span>
+    <span class="chip">dim <b>768</b></span>
+    <span class="chip"><b>12</b> heads · RoPE · GQA-capable</span>
+    <span class="chip">SwiGLU <b>2048</b></span>
+    <span class="chip">vocab <b>50,257</b> (tied embed = lm_head)</span>
+    <span class="chip">sampling <b>T → top-k → top-p</b> (fp32)</span>
+  </div>
+  <p class="intro">
+    One simulated <code>/generate</code> request — prompt
+    <b class="mono">“The quick brown fox jumps over the lazy dog”</b> — drives all five
+    concepts in lockstep. Every exhibit renders the <i>same</i> pipeline events
+    (token ids, per-layer taps, nucleus distribution, KV-cache growth) in its own visual
+    language. Tensors shown are seeded stand-ins; in production they stream from an
+    inspector hook on the serve stack (see report). Sliders and clicks are live.
+  </p>
+
+  <!-- ==================== 01 CONVEYOR ==================== -->
+  <section class="exhibit" id="ex1">
+    <div class="ex-head"><span class="ex-num">01</span><h2>The Conveyor</h2>
+      <span class="tag">literal · staged · “watch it happen”</span></div>
+    <p class="ex-thesis">The pipeline as an assembly line: text enters at the left, is ground into BPE tokens,
+      melted into an embedding, pressed through 12 gatehouses (layers), and the roulette
+      (temperature → top-k → top-p) drops the next token onto the outstrip. Belt speed = real tok/s.</p>
+    <div class="stage">
+      <div class="belt">
+        <div class="chiptrack" id="cwTrack"></div>
+        <div class="stations">
+          <div class="station"><b>TEXT IN</b>prompt</div>
+          <div class="station grind"><b>BPE GRINDER</b>tokenize<div class="merge" id="cwMerge">idle</div></div>
+          <div class="station"><b>MELTER</b>token→vector</div>
+          <div class="station gatesbox" id="cwGates" title="click a gatehouse to open its blueprint"></div>
+          <div class="station"><b>ROULETTE</b>T→k→p sampling<div class="wheel" id="cwWheel"></div></div>
+          <div class="station"><b>TOKEN OUT</b>decode</div>
+        </div>
+        <div class="outstrip" id="cwOut"></div>
+      </div>
+    </div>
+    <div class="ex-foot">
+      <span><b>Weights live here:</b> each gatehouse is a door — click it to open that layer’s blueprint drawer.</span>
+      <span><b>Why pick it:</b> lowest cognitive load, closest to the real request lifecycle.</span>
+      <span><b>Effort:</b> medium</span>
+    </div>
+  </section>
+
+  <!-- ==================== 02 TOWER ==================== -->
+  <section class="exhibit" id="ex2">
+    <div class="ex-head"><span class="ex-num">02</span><h2>The Tower</h2>
+      <span class="tag">depth-first · per-layer internals · blueprint drawers</span></div>
+    <p class="ex-thesis">The stack as a 12-floor building. The lobby is the embedding, the rooftop is the
+      lm_head — drawn with the same material, because the weights are <i>tied</i>. A pulse rises
+      through the floors on every decode step; each floor shows its 12 attention heads, its FFN
+      activity, and its KV-cache meter. Click any floor for the full weight blueprint.</p>
+    <div class="stage">
+      <div class="towerwrap">
+        <div class="tower" id="tw"></div>
+        <div class="trail">
+          <div class="note"><b>residual stream</b> — the one vector that keeps growing; the gauge is its running norm.</div>
+          <div class="resgauge"><i id="twRes"></i></div>
+          <div class="note mono" id="twKv" style="font-size:11px">KV: 0.000 MiB</div>
+        </div>
+      </div>
+    </div>
+    <div class="ex-foot">
+      <span><b>Weights live here:</b> every floor opens a blueprint — Wq/Wk/Wv/Wo, W1/W2/W3, RMSNorm γ as heatmaps.</span>
+      <span><b>Why pick it:</b> the strongest layer &amp; weights visualizer of the five.</span>
+      <span><b>Effort:</b> high</span>
+    </div>
+  </section>
+
+  <!-- ==================== 03 FLIGHT DECK ==================== -->
+  <section class="exhibit" id="ex3">
+    <div class="ex-head"><span class="ex-num">03</span><h2>The Flight Deck</h2>
+      <span class="tag">live system · instruments · the sampling console</span></div>
+    <p class="ex-thesis">Inference as a flight you’re flying: gauges for throughput, KV-cache “fuel” (growing by
+      <span class="mono">2·L·kv·d_head·bytes = 36,864 B/token</span>), and TTFT. The center console is the only
+      random moment — the nucleus distribution. Drag temperature / top-k / top-p and watch the
+      filter order (<i>exactly</i> <span class="mono">infer/sampling.py</span>) cut the distribution.
+      The right strip is a 12-band activity spectrogram + the token radar tape.</p>
+    <div class="stage">
+      <div class="deck">
+        <div class="gauges" id="fdGauges"></div>
+        <div class="console">
+          <canvas id="fdSpectra" width="460" height="170"></canvas>
+          <div class="sliders">
+            <div class="slider"><label>temperature <b id="fdTv">1.00</b></label>
+              <input type="range" id="fdT" min="0.2" max="2" step="0.05" value="1"></div>
+            <div class="slider"><label>top-k <b id="fdKv">40</b></label>
+              <input type="range" id="fdK" min="1" max="40" step="1" value="40"></div>
+            <div class="slider"><label>top-p <b id="fdPv">0.90</b></label>
+              <input type="range" id="fdP" min="0.05" max="1" step="0.05" value="0.9"></div>
+          </div>
+          <div class="formula">KV fuel: <code>bytes = 2 × 12 × 12 × 64 × 2 × n_tok</code> (fp16) — same formula as <code>infer/kv_cache.py</code>.</div>
+        </div>
+        <div class="stripbox">
+          <canvas id="fdEq" width="220" height="96"></canvas>
+          <div class="tape" id="fdTape"><span class="tok dim" style="color:var(--dim)">token tape…</span></div>
+          <button id="fdBp">⚙ SYSTEMS BLUEPRINT</button>
+        </div>
+      </div>
+    </div>
+    <div class="ex-foot">
+      <span><b>Weights live here:</b> “Systems Blueprint” panel — layer cards with the same heatmap matrices.</span>
+      <span><b>Why pick it:</b> most alive; the sliders make sampling <i>feel</i> causal.</span>
+      <span><b>Effort:</b> medium</span>
+    </div>
+  </section>
+
+  <!-- ==================== 04 SPLIT LENS ==================== -->
+  <section class="exhibit" id="ex4">
+    <div class="ex-head"><span class="ex-num">04</span><h2>The Split Lens</h2>
+      <span class="tag">two worlds · human ↔ model · scrub &amp; replay</span></div>
+    <p class="ex-thesis">A synchronized microscope. Left pane: the human world — the text, BPE beads fusing
+      in learned merge order, the decoded output. Right pane: the same instant as tensors — token-id
+      grid, the embedding wave, per-layer activation heatmaps, raw logits. The scrubber replays any
+      decode step of the last run, frame by frame.</p>
+    <div class="stage">
+      <div class="lens">
+        <div class="pane">
+          <div class="pt"><b>◐ HUMAN</b> · text world</div>
+          <div class="ptoks" id="slPrompt"></div>
+          <div class="mergebox" id="slMerge"><span style="color:var(--dim); font-size:11.5px">BPE microscope idle…</span></div>
+          <div class="outtext" id="slOut"></div>
+        </div>
+        <div class="pane modelpane">
+          <div class="pt"><b>◑ MODEL</b> · tensor world</div>
+          <div class="cl">token-id grid (prompt + generated)</div>
+          <canvas id="slIds" width="420" height="42"></canvas>
+          <div class="cl">embedding of current token · 768-d</div>
+          <canvas id="slWave" width="420" height="54"></canvas>
+          <div class="cl">per-layer activations · 12 layers × 768 dims</div>
+          <canvas id="slAct" width="420" height="96"></canvas>
+          <div class="cl">top-12 raw logits (before T/k/p)</div>
+          <canvas id="slLog" width="420" height="66"></canvas>
+          <div class="scrubrow">
+            <label for="slScrub">scrub</label>
+            <input type="range" id="slScrub" min="0" max="0" value="0">
+            <span class="mono" id="slStep" style="font-size:11px; color:var(--dim)">step –</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ex-foot">
+      <span><b>Weights live here:</b> “X-RAY” opens the layer blueprint + the 50,257×768 embedding matrix (the tied door &amp; exit).</span>
+      <span><b>Why pick it:</b> the most educational; directly answers “what does the model see?”</span>
+      <span><b>Effort:</b> high</span>
+    </div>
+  </section>
+
+  <!-- ==================== 05 CONSTELLATION ==================== -->
+  <section class="exhibit" id="ex5">
+    <div class="ex-head"><span class="ex-num">05</span><h2>The Constellation</h2>
+      <span class="tag">abstract beauty · the raw vectors · hero visual</span></div>
+    <p class="ex-thesis">The model’s own space: every token is a star with a 768-dim particle halo, RoPE
+      spins a literal spiral, attention heads draw light-lines from the new star back to the ones it
+      reads, the FFN swirls the halo, and the KV cache is the persistent glow — every past star keeps
+      its K/V. Sampling is an aurora that collapses onto the chosen star, which then joins the sky.</p>
+    <div class="stage const">
+      <canvas id="csCanvas" width="1120" height="360"></canvas>
+      <div class="clegend">stars = token positions · lines = head attention to past keys · glow trail = KV cache · aurora = nucleus distribution</div>
+    </div>
+    <div class="ex-foot">
+      <span><b>Weights live here:</b> “Field Source” probe opens the weight blueprint; in a full build the matrices render as flow-fields you can steer.</span>
+      <span><b>Why pick it:</b> the most beautiful — the hero visual for a landing page, with drawers for depth.</span>
+      <span><b>Effort:</b> high (canvas art)</span>
+    </div>
+  </section>
+
+  <footer>
+    <span>Simulated request: 1 prompt + <b>14</b> generated tokens · one state, five renderings, in sync.</span>
+    <span>All tensors are seeded stand-ins — wire to <code>serve/server.py</code> via an inspector hook (see <a href="brainstorm.html">brainstorm.html</a>).</span>
+  </footer>
+</main>
+
+<!-- shared weights drawer -->
+<div class="drawer-backdrop" id="drBack"></div>
+<aside class="drawer" id="drawer">
+  <div class="dr-head"><span id="drTitle">Layer blueprint</span><button id="drClose" aria-label="close">✕</button></div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<script>
+/* ================= UTILITIES ================= */
+function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const seeded=s=>mulberry32(s>>>0);
+const HEAT=[[68,1,84],[65,68,135],[42,120,142],[34,168,132],[122,209,81],[253,231,37]];
+function heatColor(t){t=Math.min(.9999,Math.max(0,t))*5;const i=Math.floor(t),f=t-i,a=HEAT[i],b=HEAT[Math.min(5,i+1)];
+  return "rgb("+Math.round(a[0]+(b[0]-a[0])*f)+","+Math.round(a[1]+(b[1]-a[1])*f)+","+Math.round(a[2]+(b[2]-a[2])*f)+")";}
+function heatGrid(seed,w,h){const r=seeded(seed),a=new Float32Array(w*h);let mn=1e9,mx=-1e9;
+  for(let i=0;i<a.length;i++){a[i]=(r()+r()+r())/3;if(a[i]<mn)mn=a[i];if(a[i]>mx)mx=a[i];}
+  for(let i=0;i<a.length;i++)a[i]=(a[i]-mn)/(mx-mn||1);return a;}
+function drawHeat(cv,arr,w,h){const ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+  const cw=cv.width/w,ch=cv.height/h;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){ctx.fillStyle=heatColor(arr[y*w+x]);ctx.fillRect(x*cw,y*ch,cw+.5,ch+.5);}}
+const fmtMiB=b=>(b/1048576).toFixed(3);
+/* canvas can't resolve CSS var() — cache real colors, refresh on theme change */
+const PAL={};
+function readPalette(){const cs=getComputedStyle(document.documentElement);
+  ["--ink","--dim","--line","--acc1","--acc2","--acc3","--good","--warn"].forEach(v=>PAL[v]=cs.getPropertyValue(v).trim());}
+readPalette();
+
+/* ================= MODEL FACTS (from llm/model.py, infer/*) ================= */
+const CFG={layers:12,dim:768,heads:12,kv:12,dHead:64,mlp:2048,vocab:50257};
+const KV_PER_TOK=2*CFG.layers*CFG.kv*CFG.dHead*2; // fp16 bytes/token
+const PROMPT="The quick brown fox jumps over the lazy dog";
+const PROMPT_T=["The"," quick"," brown"," fox"," jumps"," over"," the"," lazy"," dog"];
+const OUT=["A"," small"," fox"," is"," fast",".", " It"," jumps"," high"," over"," the"," lazy"," dog","."];
+const MERGES=[["b","y","by"],["qu","ick","quick"],["j","ump","jump"],["l","azy","lazy"],["f","ox","fox"],["o","ver","over"],["s","mall","small"],["h","igh","high"]];
+const POOL=[" a"," the"," is"," fox"," quick"," brown"," jumps"," over"," dog"," lazy"," small"," big"," very"," fast"," slow"," high"," runs"," even"," faster"," it"," was"," were"," has"," can"," will"," and"," but"," not"," in"," on"," at"," to"," of"," big"," red"," blue"];
+const tokId=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h;};
+
+function baseLogits(step){
+  const r=seeded(1000+step*77),out=[];
+  for(const t of POOL)out.push({t,l:r()*3});
+  const chosen=OUT[Math.max(0,step)];
+  let c=out.find(d=>d.t===chosen);
+  if(!c){c={t:chosen,l:0};out.unshift(c);}
+  c.l+=4;
+  return out;
+}
+function softmaxL(ls){const m=Math.max(...ls);const e=ls.map(l=>Math.exp(l-m));const s=e.reduce((a,b)=>a+b,0);return e.map(x=>x/s);}
+/* mirrors infer/sampling.py order: temperature -> top-k -> top-p -> renormalized softmax */
+function filteredDist(step,p){
+  const base=baseLogits(step);
+  let d=base.map(x=>({t:x.t,l:x.l/p.temp}));
+  d.sort((a,b)=>b.l-a.l);
+  let kept=d.slice(0,p.topK);
+  const p0=softmaxL(kept.map(x=>x.l));
+  let cum=0,stop=kept.length;
+  for(let i=0;i<kept.length;i++){cum+=p0[i];if(cum>=p.topP){stop=i+1;break;}}
+  const nuc=kept.slice(0,stop),pr=softmaxL(nuc.map(x=>x.l));
+  return {nuc:nuc.map((x,i)=>({t:x.t,p:pr[i]})),preTop:d.slice(0,24)};
+}
+
+/* ================= SIMULATION (mimics serve/server.py lifecycle) ================= */
+const SIM={
+  phase:"idle",step:-1,out:[],params:{temp:1.0,topK:40,topP:0.9},
+  interval:1400,speed:1,timer:null,subs:[],_pIdx:0,
+  kvBytes(){return KV_PER_TOK*(PROMPT_T.length+this.out.length);},
+  act(step,layer){return seeded((step+1)*131+layer*17)();},
+  on(fn){this.subs.push(fn);},
+  emit(){
+    const st={phase:this.phase,step:this.step,out:this.out.slice(),prompt:PROMPT_T,
+      params:Object.assign({},this.params),kvB:this.kvBytes(),
+      chosen:this.out.length?this.out[this.out.length-1]:null,prefillIdx:this._pIdx,
+      tokS:(1000/this.interval)*this.speed};
+    for(const f of this.subs)try{f(st);}catch(e){console.warn(e);}
+  },
+  start(){
+    if(this.timer||this.phase==="done")return;
+    this.phase="prefill";this._pIdx=0;
+    for(let i=0;i<PROMPT_T.length;i++){
+      const idx=i;setTimeout(()=>{this._pIdx=idx+1;this.emit();},idx*90);
+    }
+    this.timer=setTimeout(()=>{this.phase="decode";this.tick();},PROMPT_T.length*90+200);
+  },
+  tick(){
+    this.step++;
+    const t=OUT[this.step];
+    if(t===undefined){this.finish();return;}
+    this.out.push(t);this.emit();
+    if(this.step<OUT.length-1||true)this.timer=setTimeout(()=>this.tick(),this.interval/this.speed);
+  },
+  finish(){this.phase="done";this.timer=null;this.emit();},
+  pause(){if(this.timer){clearTimeout(this.timer);this.timer=null;this.phase="paused";}this.emit();},
+  resume(){if(this.phase==="paused"){this.phase="decode";this.tick();}},
+  reset(){this.pause();this.step=-1;this.out=[];this.phase="idle";this._pIdx=0;this.emit();}
+};
+
+/* ================= SHARED WEIGHTS DRAWER ================= */
+const MATS=[
+  {n:"Wq",a:CFG.dim,b:CFG.dim,w:96,h:96,p:CFG.dim*CFG.dim},
+  {n:"Wk",a:CFG.dim,b:CFG.kv_dim||CFG.dim,w:96,h:96,p:CFG.dim*CFG.dim},
+  {n:"Wv",a:CFG.dim,b:CFG.dim,w:96,h:96,p:CFG.dim*CFG.dim},
+  {n:"Wo",a:CFG.dim,b:CFG.dim,w:96,h:96,p:CFG.dim*CFG.dim},
+  {n:"W1 gate",a:CFG.dim,b:CFG.mlp,w:96,h:44,p:CFG.dim*CFG.mlp},
+  {n:"W2 value",a:CFG.dim,b:CFG.mlp,w:96,h:44,p:CFG.dim*CFG.mlp},
+  {n:"W3 down",a:CFG.mlp,b:CFG.dim,w:96,h:44,p:CFG.dim*CFG.mlp},
+  {n:"RMSNorm γ",a:CFG.dim,b:1,w:96,h:6,p:CFG.dim},
+];
+const drawer={
+  el:document.getElementById("drawer"),back:document.getElementById("drBack"),
+  body:document.getElementById("drBody"),title:document.getElementById("drTitle"),
+  open(layer,opts){
+    opts=opts||{};
+    this.title.textContent="Layer "+layer+" — blueprint";
+    let html='<p class="dr-note">Per-matrix weight heatmaps, downsampled. <b>Seeded stand-ins</b> — in production these stream from the checkpoint via the inspector hook. Shape &amp; param counts are the real capstone geometry.</p><div class="matgrid">';
+    const seeds=[];
+    MATS.forEach((m,i)=>{
+      seeds.push([m.heatSeed=(layer+1)*1013+i*991]);
+      html+='<div class="mat"><canvas width="'+m.w+'" height="'+m.h+'" data-mat="'+i+'"></canvas>'+
+        '<div class="ml"><b>'+m.n+'</b> · '+m.a+'×'+m.b+' · '+(m.p/1e6).toFixed(2)+'M</div></div>';
+    });
+    html+='</div>';
+    if(opts.emb){
+      html+='<p class="dr-note" style="margin-top:14px"><b>Embedding matrix</b> — 50,257×768, the door <i>and</i> the exit (tied to lm_head).</p>'+
+        '<div class="mat"><canvas id="drEmb" width="192" height="120"></canvas>'+
+        '<div class="ml">rows = tokens · cols = dims · seeded stand-in</div></div>';
+    }
+    this.body.innerHTML=html;
+    this.body.querySelectorAll("canvas[data-mat]").forEach(cv=>{
+      const m=MATS[+cv.dataset.mat];
+      drawHeat(cv,heatGrid(seeds[+cv.dataset.mat][0],m.w,m.h),m.w,m.h);
+    });
+    if(opts.emb)drawHeat(document.getElementById("drEmb"),heatGrid(99*733,192,120),192,120);
+    this.el.classList.add("open");this.back.classList.add("open");
+  },
+  close(){this.el.classList.remove("open");this.back.classList.remove("open");}
+};
+document.getElementById("drClose").onclick=()=>drawer.close();
+document.getElementById("drBack").onclick=()=>drawer.close();
+
+/* ================= EXHIBIT 1 · CONVEYOR ================= */
+(function(){
+  const track=document.getElementById("cwTrack"),out=document.getElementById("cwOut"),
+        wheel=document.getElementById("cwWheel"),merge=document.getElementById("cwMerge"),
+        gatesBox=document.getElementById("cwGates");
+  const gates=[];
+  for(let i=1;i<=12;i++){
+    const g=document.createElement("div");g.className="gate";g.title="Layer "+i+" — click for blueprint";
+    g.onclick=()=>drawer.open(i);gatesBox.appendChild(g);gates.push(g);
+  }
+  const STOPS=[["hopper",3],["grinder",20],["melter",37],["g0",46],["g1",72],["roulette",84],["out",96]];
+  const X=Object.fromEntries(STOPS.map(s=>[s[0],s[1]]));
+  function xAt(t){ // t in 0..1 across full decode timeline
+    const segs=[[0,X.hopper,.06],[.06,X.grinder,.14],[.20,X.melter,.20],[.28,X.g0,.28],[.56,X.g1,.56],[.66,X.roulette,.66],[.86,X.out,.86],[1,97,1]];
+    for(let i=0;i<segs.length-1;i++){
+      const a=segs[i][0],b=segs[i+1][0];
+      if(t>=a&&t<=b){const f=(t-a)/(b-a||1);return segs[i][1]+(segs[i+1][1]-segs[i][1])*f;}
+    }
+    return segs[segs.length-1][1];
+  }
+  let chipTimers=[];
+  function clearTimers(){chipTimers.forEach(clearTimeout);chipTimers=[];}
+  function runChip(text,isPrefill){
+    const chip=document.createElement("div");chip.className="chip";
+    chip.textContent=isPrefill?text:"···";track.appendChild(chip);
+    const dur=isPrefill?520:Math.min(1250,SIM.interval/thisSpeed());
+    const t0=performance.now();
+    const spinT=setTimeout(()=>wheel.classList.add("spin"),isPrefill?1e18:dur*.62);
+    (function frame(){
+      const t=performance.now()-t0;
+      if(t>=dur){
+        chip.remove();
+        if(!isPrefill){
+          wheel.classList.remove("spin");
+          addOut(text);
+        }
+        return;
+      }
+      const f=t/dur, x=xAt(f);
+      chip.style.left=x+"%";
+      if(!isPrefill){
+        if(f>.24&&f<.42)chip.classList.add("melted");
+        const gi=f>X.g0/100&&f<X.g1/100?Math.min(11,Math.floor((f-.28)/(.56-.28)*12)):-1;
+        gates.forEach((g,i)=>g.classList.toggle("lit",i===gi));
+      } else gates.forEach(g=>g.classList.remove("lit"));
+      requestAnimationFrame(frame);
+    })();
+  }
+  function thisSpeed(){return SIM.speed;}
+  function addOut(text){
+    const s=document.createElement("span");s.className="tok new";s.textContent=text;
+    out.querySelectorAll(".new").forEach(e=>e.classList.remove("new"));
+    out.appendChild(s);
+    while(out.scrollWidth>out.clientWidth+4)out.firstChild.remove();
+  }
+  SIM.on(st=>{
+    if(st.phase==="idle"){track.innerHTML="";out.innerHTML="";wheel.classList.remove("spin");merge.textContent="idle";gates.forEach(g=>g.classList.remove("lit"));return;}
+    if(st.phase==="prefill"){
+      const i=st.prefillIdx-1;
+      if(i>=0&&i<PROMPT_T.length)runChip(PROMPT_T[i].trim(),true);
+    }
+    if(st.phase==="decode"||st.phase==="paused"||st.phase==="done"){
+      if(st.chosen&&st.step>=0){
+        runChip(st.chosen.trim(),false);
+        const m=MERGES[st.step%MERGES.length];
+        merge.innerHTML='<span class="mk">'+m[0]+'</span> + <span class="mk">'+m[1]+'</span> <span class="ar">→</span> <span class="ar">'+m[2]+'</span>';
+      }
+    }
+  });
+})();
+
+/* ================= EXHIBIT 2 · TOWER ================= */
+(function(){
+  const tw=document.getElementById("tw");
+  let html='<div class="pulse" id="twPulse"></div>';
+  html+='<div class="floor roof" data-l="lm"><b>↯ lm_head (tied — the roof is the lobby’s mirror)</b></div>';
+  for(let l=12;l>=1;l--)
+    html+='<div class="floor" data-l="'+l+'"><span class="fname">L'+l+'</span><canvas width="48" height="12"></canvas><div class="fbar"><i></i></div><div class="fkv"></div></div>';
+  html+='<div class="floor lobby" data-l="emb"><b>lobby · token → 768-d embedding</b></div>';
+  tw.innerHTML=html;
+  const pulse=tw.querySelector(".pulse");
+  tw.querySelectorAll(".floor[data-l]").forEach(f=>{
+    const l=f.dataset.l;
+    f.onclick=()=>{ if(l==="emb")drawer.open(1,{emb:true}); else if(l==="lm")drawer.open(12,{}); else drawer.open(+l,{}); };
+  });
+  SIM.on(st=>{
+    const n=PROMPT_T.length+st.out.length;
+    const kvPct=Math.min(100,n/64*100);
+    tw.querySelectorAll(".fkv").forEach(b=>b.style.width=kvPct+"%");
+    document.getElementById("twKv").textContent="KV: "+fmtMiB(st.kvB)+" MiB · "+(KV_PER_TOK/1024).toFixed(0)+" KB/tok";
+    document.getElementById("twRes").style.height=(30+Math.min(60,st.out.length*4))+"%";
+    const step=Math.max(0,st.step);
+    tw.querySelectorAll(".floor[data-l]:not(.roof):not(.lobby)").forEach(f=>{
+      const l=+f.dataset.l;
+      f.classList.toggle("hot",st.phase!=="idle"&&st.phase!=="done"&&l===Math.min(12,step%12+1));
+      const cv=f.querySelector("canvas"),ctx=cv.getContext("2d");
+      ctx.clearRect(0,0,cv.width,cv.height);
+      for(let h=0;h<12;h++){
+        const v=st.phase==="idle"?0:seeded((step+1)*37+l*11+h)();
+        ctx.fillStyle=heatColor(v);
+        ctx.fillRect(h*4,0,3.6,12);
+      }
+      f.querySelector(".fbar i").style.width=(st.phase==="idle"?0:Math.round(st.act(step,l)*100))+"%";
+    });
+    if(st.phase==="decode"&&st.step>=0){
+      pulse.style.transition="none";pulse.style.bottom="10%";
+      void pulse.offsetHeight;
+      pulse.style.transition="bottom .95s cubic-bezier(.4,.1,.4,.9)";
+      pulse.style.bottom="88%";
+    }
+    if(st.phase==="idle"||st.phase==="done"){pulse.style.bottom="10%";}
+  });
+})();
+
+/* ================= EXHIBIT 3 · FLIGHT DECK ================= */
+(function(){
+  const gaugesBox=document.getElementById("fdGauges");
+  const G=[{id:"gTok",label:"tok/s"},{id:"gKv",label:"KV fuel · MiB"},{id:"gTtft",label:"TTFT · s"}];
+  gaugesBox.innerHTML=G.map(g=>
+    '<div class="gauge"><svg viewBox="0 0 100 62"><path id="'+g.id+'a" d="M8,56 A44,44 0 0 1 92,56" fill="none" stroke="var(--line)" stroke-width="7" stroke-linecap="round"/><path id="'+g.id+'" d="M8,56 A44,44 0 0 1 92,56" fill="none" stroke="var(--acc1)" stroke-width="7" stroke-linecap="round" stroke-dasharray="138" stroke-dashoffset="138" style="transition:stroke-dashoffset .5s"/></svg><div class="gv" id="'+g.id+'v">–</div><div class="gl">'+g.label+'</div></div>'
+  ).join("");
+  function setG(id,frac,val){document.getElementById(id).style.strokeDashoffset=138*(1-Math.min(1,frac));document.getElementById(id+"v").textContent=val;}
+  const spec=document.getElementById("fdSpectra"),eq=document.getElementById("fdEq"),tape=document.getElementById("fdTape");
+  const eqHist=[];
+  let ttftSet=false;
+  function drawSpectra(st){
+    const ctx=spec.getContext("2d"),W=spec.width,H=spec.height;
+    ctx.clearRect(0,0,W,H);
+    const d=filteredDist(Math.max(0,st.step),st.params);
+    const n=d.nuc.length,barW=W/n;
+    for(let i=0;i<d.preTop.length;i++){ // ghost = pre-filter
+      const h=(d.preTop[i].l/8)*H*.8;
+      ctx.fillStyle=PAL["--dim"];
+      ctx.globalAlpha=.25;ctx.fillRect(i*barW+1,H-h-14,barW-2,h);ctx.globalAlpha=1;
+    }
+    for(let i=0;i<n;i++){
+      const t=d.nuc[i],h=Math.max(3,t.p*H*.8),chosen=st.chosen&&t.t===st.chosen;
+      ctx.fillStyle=chosen?PAL["--acc3"]:(i===0?PAL["--acc1"]:PAL["--acc2"]);
+      ctx.fillRect(i*barW+1,H-h-14,barW-2,h);
+      if(t.p>.02){ctx.fillStyle=PAL["--ink"];ctx.font="9px monospace";ctx.fillText(t.t.trim().slice(0,7),i*barW+2,H-h-18);}
+    }
+    ctx.fillStyle=PAL["--dim"];ctx.font="10px monospace";
+    ctx.fillText("nucleus: "+n+" of 50,257 tokens · filter order T → top-k → top-p (infer/sampling.py)",6,10);
+  }
+  function drawEq(st){
+    const ctx=eq.getContext("2d"),W=eq.width,H=eq.height;
+    ctx.clearRect(0,0,W,H);
+    const step=Math.max(0,st.step);
+    if(st.phase==="decode"&&st.step>0){eqHist.push(step);}
+    const cols=eqHist.length;
+    for(let i=0;i<cols;i++){
+      const s=eqHist[i],x=W-(cols-i)*(W/48);
+      for(let l=0;l<12;l++){
+        ctx.fillStyle=heatColor(SIM.act(s,l));
+        ctx.fillRect(x,H-((l+1)*H/12),W/48-1,H/12-1);
+      }
+    }
+  }
+  SIM.on(st=>{
+    setG("gTok",st.tokS/5,st.tokS.toFixed(2));
+    const kvMax=KV_PER_TOK*2048;
+    setG("gKv",Math.sqrt(st.kvB/kvMax),fmtMiB(st.kvB));
+    if(!ttftSet&&st.phase!=="idle"){ttftSet=true;setG("gTtft",1,((PROMPT_T.length*90+200)/1000).toFixed(3));}
+    drawSpectra(st);drawEq(st);
+    if(st.phase==="decode"&&st.chosen){
+      tape.innerHTML="";
+      st.out.forEach((t,i)=>{
+        const s=document.createElement("span");s.className="tok"+(i===st.out.length-1?" new":"");s.textContent=t;tape.appendChild(s);
+      });
+    }
+    if(st.phase==="idle")tape.innerHTML='<span class="tok" style="color:var(--dim)">token tape…</span>';
+  });
+  const $=id=>document.getElementById(id);
+  $("fdT").oninput=e=>{SIM.params.temp=+e.target.value;$("fdTv").textContent=SIM.params.temp.toFixed(2);SIM.emit();};
+  $("fdK").oninput=e=>{SIM.params.topK=+e.target.value;$("fdKv").textContent=SIM.params.topK;SIM.emit();};
+  $("fdP").oninput=e=>{SIM.params.topP=+e.target.value;$("fdPv").textContent=SIM.params.topP.toFixed(2);SIM.emit();};
+  $("fdBp").onclick=()=>drawer.open((SIM.step%12)+1||6,{emb:false});
+})();
+
+/* ================= EXHIBIT 4 · SPLIT LENS ================= */
+(function(){
+  const pEl=document.getElementById("slPrompt"),mEl=document.getElementById("slMerge"),
+        oEl=document.getElementById("slOut"),scrub=document.getElementById("slScrub"),
+        stepLbl=document.getElementById("slStep");
+  const allToks=PROMPT_T.concat(OUT);
+  pEl.innerHTML=PROMPT_T.map(t=>'<span>'+t+'</span>').join("");
+  function tokColor(t){return heatColor((tokId(t)%997)/997);}
+  function drawStep(s,scrubbed){
+    const n=allToks.length;
+    const ids=document.getElementById("slIds"),ctx=ids.getContext("2d");
+    ctx.clearRect(0,0,ids.width,ids.height);
+    const cw=(ids.width-8)/16;
+    for(let i=0;i<n;i++){
+      const shown=i<PROMPT_T.length||(i-PROMPT_T.length)<=Math.max(0,s);
+      const x=4+(i%16)*(cw+2),y=4+Math.floor(i/16)*(ids.height/2);
+      ctx.fillStyle=shown?tokColor(allToks[i]):PAL["--line"];
+      ctx.fillRect(x,y,cw,ids.height/2-10);
+      if(shown&&allToks[i].trim()){ctx.fillStyle=PAL["--ink"];ctx.font="9px monospace";ctx.fillText(allToks[i].trim().slice(0,4),x+2,y+10);}
+    }
+    const wave=document.getElementById("slWave"),wc=wave.getContext("2d");
+    wc.clearRect(0,0,wave.width,wave.height);
+    const r=seeded(5000+Math.max(0,s)*997),pts=[];
+    let v=0;for(let i=0;i<240;i++){v=v*.92+(r()-.5)*.36;pts.push(v);}
+    wc.beginPath();
+    for(let i=0;i<pts.length;i++){wc[i?"lineTo":"moveTo"](i*(wave.width/(pts.length-1)),wave.height/2-pts[i]*wave.height*.42);}
+    wc.strokeStyle=PAL["--acc1"];wc.lineWidth=1.4;wc.stroke();
+    const act=document.getElementById("slAct"),ac=act.getContext("2d");
+    ac.clearRect(0,0,act.width,act.height);
+    for(let l=0;l<12;l++)
+      for(let c=0;c<48;c++){
+        const vv=s<0?0:seeded((s+1)*557+l*61+c*7)();
+        ac.fillStyle=heatColor(vv);
+        ac.fillRect(c*(act.width/48),l*(act.height/12),act.width/48+.5,act.height/12+.5);
+      }
+    const lg=document.getElementById("slLog"),lc=lg.getContext("2d");
+    lc.clearRect(0,0,lg.width,lg.height);
+    const d=filteredDist(Math.max(0,s),SIM.params),top=d.preTop.slice(0,12),mL=Math.max(...top.map(t=>t.l),.001);
+    top.forEach((t,i)=>{
+      const w=t.l/mL*(lg.width-120);
+      lc.fillStyle=PAL["--line"];lc.fillRect(110,4+i*(lg.height/12),lg.width-114,lg.height/12-3);
+      lc.fillStyle=t.t===OUT[Math.max(0,s)]?PAL["--acc3"]:PAL["--acc2"];
+      lc.fillRect(110,4+i*(lg.height/12),w,lg.height/12-3);
+      lc.fillStyle=PAL["--ink"];lc.font="9px monospace";lc.fillText(t.t.trim().slice(0,8),2,4+i*(lg.height/12)+9);
+    });
+  }
+  SIM.on(st=>{
+    const s=st.step;
+    [...pEl.children].forEach((e,i)=>e.classList.toggle("on",st.phase!=="idle"&&i<st.prefillIdx||st.phase!=="idle"&&st.phase!=="prefill"));
+    if(s>=0){
+      const m=MERGES[s%MERGES.length];
+      mEl.innerHTML='<span class="bead j">'+m[0]+'</span><span class="bead j">'+m[1]+'</span><span class="arrow"> → </span><span class="bead joined">'+m[2]+'</span>';
+    } else if(st.phase==="idle"){mEl.innerHTML='<span style="color:var(--dim); font-size:11.5px">BPE microscope idle…</span>';}
+    oEl.innerHTML=st.out.map((t,i)=>'<span'+(i===st.out.length-1?' class="new"':'')+'>'+t+'</span>').join("")||'<span style="color:var(--dim); font-size:12px">generated text appears here…</span>';
+    scrub.max=Math.max(0,s);scrub.value=Math.max(0,s);
+    stepLbl.textContent="step "+(s+1)+" / "+OUT.length;
+    if(!scrubbing)drawStep(s);
+  });
+  let scrubbing=false;
+  scrub.oninput=e=>{scrubbing=true;const s=+e.target.value-1;stepLbl.textContent="replay step "+(s+1);drawStep(s,true);};
+  scrub.onchange=()=>{scrubbing=false;drawStep(SIM.step);};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")drawer.close();});
+  // X-Ray: weights + embedding matrix
+  const xb=document.createElement("button");
+  xb.textContent="⚕ X-RAY (weights + embedding matrix)";xb.style.marginTop="10px";
+  xb.onclick=()=>drawer.open((SIM.step%12)+1||6,{emb:true});
+  oEl.parentElement.appendChild(xb);
+})();
+
+/* ================= EXHIBIT 5 · CONSTELLATION ================= */
+(function(){
+  const cv=document.getElementById("csCanvas"),ctx=cv.getContext("2d");
+  const MAXT=PROMPT_T.length+OUT.length;
+  function pos(i){const x=60+(cv.width-120)*(i/(MAXT-1));return [x,130+Math.sin(i*.9)*22];}
+  let nodes=[],events=[],lastSt=null;
+  SIM.on(st=>{
+    if(st.phase==="idle"){nodes=[];events=[];return;}
+    const total=PROMPT_T.length+st.out.length;
+    while(nodes.length<total){
+      const i=nodes.length;
+      nodes.push({i,tok:i<PROMPT_T.length?PROMPT_T[i]:st.out[i-PROMPT_T.length],born:performance.now(),
+        parts:Array.from({length:16},(_,k)=>({a:seeded(i*31+k)()*6.28,r:6+seeded(i*31+k+9)()*14,s:.4+seeded(i*31+k+5)()}))});
+    }
+    if(st.phase==="decode"&&st.chosen&&st.out.length>0&&st.out.length>=(nodes.length-1)){
+      const from=nodes.length-1,to=from-1;
+      for(let h=0;h<12;h++){
+        const tgt=Math.floor(seeded((st.step+1)*17+h*3)*from);
+        events.push({from,to:Math.max(0,tgt),h,w:.3+seeded((st.step+1)*23+h*7)*.7,t0:performance.now()});
+      }
+      events.push({ring:true,from,t0:performance.now()});
+    }
+    lastSt=st;
+  });
+  function draw(){
+    const W=cv.width,H=cv.height;
+    ctx.clearRect(0,0,W,H);
+    const dim=getComputedStyle(document.documentElement).getPropertyValue("--dim").trim();
+    // aurora = nucleus of current step
+    if(lastSt&&lastSt.step>=0){
+      const d=filteredDist(lastSt.step,lastSt.params);
+      const n=d.nuc.length;
+      for(let i=0;i<n;i++){
+        const t=d.nuc[i],x=40+i*((W-80)/n);
+        const g=ctx.createLinearGradient(0,H,0,H-70);
+        g.addColorStop(0,heatColor(t.p*3).replace("rgb","rgba").replace(")",",.5)"));
+        g.addColorStop(1,"rgba(0,0,0,0)");
+        ctx.fillStyle=g;ctx.fillRect(x,H-70,(W-80)/n+1,70);
+      }
+      ctx.fillStyle=dim;ctx.font="10px monospace";ctx.fillText("nucleus — sampling distribution",12,H-78);
+    }
+    // KV memory sweep: new node reads every past node
+    if(nodes.length>1){
+      const last=nodes[nodes.length-1];
+      for(const nd of nodes.slice(0,-1)){
+        ctx.strokeStyle="rgba(110,231,255,.06)";ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(...pos(last.i));ctx.lineTo(...pos(nd.i));ctx.stroke();
+      }
+    }
+    // attention events
+    const now=performance.now();
+    events=events.filter(e=>now-e.t0<1600);
+    for(const e of events){
+      const age=(now-e.t0)/1000;
+      if(e.ring){
+        const p=pos(e.from),r=age*160;
+        ctx.strokeStyle="rgba(244,114,182,"+Math.max(0,.8-age*.5)+")";
+        ctx.beginPath();ctx.arc(p[0],p[1],r,0,6.28);ctx.stroke();
+      } else {
+        const a=pos(e.from),b=pos(e.to),f=Math.min(1,age/.5);
+        ctx.strokeStyle="hsla("+(190+e.h*14)+",85%,65%,"+Math.max(0,e.w*(1-age/1.6))+")";
+        ctx.lineWidth=e.w*2;
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0]+(a[0]-b[0])*(1-f),b[1]+(a[1]-b[1])*(1-f));ctx.stroke();
+      }
+    }
+    // stars + halos + rope spiral on newest
+    for(const nd of nodes){
+      const [x,y]=pos(nd.i);
+      const g=ctx.createRadialGradient(x,y,0,x,y,16);
+      g.addColorStop(0,"rgba(255,255,255,.9)");g.addColorStop(.3,"rgba(110,231,255,.35)");g.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,16,0,6.28);ctx.fill();
+      ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x,y,2.2,0,6.28);ctx.fill();
+      for(const p of nd.parts){
+        const a=p.a+now*.0004*p.s,rr=p.r+Math.sin(now*.001+p.a)*2;
+        ctx.fillStyle="rgba(167,139,250,.5)";
+        ctx.beginPath();ctx.arc(x+Math.cos(a)*rr,y+Math.sin(a)*rr*0.6,1,0,6.28);ctx.fill();
+      }
+      if(nd.i===nodes.length-1&&lastSt&&lastSt.phase==="decode"){
+        ctx.strokeStyle="rgba(251,191,36,.8)";ctx.lineWidth=1.2;ctx.beginPath();
+        for(let t=0;t<120;t++){const th=t*.22,rr=1+t*.28,rot=now*.001;
+          const px=x+Math.cos(th+rot)*rr,py=y+Math.sin(th+rot)*rr*.5;
+          t?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+        ctx.stroke();
+      }
+    }
+    // labels for first/last
+    ctx.fillStyle=dim;ctx.font="10px monospace";
+    if(nodes.length){
+      ctx.fillText("prompt →",12,20);
+      const l=nodes[nodes.length-1];ctx.fillText("← current",cv.width-110,20);
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  const bp=document.createElement("button");
+  bp.textContent="✦ FIELD SOURCE (weight probe)";bp.style.margin="10px 0 0";
+  bp.onclick=()=>drawer.open(6,{emb:false});
+  document.querySelector("#ex5 .stage").appendChild(bp);
+})();
+
+/* ================= GLOBAL CONTROLS ================= */
+const statusEl=document.getElementById("status");
+const PHASES={idle:"idle",prefill:"prefill",decode:"decode",done:"✓ done",paused:"paused"};
+SIM.on(st=>{
+  statusEl.innerHTML="phase <b>"+PHASES[st.phase]+"</b> · step <b>"+(st.step+1)+"</b>/"+OUT.length+
+    " · KV <b>"+fmtMiB(st.kvB)+" MiB</b> · <b>"+st.tokS.toFixed(2)+" tok/s</b>";
+  document.getElementById("btnRun").textContent=(st.phase==="done")?"⟲ replay":(st.phase==="prefill"||st.phase==="decode"?"◼ running":"▶ RUN");
+});
+document.getElementById("btnRun").onclick=()=>{
+  if(SIM.phase==="done")SIM.reset();
+  if(SIM.phase==="idle")SIM.start();
+  else if(SIM.phase==="paused")SIM.resume();
+};
+document.getElementById("btnPause").onclick=()=>SIM.pause();
+document.getElementById("btnReset").onclick=()=>SIM.reset();
+document.getElementById("speedSeg").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  SIM.speed=+b.dataset.s;
+  document.querySelectorAll("#speedSeg button").forEach(x=>x.classList.toggle("on",x===b));
+});
+const themeBtn=document.getElementById("btnTheme");
+themeBtn.onclick=()=>{
+  const r=document.documentElement;
+  const d=r.getAttribute("data-theme")==="dark";
+  r.setAttribute("data-theme",d?"light":"dark");
+  themeBtn.textContent=d?"☾ dark":"☀ light";
+  readPalette();
+};
+</script>
+</body>
+</html>

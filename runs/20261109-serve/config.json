@@ -1,0 +1,20 @@
+{
+  "task": "serve-measurement",
+  "purpose": "T075 — 20-prompt measurement run of the hand-rolled SSE server + vLLM comparison (contracts/serve-api.md)",
+  "model": "runs/20261109-gpt2compat (GPT-2-compatible reference checkpoint, deviation #4 path (a))",
+  "prompts": "prompts.json (20 pinned prompts)",
+  "max_tokens": 128,
+  "temperature": 1.0,
+  "top_k": 40,
+  "top_p": 0.9,
+  "stream": true,
+  "concurrency": 1,
+  "stacks": [
+    "hand-rolled serve/server.py (FastAPI, SSE)",
+    "vLLM (version recorded in vllm-compare.json)"
+  ],
+  "hardware": "RTX 4060 Ti 16 GB",
+  "precision": "bf16",
+  "log": "requests-ours.jsonl (per-request TTFT/tok-s stream) + srv-ours.log / srv-vllm.log (server stdout)",
+  "checkpoints": "N/A — measurement run, no training; empty checkpoints/ satisfies the contract layout"
+}

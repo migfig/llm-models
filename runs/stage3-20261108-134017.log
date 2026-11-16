@@ -1,0 +1,41 @@
+=== stage3 start 2026-11-08T13:40:17-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 46
+=== [A] single-process baseline (20 steps, b4 — same shape as the dist modes)
+{"mode": "single", "world": 1, "steps": 20, "shape": "b4 s1024", "device": "cuda:0", "backend": "gloo", "peak_vram_gib": 4.765, "mean_step_ms": 296.1, "total_s": 5.92, "first_loss": 11.0, "final_loss": 10.9375}
+=== [B] DDP 2 procs / 1 GPU (20 steps, b4, gloo — NCCL forbids 2 ranks per GPU)
+W1108 13:40:30.910000 627895 torch/distributed/run.py:874]
+W1108 13:40:30.910000 627895 torch/distributed/run.py:874] *****************************************
+W1108 13:40:30.910000 627895 torch/distributed/run.py:874] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1108 13:40:30.910000 627895 torch/distributed/run.py:874] *****************************************
+{"mode": "ddp", "world": 2, "steps": 20, "shape": "b4 s1024", "device": "cuda:0", "backend": "gloo", "peak_vram_gib": 4.995, "mean_step_ms": 711.9, "total_s": 14.28, "first_loss": 11.0, "final_loss": 10.9375, "grad_norms_by_rank": [0.511874, 0.511874], "grad_sync_parity": true}
+=== [C] FSDP full-shard 2 procs / 1 GPU (20 steps, b4, gloo)
+W1108 13:40:49.561000 627995 torch/distributed/run.py:874]
+W1108 13:40:49.561000 627995 torch/distributed/run.py:874] *****************************************
+W1108 13:40:49.561000 627995 torch/distributed/run.py:874] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed.
+W1108 13:40:49.561000 627995 torch/distributed/run.py:874] *****************************************
+{"mode": "fsdp", "world": 2, "steps": 20, "shape": "b4 s1024", "device": "cuda:0", "backend": "gloo", "peak_vram_gib": 4.476, "mean_step_ms": 1153.9, "total_s": 23.08, "first_loss": 11.0, "final_loss": 10.9375, "grad_norms_by_rank": [0.533062, 0.533062], "grad_sync_parity": true}
+=== [D] gates: T046 (re-scoped), T047, T045 artifacts, CPU tests
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/user_name/code/apps/python/llm-models/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user_name/code/apps/python/llm-models
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+tests/test_reference_curve.py::test_day0_anchors_recorded PASSED         [ 10%]
+tests/test_reference_curve.py::test_gate_one_sided PASSED                [ 20%]
+tests/test_flop_check.py::test_flop_check PASSED                         [ 30%]
+tests/test_distributed.py::test_zero_math_1b_gpus PASSED                 [ 40%]
+tests/test_distributed.py::test_zero_ordering PASSED                     [ 50%]
+tests/test_distributed.py::test_zero_single_gpu_invariant PASSED         [ 60%]
+tests/test_pilot_gate.py::test_pilot_log_complete_no_nan PASSED          [ 70%]
+tests/test_pilot_gate.py::test_pilot_grad_norm_stable PASSED             [ 80%]
+tests/test_pilot_gate.py::test_pilot_vram_within_20pct PASSED            [ 90%]
+tests/test_train_harness_cpu.py::test_harness_cpu_step_and_eval PASSED   [100%]
+
+============================== 10 passed in 4.35s ==============================
+=== lab results
+single: {"mode":"single","world":1,"steps":20,"shape":"b4s1024","device":"cuda:0","backend":"gloo","peak_vram_gib":4.765,"mean_step_ms":296.1,"total_s":5.92,"first_loss":11.0,"final_loss":10.9375}
+ddp: {"mode":"ddp","world":2,"steps":20,"shape":"b4s1024","device":"cuda:0","backend":"gloo","peak_vram_gib":4.995,"mean_step_ms":711.9,"total_s":14.28,"first_loss":11.0,"final_loss":10.9375,"grad_norms_by_rank":[0.511874,0.511874],"grad_sync_parity":true}
+fsdp: {"mode":"fsdp","world":2,"steps":20,"shape":"b4s1024","device":"cuda:0","backend":"gloo","peak_vram_gib":4.476,"mean_step_ms":1153.9,"total_s":23.08,"first_loss":11.0,"final_loss":10.9375,"grad_norms_by_rank":[0.533062,0.533062],"grad_sync_parity":true}
+=== stage3 done 2026-11-08T13:41:21-07:00  STATUS=0  log: runs/stage3-20261108-134017.log

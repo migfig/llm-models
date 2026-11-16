@@ -1,0 +1,45 @@
+init loss 10.9433 (ln V = 10.8249) — OK
+step 50/1526  loss 7.6914  grad 1.273  19909 tok/s  peak 7.80 GiB
+step 100/1526  loss 6.7891  grad 0.958  19970 tok/s  peak 7.80 GiB
+step 150/1526  loss 6.4844  grad 0.629  20067 tok/s  peak 7.80 GiB
+step 200/1526  loss 6.2422  grad 0.447  20294 tok/s  peak 7.80 GiB
+step 250/1526  loss 6.0469  grad 0.519  20187 tok/s  peak 7.80 GiB
+step 300/1526  loss 5.9805  grad 0.363  20225 tok/s  peak 7.80 GiB
+step 350/1526  loss 5.8398  grad 0.394  20248 tok/s  peak 7.80 GiB
+step 400/1526  loss 5.7148  grad 0.505  20257 tok/s  peak 7.80 GiB
+step 450/1526  loss 5.5352  grad 0.461  20246 tok/s  peak 7.80 GiB
+step 500/1526  loss 5.4883  grad 0.439  20289 tok/s  peak 7.80 GiB
+  eval @ 500: loss 5.5562  ppl 258.836
+step 550/1526  loss 5.4102  grad 0.489  20299 tok/s  peak 7.80 GiB
+step 600/1526  loss 5.3516  grad 0.450  20295 tok/s  peak 7.80 GiB
+step 650/1526  loss 5.2500  grad 0.532  20245 tok/s  peak 7.80 GiB
+step 700/1526  loss 5.0586  grad 0.439  20282 tok/s  peak 7.80 GiB
+step 750/1526  loss 5.1367  grad 0.477  20279 tok/s  peak 7.80 GiB
+step 800/1526  loss 5.0312  grad 0.461  20304 tok/s  peak 7.80 GiB
+step 850/1526  loss 5.0547  grad 0.497  20257 tok/s  peak 7.80 GiB
+step 900/1526  loss 4.9336  grad 0.466  20296 tok/s  peak 7.80 GiB
+step 950/1526  loss 4.8750  grad 0.479  20301 tok/s  peak 7.80 GiB
+step 1000/1526  loss 4.8398  grad 0.447  20302 tok/s  peak 7.80 GiB
+  eval @ 1000: loss 4.9647  ppl 143.272
+step 1050/1526  loss 4.8164  grad 0.460  20289 tok/s  peak 7.80 GiB
+step 1100/1526  loss 4.8477  grad 0.444  20283 tok/s  peak 7.80 GiB
+step 1150/1526  loss 4.7852  grad 0.447  20300 tok/s  peak 7.80 GiB
+step 1200/1526  loss 4.8438  grad 0.412  20283 tok/s  peak 7.80 GiB
+step 1250/1526  loss 4.7578  grad 0.448  20299 tok/s  peak 7.80 GiB
+step 1300/1526  loss 4.7344  grad 0.419  20300 tok/s  peak 7.80 GiB
+step 1350/1526  loss 4.7422  grad 0.420  20302 tok/s  peak 7.80 GiB
+step 1400/1526  loss 4.7109  grad 0.419  20294 tok/s  peak 7.80 GiB
+step 1450/1526  loss 4.7188  grad 0.392  20290 tok/s  peak 7.80 GiB
+step 1500/1526  loss 4.6953  grad 0.414  20297 tok/s  peak 7.80 GiB
+  eval @ 1500: loss 4.7936  ppl 120.737
+step 1526/1526  loss 4.8281  grad 0.415  19771 tok/s  peak 7.80 GiB
+  eval @ 1526: loss 4.7907  ppl 120.391
+{
+  "run_dir": "/home/user_name/code/apps/python/llm-models/runs/20261109-gpt2compat",
+  "steps": 1526,
+  "tokens": 100007936,
+  "wall_s_this_segment": 5676.9,
+  "hf_export": "/home/user_name/code/apps/python/llm-models/runs/20261109-gpt2compat/hf",
+  "ckpt": "checkpoints/final-00001526.pt"
+}
+HF export at /home/user_name/code/apps/python/llm-models/runs/20261109-gpt2compat/hf — ready for vLLM (T075).

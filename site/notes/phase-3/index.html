@@ -1,0 +1,3756 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+
+
+
+
+
+
+
+
+
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+
+
+
+        <title>Phase 3 — Tokenization (day-0 record + results log) - llm-models</title>
+
+
+
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+
+
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+
+
+
+
+
+
+
+
+
+
+
+
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+
+
+
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+
+      <link rel="stylesheet" href="../../assets/extra.css">
+
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+
+
+
+
+
+  </head>
+
+
+
+
+
+
+
+
+
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="sky-blue" data-md-color-accent="amber">
+
+
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+
+
+        <a href="#phase-3-tokenization-day-0-record-results-log" class="md-skip">
+          Skip to content
+        </a>
+
+    </div>
+    <div data-md-component="announce">
+
+    </div>
+
+
+
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="llm-models" class="md-header__button md-logo" aria-label="llm-models" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            llm-models
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+
+              Phase 3 — Tokenization (day-0 record + results log)
+
+          </span>
+        </div>
+      </div>
+    </div>
+
+
+        <form class="md-header__option" data-md-component="palette">
+
+
+
+
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="sky-blue" data-md-color-accent="amber"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+
+
+
+
+
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="sky-blue" data-md-color-accent="cyan"  aria-hidden="true"  type="radio" name="__palette" id="__palette_1">
+
+
+</form>
+
+
+
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+
+
+
+
+
+        <label class="md-header__button md-icon" for="__search">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </nav>
+
+</header>
+
+    <div class="md-container" data-md-component="container">
+
+
+
+
+
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+
+
+
+
+
+  Home
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../how-i-built-it/" class="md-tabs__link">
+
+
+
+
+
+  How i built it
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../llm-from-scratch-roadmap/" class="md-tabs__link">
+
+
+
+
+
+  Llm from scratch roadmap
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../runbook/" class="md-tabs__link">
+
+
+
+
+
+  Runbook
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../glossary/" class="md-tabs__link">
+
+
+
+
+
+  Glossary
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+    <li class="md-tabs__item">
+      <a href="../../storm-critique/" class="md-tabs__link">
+
+
+
+
+
+  Storm critique
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../architecture/model-block/" class="md-tabs__link">
+
+
+
+
+
+  Architecture
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../modules/data/common/" class="md-tabs__link">
+
+
+
+
+
+  Modules
+
+        </a>
+      </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <li class="md-tabs__item">
+        <a href="../../api/data/" class="md-tabs__link">
+
+
+
+
+
+  API Reference
+
+        </a>
+      </li>
+
+
+
+
+    </ul>
+  </div>
+</nav>
+
+
+
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+
+
+
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+
+
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="llm-models" class="md-nav__button md-logo" aria-label="llm-models" data-md-component="logo">
+
+
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    llm-models
+  </label>
+
+  <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Home
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../how-i-built-it/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    How i built it
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../llm-from-scratch-roadmap/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Llm from scratch roadmap
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../runbook/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Runbook
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Glossary
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../storm-critique/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Storm critique
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+
+
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Architecture
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Architecture
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../architecture/model-block/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Model block
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../architecture/tokenizer/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Tokenizer
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../architecture/training-loop/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Training loop
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../architecture/pipeline/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Pipeline
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../architecture/serving/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Serving
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../architecture/decisions/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Decisions
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+
+
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Modules
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Modules
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+
+
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Data
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Data
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/common/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    common
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/download/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    download
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/clean/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    clean
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/dedup/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    dedup
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/quality/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    quality
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/split/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    split
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/pipeline/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    pipeline
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/data/gpt2_ref/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    gpt2_ref
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+
+
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Eval
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Eval
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/eval/eval/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    eval
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/eval/ppl/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    ppl
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/eval/generate/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    generate
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/eval/multiple_choice/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    multiple_choice
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/eval/hellaswag/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    hellaswag
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+
+
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Infer
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Infer
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/infer/kv_cache/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    kv_cache
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/infer/quant/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    quant
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/infer/sampling/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    sampling
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+
+
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Instruments
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Instruments
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/instruments/bench/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    bench
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/instruments/mem/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    mem
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/instruments/ref_model/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    ref_model
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+
+
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Llm
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Llm
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/llm/norm/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    norm
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/llm/rope/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    rope
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/llm/attention/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    attention
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/llm/mlp/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    mlp
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/llm/block/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    block
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/llm/gpt2/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    gpt2
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/llm/model/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    model
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+
+
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Posttrain
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Posttrain
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/prepare/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    prepare
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/sft/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    sft
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/dpo/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    dpo
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/posttrain/format_gate/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    format_gate
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_7" >
+
+
+          <label class="md-nav__link" for="__nav_8_7" id="__nav_8_7_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Scripts
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_7">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Scripts
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/scripts/measure_env/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    measure_env
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/scripts/vllm_compare/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    vllm_compare
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/scripts/gpu_phase8_gate/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    gpu_phase8_gate
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_8" >
+
+
+          <label class="md-nav__link" for="__nav_8_8" id="__nav_8_8_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Serve
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_8">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Serve
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/serve/server/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    server
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/serve/explain/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    explain
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_9" >
+
+
+          <label class="md-nav__link" for="__nav_8_9" id="__nav_8_9_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Tokenizer
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_9">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Tokenizer
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/tokenizer/bpe/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    bpe
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/tokenizer/tokenize/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    tokenize
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/tokenizer/tokenizer/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    tokenizer
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_10" >
+
+
+          <label class="md-nav__link" for="__nav_8_10" id="__nav_8_10_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Train
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_10">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    Train
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/train/ex02_mlp/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    ex02_mlp
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/train/train/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    train
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/train/distributed/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    distributed
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/train/runio/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    runio
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/train/gpt2compat/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    gpt2compat
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../modules/train/smoke/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    smoke
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item md-nav__item--nested">
+
+
+
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+
+
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+
+
+
+  <span class="md-ellipsis">
+
+
+    API Reference
+
+
+
+  </span>
+
+
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+
+
+    API Reference
+
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/data/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Data
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/eval/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Eval
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/infer/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Infer
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/instruments/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Instruments
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/llm/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Llm
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/posttrain/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Posttrain
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/scripts/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Scripts
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/serve/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Serve
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/tokenizer/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Tokenizer
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+
+
+
+
+
+
+    <li class="md-nav__item">
+      <a href="../../api/train/" class="md-nav__link">
+
+
+
+  <span class="md-ellipsis">
+
+
+    Train
+
+
+
+  </span>
+
+
+
+      </a>
+    </li>
+
+
+
+
+          </ul>
+        </nav>
+
+    </li>
+
+
+
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+
+
+
+
+
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+
+        <li class="md-nav__item">
+  <a href="#theory-condensed-full-teaching-note-phase-3-notemd" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Theory (condensed; full teaching note: phase-3-note.md)
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#vocab-size-decision-defended-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Vocab-size decision (defended choice)
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#design-decisions-this-tokenizer-not-the-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Design decisions (this tokenizer, not the reference)
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#external-reference-day-0-before-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        External reference (day-0, before implementation)
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#fixed-1-gb-benchmark-file-committed-hash-below" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Fixed 1 GB benchmark file (committed, hash below)
+
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="Fixed 1 GB benchmark file (committed, hash below)">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#gpt-2-reference-numbers-on-that-file-day-0" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        GPT-2 reference numbers on that file (day-0)
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#fixed-1-mb-merge-sample-t026" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Fixed 1 MB merge sample (T026)
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#deviation-recorded-per-r9" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Deviation (recorded per R9)
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#training-subset-t028" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Training subset (T028)
+
+    </span>
+  </a>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#results-log-filled-as-gates-run" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Results log (filled as gates run)
+
+    </span>
+  </a>
+
+    <nav class="md-nav" aria-label="Results log (filled as gates run)">
+      <ul class="md-nav__list">
+
+          <li class="md-nav__item">
+  <a href="#t027-encoder-bug-fixed-during-implementation-kept-as-regression-test" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        T027 encoder bug (fixed during implementation, kept as regression test)
+
+    </span>
+  </a>
+
+</li>
+
+      </ul>
+    </nav>
+
+</li>
+
+        <li class="md-nav__item">
+  <a href="#estimate-vs-measured-fr-005-recorded-us9-t083" class="md-nav__link">
+    <span class="md-ellipsis">
+
+        Estimate vs measured (FR-005, recorded US9 T083)
+
+    </span>
+  </a>
+
+</li>
+
+    </ul>
+
+</nav>
+                  </div>
+                </div>
+              </div>
+
+
+
+            <div class="md-content" data-md-component="content">
+
+              <article class="md-content__inner md-typeset">
+
+
+
+
+
+<h1 id="phase-3-tokenization-day-0-record-results-log">Phase 3 — Tokenization (day-0 record + results log)<a class="headerlink" href="#phase-3-tokenization-day-0-record-results-log" title="Permanent link">&para;</a></h1>
+<p>Created: 2026-07-09 (day-0 ritual, before any tokenizer implementation).
+Prereq: Phase 2 done (train 46.93 GB / 6,224,443 docs; frozen eval 136,170 docs / 1.05 GB).</p>
+<h2 id="theory-condensed-full-teaching-note-phase-3-notemd">Theory (condensed; full teaching note: <code>phase-3-note.md</code>)<a class="headerlink" href="#theory-condensed-full-teaching-note-phase-3-notemd" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Char-level</strong>: OOV-free but sequences explode (a 1k-word doc ≈ 6k chars); the
+  embedding table is tiny yet attention cost grows quadratically in the wrong
+  dimension and the model must re-learn subword structure.</li>
+<li><strong>Word-level</strong>: compact sequences but OOV is endemic (typical text is ~50 %
+  rare/unknown words); a closed vocab can't represent new bytes at all.</li>
+<li><strong>BPE</strong>: start from the byte alphabet (V₀ = 256), then repeatedly merge the
+  most frequent adjacent pair in the training corpus. After ~50k merges,
+  frequent words are single tokens while the corpus's long tail stays
+  byte-addressable — <strong>byte-fallback makes encoding total</strong>: every possible
+  byte sequence (any Unicode, any corruption) encodes, because the base
+  alphabet is complete.</li>
+<li><strong>Vocab size trade-off</strong>: more merges → better compression (shorter
+  sequences, cheaper attention, better n-gram statistics per token) but a
+  larger embedding table (params ≈ vocab × hidden × 2 for in+out) and slower
+  per-token softmax. English lands ~3–4 chars/token at ~32–64k vocab.</li>
+</ul>
+<h2 id="vocab-size-decision-defended-choice">Vocab-size decision (defended choice)<a class="headerlink" href="#vocab-size-decision-defended-choice" title="Permanent link">&para;</a></h2>
+<p><strong>50,257 total = 256 base bytes + 49,997 merges + 4 specials</strong>, pinned by
+research R4: exact match to the reference tokenizer (GPT-2, 50,257) keeps the
+compression gate (b) meaningful and makes Phase-5 loss comparison
+cross-tokenizer comparable within the documented tolerance.</p>
+<p>Special tokens (ids mirror GPT-2's top of vocab):</p>
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>string</th>
+<th>role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50253</td>
+<td><code>&lt;|pad|&gt;</code></td>
+<td>PAD</td>
+</tr>
+<tr>
+<td>50254</td>
+<td><code>&lt;|mask|&gt;</code></td>
+<td>MASK</td>
+</tr>
+<tr>
+<td>50255</td>
+<td><code>&lt;|startoftext|&gt;</code></td>
+<td>BOS</td>
+</tr>
+<tr>
+<td>50256</td>
+<td><code>&lt;|endoftext|&gt;</code></td>
+<td>EOS (document separator in shards)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="design-decisions-this-tokenizer-not-the-reference">Design decisions (this tokenizer, not the reference)<a class="headerlink" href="#design-decisions-this-tokenizer-not-the-reference" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Byte space</strong>: byte <code>b</code> ↔ base token string <code>chr(b + 256)</code> (U+0100–U+01FF),
+  all 256 bytes, single bijection (no GPT-2's mixed plain/+256 duplicate
+  space — simpler and self-evidently total). Merged token strings are
+  concatenations of these chars; a token string is the byte sequence of the
+  token.</li>
+<li><strong>Pre-tokenization</strong>: the GPT-2 piece regex
+  (<code>'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s</code>),
+  via the <code>regex</code> module — same piece boundaries as the reference on the same
+  text, which maximizes comparability for gate (b).</li>
+<li><strong>Merge tie-break (deterministic)</strong>: highest pair count; then lexicographically
+  smallest pair in byte order. Used identically by the trainer and the
+  brute-force reference.</li>
+<li><strong>Shard convention</strong> (T030): tokens are uint32 LE; each document is
+  tokenized then terminated by EOS (50256); shards are 100M tokens each
+  (400 MB).</li>
+</ul>
+<h2 id="external-reference-day-0-before-implementation">External reference (day-0, before implementation)<a class="headerlink" href="#external-reference-day-0-before-implementation" title="Permanent link">&para;</a></h2>
+<p><strong>Source of truth for the GPT-2 reference tokenizer</strong>: the canonical GPT-2
+tokenizer as stored in the official llama.cpp GGUF (converted from the HF
+<code>gpt2</code> tokenizer files by the official converter). No network / HF cache
+available in this environment; <code>tiktoken</code>/<code>transformers</code> could not load the
+tokenizer here, so the reference is reconstructed from this file and verified:</p>
+<ul>
+<li>GGUF: <code>/home/user_name/.unsloth/llama.cpp/models/ggml-vocab-gpt-2.gguf</code>
+  sha256 <code>cedc56ca6e2e89f63e781696d1fd76b4b1d49e6720dee86463e915f6e90016ac</code>
+  (50,257 tokens, 50,000 merge lines).</li>
+<li>Extracted: <code>data/bench/gpt2/vocab.json</code>
+  sha256 <code>03087853bc70c618b66e7c7a43e787d2db4c469416beac9a483e53dad1f72f27</code>,
+  <code>data/bench/gpt2/merges.txt</code>
+  sha256 <code>ac33235097fe06d4a8fff0feac994644809e6eb6ab70669e1e9fd40ae032428e</code>.</li>
+<li><strong>Verification (all pass)</strong>:</li>
+<li>structural: for all 50,000 merge lines <code>i</code>, <code>tokens[256+i] == a+b</code> exactly
+    (vocab and merge table are mutually consistent);</li>
+<li>spot ids: <code>&lt;|endoftext|&gt;</code>=50256, <code>Ġt</code>=256, <code>Ġthe</code>=262, base <code>a</code>=64;</li>
+<li><code>"hello world"</code> → <code>[31373, 995]</code>;</li>
+<li>byte-exact round-trip on ASCII + Japanese + emoji.</li>
+<li><strong>Byte space of the reference</strong> (GPT-2 <code>bytes_to_unicode</code>, reconstructed and
+  confirmed against the 256 base tokens): bytes 0x21–0x7E and 0xA1–0xFF map to
+  <code>chr(b)</code>; the remaining 68 bytes <code>[0x00–0x20, 0x7F, 0x80–0xA0, 0xAD]</code> map to
+  <code>chr(256+n)</code> in that order.</li>
+<li>Reference encoder: <code>data/bench/gpt2_ref.py</code> (pure Python, piece-cached,
+  O(1)-carry streaming over 256 MB chunks — exact: matches the in-memory
+  encode of the full file, 224,315,607 tokens).</li>
+</ul>
+<h2 id="fixed-1-gb-benchmark-file-committed-hash-below">Fixed 1 GB benchmark file (committed, hash below)<a class="headerlink" href="#fixed-1-gb-benchmark-file-committed-hash-below" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>data/bench/compression-1gb.txt</code>, sha256
+  <code>5124beb352faa5936681bcc42704b840c9875cfbfa30fe403adee07f77329d5e</code></li>
+<li>Derivation (deterministic): first 3 train shards <code>t-000-000..002.parquet</code>,
+  136,134 docs, texts joined with <code>\n</code>, doc-boundary cut → 1,037,739,313 bytes
+  (1,030,249,027 chars).</li>
+</ul>
+<h3 id="gpt-2-reference-numbers-on-that-file-day-0">GPT-2 reference numbers on that file (day-0)<a class="headerlink" href="#gpt-2-reference-numbers-on-that-file-day-0" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tokens</td>
+<td><strong>224,315,607</strong></td>
+</tr>
+<tr>
+<td>tokens/byte</td>
+<td><strong>0.216158</strong></td>
+</tr>
+<tr>
+<td>bytes/token</td>
+<td>4.626</td>
+</tr>
+<tr>
+<td>chars/token</td>
+<td>4.593</td>
+</tr>
+<tr>
+<td>encode speed</td>
+<td>2,112,203 tok/s (pure Python, piece-cached, wall 106.2 s)</td>
+</tr>
+</tbody>
+</table>
+<p>Gate (b) ⇒ my tokenizer must land within 10 % of 0.216158 tok/byte on this
+file, i.e. <strong>[0.19454, 0.23777] tok/byte</strong> ([201.9M, 246.7M] tokens).</p>
+<h2 id="fixed-1-mb-merge-sample-t026">Fixed 1 MB merge sample (T026)<a class="headerlink" href="#fixed-1-mb-merge-sample-t026" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>data/bench/merges-1mb.txt</code> (first 1,048,576 bytes of the bench file),
+  sha256 <code>f77a832c554a73763be4cf83c726a9051a3fa2a3c22333460dc5188244ec74fc</code></li>
+<li>205,043 pieces, 21,215 distinct.</li>
+<li><strong>Hand-computed reference (T026 day-0 value)</strong>: first 1,000 merge steps
+  computed by an independent brute-force implementation (pair frequencies
+  recomputed from scratch at every step, <code>count_pairs</code>/<code>apply_merge</code> separate
+  from the trainer) — <code>data/bench/hand-merges-1k.json</code>,
+  sha256 <code>d658a01a71afdebc6e724a6177c7b5157b440d67df9ac34d68584b85cf095715</code>.
+  First 10 merges (hand-checked):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>pair</th>
+<th>count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>t</code></td>
+<td>23,321</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>he</code></td>
+<td>17,893</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>a</code></td>
+<td>17,649</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>in</code></td>
+<td>15,790</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>&lt;0&gt;&lt;1&gt;</code> (=<code>t</code>+<code>he</code> → <code>the</code>)</td>
+<td>12,210</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>on</code></td>
+<td>11,856</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>re</code></td>
+<td>11,349</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>er</code></td>
+<td>10,134</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>o</code></td>
+<td>9,086</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>s</code></td>
+<td>8,483</td>
+</tr>
+</tbody>
+</table>
+<p>(step 1 = <code>he</code>, not <code>th</code>: after step 0 the <code>t</code>→token merge destroys the
+  <code>th</code> adjacency in <code>the</code>-pieces — verified by recompute.)</p>
+<h2 id="deviation-recorded-per-r9">Deviation (recorded per R9)<a class="headerlink" href="#deviation-recorded-per-r9" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>tokenizer/</code> instead of <code>token/</code></strong>: the plan's top-level <code>token/</code> package
+  shadows the CPython stdlib <code>token</code> module (imported by <code>inspect</code>/<code>tokenize</code>),
+  which breaks pytest at collection. Renamed to <code>tokenizer/</code> (spec paths
+  updated in tasks.md / plan.md / roadmap; module APIs unchanged).</li>
+</ul>
+<h2 id="training-subset-t028">Training subset (T028)<a class="headerlink" href="#training-subset-t028" title="Permanent link">&para;</a></h2>
+<p>First 6 train shards <code>data/train/t-000-000..005.parquet</code> ≈ <strong>2.11 GB</strong> of text
+(within the roadmap's 2–5 GB band; deterministic shard order).</p>
+<h2 id="results-log-filled-as-gates-run">Results log (filled as gates run)<a class="headerlink" href="#results-log-filled-as-gates-run" title="Permanent link">&para;</a></h2>
+<ul>
+<li>[X] T025 round-trip 10K lines (incl. non-ASCII) byte-identical —
+  <code>tests/test_tokenizer.py</code> 7/7 green (mini-vocab round-trip, byte-fallback,
+  specials, HF cross-check, real-vocab shape 50,257, real byte-fallback)</li>
+<li>[X] T026 first-1,000 merges match hand reference — 1,000/1,000 steps
+  identical, step counts included (<code>tests/test_bpe_merges.py</code> 3/3 green)</li>
+<li>[X] T027 compression table (mine vs GPT-2 on the 1 GB file)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>mine</th>
+<th>GPT-2 reference</th>
+<th>delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tokens</td>
+<td>218,598,439</td>
+<td>224,315,607</td>
+<td>−2.55%</td>
+</tr>
+<tr>
+<td>tok/byte</td>
+<td>0.210649</td>
+<td>0.216158</td>
+<td>within 10% ✓ (gate: [0.19454, 0.23777])</td>
+</tr>
+<tr>
+<td>encode speed</td>
+<td>1,916,861 tok/s (114 s)</td>
+<td>2,112,203 tok/s</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>(mine is slightly <em>better</em> than GPT-2: the vocab was trained on this same
+  corpus family; <code>data/bench/compression-results.json</code>, test green 115 s)
+- [X] T028 train done (vocab 50,257) → <code>tokenizer/vocab.json</code>
+  (407,208,729 pieces from 6 shards; 49,997 merges; first merge <code>t</code>)
+- [X] T029 encode/decode API green — incl. piece-by-piece EXACT match vs
+  the independent HF <code>tokenizers</code> BPE encoder on the 1 MB sample
+  (218,247 tokens both)
+- [X] T030 full-corpus shards + ≥2.5B tokens + eval exactly 10M tokens
+  - train: <code>data/train_tokens/</code> 99 shards, <strong>9,889,393,145 tokens</strong> (≥2.5B ✓),
+    6,224,443 docs, 46,932,705,937 bytes (= Phase-2 byte total exactly),
+    ratio <strong>0.210714 tok/byte</strong> (matches the 1 GB bench 0.210649)
+  - shards: 99,998,468 / 99,997,641 / 99,999,668 … ≤100M, doc-boundary
+  - eval: <code>data/eval_tokens/eval.bin</code> <strong>exactly 10,000,000 tokens</strong> (40 MB),
+    6,118 full docs + 1 doc truncated at token boundary
+    (<code>…290542</code>), sha256 <code>254185f9…b8d4a</code> re-recorded in
+    <code>data/eval/manifest.json</code> (<code>tokenized</code> block, manifest extended)
+- [X] T031 phase gate — all three independent tests green:
+  1. round-trip 10K lines (incl. non-ASCII) byte-identical ✓
+  2. compression within 10% of GPT-2 on the fixed 1 GB file (−2.55%) ✓
+  3. first 1,000 merges match hand reference ✓
+  + teaching note <code>docs/notes/phase-3-note.md</code></p>
+<h3 id="t027-encoder-bug-fixed-during-implementation-kept-as-regression-test">T027 encoder bug (fixed during implementation, kept as regression test)<a class="headerlink" href="#t027-encoder-bug-fixed-during-implementation-kept-as-regression-test" title="Permanent link">&para;</a></h3>
+<p>The first encoder draft used a position-keyed lazy heap; merging at position
+<code>i</code> shifts all right-side positions left, silently dropping their heap
+entries (e.g. <code>world</code> encoded as <code>[789]</code>-like full token by the reference but
+<code>[268, 111, 114, 108, 100]</code> by the buggy encoder → 0.559 tok/byte, 2.6× worse
+than GPT-2). Replaced with the GPT-2 rescan loop (pick lowest-rank adjacent
+pair, merge all occurrences left-to-right) — identical semantics to the
+trainer's <code>apply_merge</code>. Regression test:
+<code>tests/test_tokenizer.py::test_encoder_matches_hf_reference_on_sample</code>.</p>
+<h2 id="estimate-vs-measured-fr-005-recorded-us9-t083">Estimate vs measured (FR-005, recorded US9 T083)<a class="headerlink" href="#estimate-vs-measured-fr-005-recorded-us9-t083" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Estimate</strong> (roadmap §3, Phase 3): 15–25 active h, 0.5–1 d GPU wall
+  (CPU), 1–2 USD.</li>
+<li><strong>Measured</strong>: 0 GPU wall (BPE trains on CPU), 0.00 USD. Commit fc54382
+  2026-11-03 22:16; span from the corpus commit 2026-11-03 15:44 → 22:16,
+  ~6.5 h (includes idle).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              </article>
+            </div>
+
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+
+      </main>
+
+        <footer class="md-footer">
+
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+
+
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+
+</div>
+
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+
+
+
+
+
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+
+
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+
+        <script src="../../assets/javascript/mermaid.min.js"></script>
+
+
+  </body>
+</html>

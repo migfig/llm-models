@@ -1,0 +1,61 @@
+{
+  "batch": 64,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "checkpoint_interval": 200,
+  "data_paths": {
+    "eval_manifest_hash": "254185f943a1409c70e7a9ba9017d5769ec73f93e4b053f3e6777af3e73b8d4a",
+    "train_shard": "posttrain/data/sft_shards"
+  },
+  "dim": 768,
+  "eval_batch": 8,
+  "eval_file": "data/eval_tokens/eval.bin",
+  "eval_interval": 250,
+  "grad_accum": 8,
+  "grad_checkpointing": true,
+  "grad_clip": 1.0,
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "vram_free_at_start_gb": 15.52
+  },
+  "init_checkpoint": "runs/20261104-capstone/checkpoints/final-000030518.pt",
+  "lr": {
+    "base": 1e-05,
+    "min": 0.1,
+    "shape": "cosine",
+    "warmup_steps": 100
+  },
+  "max_steps": 763,
+  "micro_batch": 8,
+  "mlp_width": 2048,
+  "n_heads": 12,
+  "n_kv_heads": 12,
+  "n_layers": 12,
+  "precision": "bfloat16",
+  "seeds": {
+    "data": 42,
+    "dropout": 11,
+    "init": 13,
+    "rng": 7
+  },
+  "seq_len": 1024,
+  "sft": {
+    "budget_seq_tokens": 50003968,
+    "heldout_prompts": 20,
+    "ppl_gate_in_run": 45.7036,
+    "pretrain_anchor_in_run": {
+      "loss": 3.773387,
+      "ppl": 43.5272
+    }
+  },
+  "tie_weights": true,
+  "tokenizer": {
+    "path": "tokenizer/",
+    "vocab_size": 50257
+  },
+  "usd_per_kwh": 0.4,
+  "vocab": 50257,
+  "weight_decay": 0.1
+}

@@ -1,0 +1,31 @@
+=== stage2 start 2026-11-04T17:51:00-07:00  gpu: NVIDIA GeForce RTX 4060 Ti, 16019 MiB, 48
+=== [A] T045 resume proof (3 x 150-step real runs, ~40 min)
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /home/user_name/code/apps/python/llm-models/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user_name/code/apps/python/llm-models
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_pilot_gate.py::test_pilot_resume_continuity PASSED            [100%]
+
+======================== 1 passed in 2942.93s (0:49:02) ========================
+=== [B] capstone run: 30,518 steps, ~43 h (checkpoints every 500, evals every 1000)
+  eval @ 0: loss 10.9946  ppl 59550.052
+step 50/30518  loss 9.7344  grad 2.945  11063 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 100/30518  loss 9.1641  grad 2.099  11059 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 150/30518  loss 8.6719  grad 1.816  11049 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 200/30518  loss 8.0039  grad 1.579  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 250/30518  loss 7.3711  grad 1.273  11039 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 300/30518  loss 7.0547  grad 1.630  11057 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 350/30518  loss 6.7695  grad 1.289  11066 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 400/30518  loss 6.5938  grad 1.271  11051 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 450/30518  loss 6.3008  grad 1.386  11040 tok/s  8.18 TFLOPS  peak 3.47 GiB
+step 500/30518  loss 6.2344  grad 1.396  11069 tok/s  8.21 TFLOPS  peak 3.47 GiB
+step 550/30518  loss 6.0586  grad 1.332  11054 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 600/30518  loss 6.0156  grad 1.322  11060 tok/s  8.20 TFLOPS  peak 3.47 GiB
+step 650/30518  loss 5.8672  grad 1.271  11050 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 700/30518  loss 5.6602  grad 1.357  11052 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 750/30518  loss 5.7070  grad 1.260  11042 tok/s  8.19 TFLOPS  peak 3.47 GiB
+step 800/30518  loss 5.5977  grad 1.004  11062 tok/s  8.20 TFLOPS  peak 3.47 GiB

@@ -1,0 +1,40 @@
+waiting for hand-rolled server ...
+waiting for vLLM (first start compiles; can take minutes) ...
+ 1/20  ours  172.62 tok/s (ttft  327.8 ms) | vllm  706.04 tok/s (ttft   19.0 ms)
+ 2/20  ours  286.29 tok/s (ttft   10.3 ms) | vllm  708.00 tok/s (ttft   13.0 ms)
+ 3/20  ours  307.75 tok/s (ttft    8.5 ms) | vllm  730.68 tok/s (ttft   10.0 ms)
+ 4/20  ours  307.22 tok/s (ttft    8.3 ms) | vllm  744.29 tok/s (ttft    8.1 ms)
+ 5/20  ours  305.06 tok/s (ttft    8.2 ms) | vllm  701.07 tok/s (ttft   10.6 ms)
+ 6/20  ours  305.32 tok/s (ttft    8.5 ms) | vllm  740.20 tok/s (ttft    7.3 ms)
+ 7/20  ours  302.81 tok/s (ttft    8.8 ms) | vllm  744.18 tok/s (ttft    7.5 ms)
+ 8/20  ours  308.85 tok/s (ttft    7.9 ms) | vllm  741.87 tok/s (ttft    7.6 ms)
+ 9/20  ours  310.17 tok/s (ttft    8.5 ms) | vllm  746.79 tok/s (ttft    8.6 ms)
+10/20  ours  304.67 tok/s (ttft    8.4 ms) | vllm  745.51 tok/s (ttft    8.2 ms)
+11/20  ours  306.55 tok/s (ttft    8.3 ms) | vllm  743.45 tok/s (ttft    8.7 ms)
+12/20  ours  305.97 tok/s (ttft    8.4 ms) | vllm  747.87 tok/s (ttft    8.5 ms)
+13/20  ours  305.64 tok/s (ttft    8.6 ms) | vllm  738.79 tok/s (ttft   10.3 ms)
+14/20  ours  303.40 tok/s (ttft    8.5 ms) | vllm  734.47 tok/s (ttft    9.7 ms)
+15/20  ours  289.15 tok/s (ttft    8.8 ms) | vllm  747.57 tok/s (ttft    7.6 ms)
+16/20  ours  294.19 tok/s (ttft    8.8 ms) | vllm  746.97 tok/s (ttft    7.7 ms)
+17/20  ours  303.28 tok/s (ttft    8.8 ms) | vllm  741.38 tok/s (ttft    9.9 ms)
+18/20  ours  310.65 tok/s (ttft    8.5 ms) | vllm  740.08 tok/s (ttft   10.1 ms)
+19/20  ours  286.15 tok/s (ttft    8.7 ms) | vllm  746.93 tok/s (ttft    9.6 ms)
+20/20  ours  295.01 tok/s (ttft   10.4 ms) | vllm  744.32 tok/s (ttft    8.8 ms)
+# T075 — vLLM comparison (GPT-2-compatible 124M reference)
+
+Both stacks: max_tokens=128, temperature=1.0,
+top_k=40, top_p=0.9, exact n_tokens (no EOS
+stop). Identical token inputs (project tokenizer; vLLM fed raw ids).
+p50 over 20 prompts, single-request-at-a-time.
+
+| metric | hand-rolled engine | vLLM 0.32 |
+|---|---|---|
+| p50 TTFT (s) | 0.0085 | 0.0088 |
+| mean TTFT (s) | 0.0246 | 0.0096 |
+| p50 tok/s | 304.87 | 742.66 |
+| mean tok/s | 295.54 | 737.02 |
+| mean latency (s) | 0.440 | 0.174 |
+
+vLLM / ours tok/s ratio (p50): 2.44x
+
+results: /home/user_name/code/apps/python/llm-models/runs/20261109-serve/vllm-compare.json

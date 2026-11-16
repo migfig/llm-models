@@ -1,0 +1,2 @@
+{"ts": "2026-11-05T12:29:45", "symptom": "run interrupted after step 500; latest checkpoint ckpt-000000500.pt", "action": "crash-runbook (docs/notes/crash-runbook.md): resume from latest checkpoint", "outcome": "resumed at step 500", "from_checkpoint": "ckpt-000000500.pt"}
+{"ts": "2026-11-06T10:42:29", "symptom": "run interrupted after step 6000; latest checkpoint ckpt-000006000.pt", "action": "crash-runbook (docs/notes/crash-runbook.md): resume from latest checkpoint", "outcome": "resumed at step 6000", "from_checkpoint": "ckpt-000006000.pt"}

@@ -1,0 +1,278 @@
+{
+  "recipe": {
+    "temperature": 0.8,
+    "seed": 42,
+    "max_tokens": 96,
+    "prompts": 20,
+    "tool": "posttrain.sft.generate_heldout (eval/generate T058 recipe, line-identical sampling)"
+  },
+  "before": {
+    "pass": 19,
+    "of": 20,
+    "rate": 0.95,
+    "by_prompt": [
+      {
+        "prompt": "The capital of France is",
+        "tokens": 96,
+        "pass": false,
+        "failed": [
+          "no_echo_20"
+        ]
+      },
+      {
+        "prompt": "Photosynthesis converts sunlight into",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "To make spaghetti, first you",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The theory of relativity was proposed by",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Water is composed of hydrogen and",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Birds migrate south in the winter because",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The fastest land animal is the",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "In chemistry, a catalyst",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The human brain has roughly",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Roughly one third of the Earth's surface is covered by",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "A palindrome is a word that",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The first person to walk on the Moon was",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "When it rains, the streets get",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The main ingredient in bread is",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The solar system orbits around",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "To cross the street safely, you should",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The largest planet in our solar system is",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Honey is produced by",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The chemical symbol for gold is",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "A library is a place where you can",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      }
+    ]
+  },
+  "after": {
+    "pass": 18,
+    "of": 20,
+    "rate": 0.9,
+    "by_prompt": [
+      {
+        "prompt": "The capital of France is",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Photosynthesis converts sunlight into",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "To make spaghetti, first you",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The theory of relativity was proposed by",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Water is composed of hydrogen and",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Birds migrate south in the winter because",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The fastest land animal is the",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "In chemistry, a catalyst",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The human brain has roughly",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "Roughly one third of the Earth's surface is covered by",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "A palindrome is a word that",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The first person to walk on the Moon was",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "When it rains, the streets get",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The main ingredient in bread is",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The solar system orbits around",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "To cross the street safely, you should",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The largest planet in our solar system is",
+        "tokens": 96,
+        "pass": false,
+        "failed": [
+          "no_echo_20"
+        ]
+      },
+      {
+        "prompt": "Honey is produced by",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "The chemical symbol for gold is",
+        "tokens": 96,
+        "pass": true,
+        "failed": []
+      },
+      {
+        "prompt": "A library is a place where you can",
+        "tokens": 96,
+        "pass": false,
+        "failed": [
+          "no_echo_20"
+        ]
+      }
+    ]
+  },
+  "phase6_repro": {
+    "file": "runs/20261104-capstone/eval-us6/generations.jsonl",
+    "text_mismatches": 0
+  },
+  "t060_gate": {
+    "threshold": 0.8,
+    "after_rate": 0.9,
+    "pass": true
+  }
+}

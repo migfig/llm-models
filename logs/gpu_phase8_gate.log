@@ -1,0 +1,27 @@
+
+== T067a fp32 64-token cached == uncached ==
+[PASS] T067a-prefill: max logit diff 0.00e+00 (< 0.0001)
+[PASS] T067a-decode: max logit diff 1.14e-05 (< 0.0001)
+
+== T067b 256-token bf16 cached vs recompute ==
+  cached 1.647s vs recompute 1.502s -> wall ratio 0.912 (recorded)
+  compute reduction: 41088 vs 288 token-forwards = 143x
+  max logit diff cached-bf16 vs fp32 ref: 0.0316; vs recompute-bf16: 9.0312
+[PASS] T067b-speedup-recorded: wall ratio 0.912 recorded; compute reduction 143x
+[PASS] T067b-bf16-accuracy: diff 0.0316 (gate <= 0.5)
+
+== T069a hand-rolled INT8 GEMM vs torchao ==
+W1109 19:09:49.282000 162347 .venv/lib/python3.13/site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[PASS] T069a-mine-vs-exact: err 0.0066 <= 0.0528
+[PASS] T069a-torchao-vs-exact: err 0.0065 <= 0.0528
+[PASS] T069a-agreement: |mine-torchao| 0.0078 <= 0.0631
+
+== T069b INT8 ppl gate (frozen set) ==
+/home/user_name/code/apps/python/llm-models/eval/eval.py:34: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_new.cpp:1556.)
+  return torch.frombuffer(path.read_bytes(), dtype=torch.int32).to(torch.long)
+  bf16 ppl (this run): 43.437 (US6 baseline 43.44)
+[PASS] T069b-baseline-anchor: drift 0.006% (< 5%) vs US6 43.44
+  int8 ppl: 43.445 -> ratio 1.0002 (gate <= 1.05)
+[PASS] T069b-ppl: ratio 1.0002 (gate <= 1.05)
+
+ALL GATES PASSED

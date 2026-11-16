@@ -1,0 +1,63 @@
+.pi/
+.specify/
+.agents/
+.codex/
+.impeccable/
+_bmad/
+audio/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+*.egg-info/
+
+# env/secrets & OS
+.env*
+# *.log
+.DS_Store
+
+# heavy local artifacts (runs/ config, log, run.md stay tracked — Constitution III)
+runs/*/checkpoints/*.pt
+runs/*/events/
+runs/*/hf/*.safetensors
+!runs/*/*.json
+!runs/*/*.md
+# Phase-2 corpus data: raw bytes + intermediate stages + final shards stay
+# off git; provenance.md, report.md, files.json, stage scripts stay tracked
+data/raw/redpajama-cc-1t/common_crawl/
+data/raw/fineweb-edu-100m/
+data/stages/
+data/train/
+data/eval/*
+# Phase-6 bench data (HellaSwag parquet, GPT-2 weights+tokenizer): local only,
+# provenance + sha256 pins in data/provenance.md and docs/notes/phase-6.md
+data/bench/
+# frozen eval-set manifest + integrity hash (committed per T023)
+!data/eval/manifest.json
+token/shards/
+*.pt
+*.gguf
+*.bin
+*.err
+# US7 SFT source bytes: parquet stays local, pinned by sha256 (provenance.md);
+posttrain/data/ultrachat-200k/*.parquet
+# US8 GPT-2-compatible reference export: weights + tokenizer text stay local,
+# sha256 pinned in docs/notes/phase-8.md (Constitution III, phase-6 pattern);
+# vocab.json/merges.txt are byte-identical to tracked tokenizer/; config.json
+# stays tracked as provenance
+runs/*/hf/*
+!runs/*/hf/config.json
+
+# dry-run byproducts (serve request log, timed logs; results recorded in docs/notes/phase-9.md) to git as evidence
+!logs/
+
+# Node (frontend/)
+node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+docs/Engineering_an_LLM_from_Scratch.pdf
+docs/Engineering_an_LLM_from_Scratch.pptx

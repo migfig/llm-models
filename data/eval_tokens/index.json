@@ -1,0 +1,10 @@
+{
+ "file": "eval.bin",
+ "n_tokens": 10000000,
+ "n_docs_full": 6118,
+ "truncated_doc": "common_crawl/2019-30/en_head_0001.json.gz.dedup.classifier.jsonl.zst#290542",
+ "sha256": "254185f943a1409c70e7a9ba9017d5769ec73f93e4b053f3e6777af3e73b8d4a",
+ "tokenizer": {
+  "vocab_size": 50257
+ }
+}
